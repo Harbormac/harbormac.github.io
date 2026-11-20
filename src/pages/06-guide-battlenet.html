@@ -1,13 +1,13 @@
 <!--page
 {"path": "/guides/battle-net-on-mac/",
- "title": "Battle.net on Apple Silicon Macs: What Works – Portnaut",
+ "title": "Battle.net on Apple Silicon: Native or Rosetta? – Portnaut",
  "social_title": "Battle.net on an Apple silicon Mac: what works",
  "image": "/assets/og-battle-net-on-mac.jpg",
  "image_alt": "Portnaut guide: Battle.net games on a Mac",
- "description": "Blizzard's Battle.net Mac app runs on Apple silicon through Rosetta; World of Warcraft is native. For Windows-only Blizzard games, use Portnaut, free.",
+ "description": "Battle.net's Mac app was reported still Intel-only in September 2026, so it runs through Rosetta, which Apple limits from macOS 28. What works, and what's next.",
  "faq": true,
  "jsonld": [
-  {"@type": "TechArticle", "@id": "{{site}}/guides/battle-net-on-mac/#article", "headline": "Battle.net on an Apple silicon Mac: what works", "url": "{{site}}/guides/battle-net-on-mac/", "inLanguage": "en", "datePublished": "2026-11-02", "dateModified": "2026-11-06", "image": "{{site}}/assets/og-battle-net-on-mac.jpg", "author": {"@id": "{{site}}/#builtbyargo"}, "publisher": {"@id": "{{site}}/#builtbyargo"}, "about": {"@id": "{{site}}/#app"}, "isPartOf": {"@id": "{{site}}/#website"}},
+  {"@type": "TechArticle", "@id": "{{site}}/guides/battle-net-on-mac/#article", "headline": "Battle.net on an Apple silicon Mac: what works", "url": "{{site}}/guides/battle-net-on-mac/", "inLanguage": "en", "datePublished": "2026-11-02", "dateModified": "2026-11-19", "image": "{{site}}/assets/og-battle-net-on-mac.jpg", "author": {"@id": "{{site}}/#builtbyargo"}, "publisher": {"@id": "{{site}}/#builtbyargo"}, "about": {"@id": "{{site}}/#app"}, "isPartOf": {"@id": "{{site}}/#website"}},
   {"@type": "BreadcrumbList", "itemListElement": [
    {"@type": "ListItem", "position": 1, "name": "Portnaut", "item": "{{site}}/"},
    {"@type": "ListItem", "position": 2, "name": "Guides", "item": "{{site}}/guides/"},
@@ -18,8 +18,8 @@
   <div class="wrap narrow">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Battle.net on Mac</li></ol></nav>
     <h1>Battle.net on an Apple silicon Mac: what works</h1>
-    <p class="lead">Battle.net works on Macs and MacBooks with Apple silicon. Blizzard's own Mac app covers the Blizzard games made for macOS, such as World of Warcraft, Hearthstone and StarCraft II: use it for those. For Blizzard's Windows-only games, Portnaut runs the Windows Battle.net app.</p>
-    <p class="tested">Battle.net app tested up to its sign-in page (macOS 27.2, 1 November 2026); no game played through it yet · Updated 6 November 2026</p>
+    <p class="lead">Short answer: apparently not native yet. A check on Blizzard's forums in September 2026 found Battle.net's Mac app still built for Intel, so on a Mac with Apple silicon it runs through Rosetta. It works that way on macOS 27 and earlier. Blizzard's own Mac app covers the Blizzard games made for macOS, such as World of Warcraft, Hearthstone and StarCraft II: use it for those. For Blizzard's Windows-only games, Portnaut runs the Windows Battle.net app.</p>
+    <p class="tested">Battle.net app tested up to its sign-in page (macOS 27.2, 1 November 2026); no game played through it yet · Updated 19 November 2026</p>
   </div>
 </div>
 
@@ -27,6 +27,16 @@
   <div class="wrap narrow">
     <h2 id="native">Is Battle.net native on Apple silicon?</h2>
     <p>Apparently not yet. <a href="https://us.forums.blizzard.com/en/wow/t/rosetta-was-a-bridge-not-a-roadmap-battlenet-and-agent-are-56-for-56-intel/2344535">A check posted on Blizzard's forums in September 2026</a> found the Battle.net Mac app still built only for Intel, which means it runs through Rosetta. That's one player's check; we found no announcement from Blizzard either way. World of Warcraft itself has run natively on Apple silicon since 2020.</p>
+    <p>To see how your copy runs, open <strong>Activity Monitor</strong> while Battle.net is open: the <strong>Kind</strong> column shows Apple or Intel.</p>
+
+    <h2 id="macos-28">Will Battle.net work on macOS 28?</h2>
+    <p>That isn't known yet. <a href="https://support.apple.com/en-us/102527">Apple says</a> Rosetta is available on every Mac with Apple silicon up to macOS 27. From macOS 28, the next major version, Apple plans to keep it only for certain older, unmaintained games that rely on Intel-based frameworks.</p>
+    <ul>
+      <li><strong>The Battle.net Mac app:</strong> Apple's statement doesn't name it, and we found no announcement from Blizzard of a version for Apple silicon. If an Intel app won't work on a future macOS, macOS 27 may warn you when you open it.</li>
+      <li><strong>World of Warcraft</strong> is native, so it doesn't need Rosetta.</li>
+      <li><strong>Windows Battle.net games in Portnaut</strong> need Rosetta too, because Wine runs the games' Intel code through it. Apple hasn't said whether that will keep working on macOS 28.</li>
+    </ul>
+    <p>On macOS 27 and earlier, nothing changes: Rosetta, the Battle.net Mac app and Portnaut all work as they do now.</p>
 
     <h2 id="tested">What has been tested with Portnaut</h2>
     <ul>
@@ -49,6 +59,14 @@
     <details>
       <summary>Is Battle.net native on Apple silicon?</summary>
       <p>Apparently not yet. A check posted on Blizzard's forums in September 2026 found the Mac app still built only for Intel, so it runs through Rosetta. World of Warcraft itself is native.</p>
+    </details>
+    <details>
+      <summary>Does Battle.net need Rosetta on a Mac?</summary>
+      <p>Yes, on a Mac with Apple silicon, as long as Blizzard's Mac app is built only for Intel. macOS offers to install Rosetta the first time you open the app. Native games such as World of Warcraft don't need it.</p>
+    </details>
+    <details>
+      <summary>Will Battle.net work on macOS 28?</summary>
+      <p>Not known yet. Apple says Rosetta works up to macOS 27, and that from macOS 28 it stays only for certain older, unmaintained games. Unless Blizzard releases an Apple silicon version, the Mac app depends on Rosetta. On macOS 27 and earlier it keeps working as now.</p>
     </details>
     <details>
       <summary>Does Battle.net work on a Mac?</summary>
