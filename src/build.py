@@ -21,14 +21,14 @@ import datetime, hashlib, html, json, os, re, shutil, sys
 from html.parser import HTMLParser
 
 SITE = "https://portnaut.com"
-VERSION = "0.12.0"
+VERSION = "0.13.0"
 RELEASES_URL = "https://github.com/BuiltByArgo/Portnaut/releases"
 DOWNLOAD_URL = "https://github.com/BuiltByArgo/Portnaut/releases/latest"
 SOURCE_URL = "https://github.com/BuiltByArgo/Portnaut"
 KOFI_URL = "https://ko-fi.com/A2H229BWWV"
 SUPPORT_EMAIL = "builtbyargo@proton.me"
-ZIP_SHA256 = "35d95bf8925b98b22a4c7e0c8af2bbe3629ed3e8353cb5aae2704814b1d4ae95"
-ZIP_SIZE = "3.7 MB"
+ZIP_SHA256 = "2fc9d7a0d7449e41be1172ba53d66d22997668d7fae6cd973c4e9e2bfcd1807b"
+ZIP_SIZE = "4.8 MB"
 # Google Search Console's HTML-tag verification code, once there is one (only the content="…" value).
 GOOGLE_VERIFICATION = ""
 

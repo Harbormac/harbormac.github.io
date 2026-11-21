@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download Portnaut for Mac – Free Windows Game Launcher</title>
-<meta name="description" content="Download Portnaut 0.12.0, the free app for playing Windows games on Apple silicon Macs. Requirements, install steps, first launch, and how to uninstall.">
+<meta name="description" content="Download Portnaut 0.13.0, the free app for playing Windows games on Apple silicon Macs. Requirements, install steps, first launch, and how to uninstall.">
 <link rel="canonical" href="https://portnaut.com/download/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#111b20">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Portnaut">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Download Portnaut for Mac – Free Windows Game Launcher">
-<meta property="og:description" content="Download Portnaut 0.12.0, the free app for playing Windows games on Apple silicon Macs. Requirements, install steps, first launch, and how to uninstall.">
+<meta property="og:description" content="Download Portnaut 0.13.0, the free app for playing Windows games on Apple silicon Macs. Requirements, install steps, first launch, and how to uninstall.">
 <meta property="og:url" content="https://portnaut.com/download/">
 <meta property="og:image" content="https://portnaut.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Portnaut: Windows games on your Mac">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Download Portnaut for Mac – Free Windows Game Launcher">
-<meta name="twitter:description" content="Download Portnaut 0.12.0, the free app for playing Windows games on Apple silicon Macs. Requirements, install steps, first launch, and how to uninstall.">
+<meta name="twitter:description" content="Download Portnaut 0.13.0, the free app for playing Windows games on Apple silicon Macs. Requirements, install steps, first launch, and how to uninstall.">
 <meta name="twitter:image" content="https://portnaut.com/assets/og-image.png">
 <meta name="twitter:image:alt" content="Portnaut: Windows games on your Mac">
 <script type="application/ld+json">
@@ -83,11 +83,11 @@
   <div class="wrap narrow">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li aria-current="page">Download</li></ol></nav>
     <h1>Download Portnaut for Mac</h1>
-    <p class="lead">The free app for playing Windows games on Apple silicon. Version 0.12.0, public beta.</p>
+    <p class="lead">The free app for playing Windows games on Apple silicon. Version 0.13.0, public beta.</p>
     <div class="download-card">
       <div>
-        <div class="version">Portnaut 0.12.0</div>
-        <p>Portnaut-0.12.0.zip · 3.7 MB · macOS 14.6 or later · Apple silicon</p>
+        <div class="version">Portnaut 0.13.0</div>
+        <p>Portnaut-0.13.0.zip · 4.8 MB · macOS 14.6 or later · Apple silicon</p>
       </div>
       <div class="actions">
         <a class="button primary" href="https://github.com/BuiltByArgo/Portnaut/releases/latest" rel="noopener">Download from GitHub</a>
@@ -110,12 +110,13 @@
 
     <h2 id="install">Install Portnaut</h2>
     <ol>
-      <li><strong>Download</strong> <code>Portnaut-0.12.0.zip</code> from the <a href="https://github.com/BuiltByArgo/Portnaut/releases/latest" rel="noopener">latest release on GitHub</a>.</li>
+      <li><strong>Download</strong> <code>Portnaut-0.13.0.zip</code> from the <a href="https://github.com/BuiltByArgo/Portnaut/releases/latest" rel="noopener">latest release on GitHub</a>.</li>
       <li><strong>Open the zip</strong> and move <strong>Portnaut</strong> to your Applications folder.</li>
       <li><strong>Open Portnaut.</strong> The first time, macOS stops it; see <a href="#open-anyway">the next section</a>.</li>
       <li><strong>Choose Prepare Portnaut.</strong> Portnaut downloads Wine and the renderers once (a few hundred MB), checks each against its SHA-256 checksum, and sets them up in <code>~/Library/Application Support/Portnaut</code>.</li>
-      <li><strong>Choose Bottles › New Bottle…</strong>, pick a launcher or an empty bottle, and follow the <a href="/guides/">guide for your launcher</a>.</li>
+      <li><strong>Choose Bottles › New Bottle…</strong>, pick a launcher or an empty bottle, and follow the <a href="/guides/">guide for your launcher</a>. Or search a game in <strong>Will It Run?</strong> and choose <strong>Set Up</strong>.</li>
     </ol>
+    <p>Already have Portnaut? From 0.13.0 it updates itself: click <strong>Check for Updates</strong> in its sidebar. On 0.12.0 or earlier, download it once more and choose <strong>Replace</strong>; your bottles, games and saves stay.</p>
 
     <h2 id="open-anyway">“Portnaut” can't be opened: allowing it the first time</h2>
     <p>Portnaut is not notarized by Apple yet, so the first time you open it, macOS says it can't check the app and doesn't open it. You allow it once:</p>
@@ -132,8 +133,8 @@
     <p>Accept Apple's licence when Terminal asks, then choose Prepare Portnaut again.</p>
 
     <h2 id="checksum">Check your download</h2>
-    <p>To make sure the file you downloaded is the one published, open Terminal in the folder with the zip and run <code>shasum -a 256 Portnaut-0.12.0.zip</code>. The result must be:</p>
-    <code class="checksum">35d95bf8925b98b22a4c7e0c8af2bbe3629ed3e8353cb5aae2704814b1d4ae95</code>
+    <p>To make sure the file you downloaded is the one published, open Terminal in the folder with the zip and run <code>shasum -a 256 Portnaut-0.13.0.zip</code>. The result must be:</p>
+    <code class="checksum">2fc9d7a0d7449e41be1172ba53d66d22997668d7fae6cd973c4e9e2bfcd1807b</code>
 
     <h2 id="what-portnaut-downloads">What Portnaut downloads, and from whom</h2>
     <p>Portnaut itself contains only its own code. When you ask it to, it downloads:</p>

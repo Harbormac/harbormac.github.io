@@ -1,6 +1,6 @@
 <!--page
 {"path": "/faq/",
- "modified": "2026-11-10",
+ "modified": "2026-11-22",
  "title": "Portnaut FAQ – PC Games on a Mac or MacBook, Answered",
  "description": "Is Portnaut free, and is it an emulator? Which Macs and games work, can it open .exe files, and is it safe? Answers about Windows games on a Mac.",
  "faq": true,
@@ -43,8 +43,9 @@
     <h2 id="safety">Installing, safety and privacy</h2>
     <details id="blocked"><summary>Why does macOS stop Portnaut the first time I open it?</summary><p>Portnaut is not notarized by Apple yet. Open System Settings, then Privacy and Security, and choose Open Anyway next to the message about Portnaut. After that it opens normally.</p></details>
     <details id="safe"><summary>Is Portnaut safe?</summary><p>Portnaut contains only its own code and downloads Wine and the renderers from their makers' public releases on GitHub, checking each download against a published SHA-256 checksum. Launchers come from their publishers and Windows components from Microsoft. Bottles keep Windows programs apart from each other and away from your Mac's own folders, but they are not a security sandbox: only run Windows programs you trust.</p></details>
-    <details id="data"><summary>Does Portnaut collect any data?</summary><p>No. Portnaut has no account, no analytics and no tracking. It connects to the internet only to download what you ask for and, when you open Component Updates, to ask GitHub what is new and fetch the newest compatibility list. Will It Run? works on your Mac. See the privacy page for details.</p></details>
+    <details id="data"><summary>Does Portnaut collect any data?</summary><p>No. Portnaut has no account, no analytics and no tracking. It connects to the internet only to download what you ask for; when you open Component Updates, to ask GitHub what is new and fetch the newest compatibility list; when you check for Portnaut updates, or daily if you allow it; and, only if you turn it on, to download cover art for your Steam games from Steam. Will It Run? works on your Mac. See the privacy page for details.</p></details>
     <details id="storage"><summary>Where are my games and saves stored?</summary><p>Inside your bottles, in the Portnaut folder in your Library: ~/Library/Application Support/Portnaut. Save backups you make go to Portnaut Backups in your Documents folder.</p></details>
+    <details id="update"><summary>How do I update Portnaut?</summary><p>From version 0.13.0, Portnaut updates itself: click Check for Updates in its sidebar, or let it check once a day, then choose Install Update. Updates are signed by Built by Argo, and an update waits until your games have closed. Your bottles, games and settings stay. On 0.12.0 or earlier, <a href="/download/">download Portnaut</a> once more and choose Replace when you move it to Applications.</p></details>
     <details id="uninstall"><summary>How do I uninstall Portnaut?</summary><p>Move Portnaut from Applications to the Trash. To remove your bottles and games too, also move ~/Library/Application Support/Portnaut to the Trash.</p></details>
 
     <h2 id="help">Help and support</h2>

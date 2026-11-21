@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://portnaut.com/</loc><lastmod>2026-11-10</lastmod></url>
-  <url><loc>https://portnaut.com/download/</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://portnaut.com/download/</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://portnaut.com/guides/</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://portnaut.com/guides/steam-on-mac/</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://portnaut.com/games/</loc><lastmod>2026-11-10</lastmod></url>
@@ -25,8 +25,8 @@
   <url><loc>https://portnaut.com/guides/whisky-alternative/</loc><lastmod>2026-11-07</lastmod></url>
   <url><loc>https://portnaut.com/guides/windows-emulator-for-mac/</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://portnaut.com/guides/install-wine-on-mac/</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://portnaut.com/faq/</loc><lastmod>2026-11-10</lastmod></url>
-  <url><loc>https://portnaut.com/whats-new/</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://portnaut.com/privacy/</loc><lastmod>2026-11-01</lastmod></url>
+  <url><loc>https://portnaut.com/faq/</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://portnaut.com/whats-new/</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://portnaut.com/privacy/</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://portnaut.com/about/</loc><lastmod>2026-11-10</lastmod></url>
 </urlset>
