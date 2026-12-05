@@ -6,7 +6,7 @@ Games with kernel-level anti-cheat don't run. Pages say what was tested with Por
 
 ## Portnaut
 
-- [Portnaut: play Windows games on your Mac](https://portnaut.com/): Portnaut is a free app for playing Windows PC games on an Apple silicon Mac or MacBook: Steam, Epic, Battle.net, Ubisoft Connect and more. No Windows needed.
+- [Portnaut: play Windows games on your Mac](https://portnaut.com/): Portnaut is a free app for playing Windows PC games on an Apple silicon Mac or MacBook: Steam, Battle.net, Ubisoft Connect and more. No Windows needed.
 - [Download Portnaut for Mac – Free Windows Game Launcher](https://portnaut.com/download/): Download Portnaut 0.14.0, the free app for playing Windows games on Apple silicon Macs. Requirements, install steps, first launch, and how to uninstall.
 - [Portnaut FAQ – PC Games on a Mac or MacBook, Answered](https://portnaut.com/faq/): Is Portnaut free, and is it an emulator? Which Macs and games work, can it open .exe files, and is it safe? Answers about Windows games on a Mac.
 - [What's new in Portnaut](https://portnaut.com/whats-new/): Release notes for Portnaut, the free app for Windows games on Apple silicon Macs: what changed in each version, and how to update to the newest one.
@@ -29,7 +29,7 @@ Games with kernel-level anti-cheat don't run. Pages say what was tested with Por
 - [Battle.net on an Apple silicon Mac: what works](https://portnaut.com/guides/battle-net-on-mac/): Battle.net's Mac app was reported still Intel-only in September 2026, so it runs through Rosetta, which Apple limits from macOS 28. What works, and what's next.
 - [Boot Camp on an M1 or later Mac? What to use instead](https://portnaut.com/guides/boot-camp-apple-silicon/): Boot Camp only works on Intel Macs. For games and Windows apps on an M1, M2, M3, M4 or M5 Mac, here's what to use instead, and what each option can't do.
 - [How to run the EA app on a Mac](https://portnaut.com/guides/ea-app-on-mac/): Install the Windows EA app on an Apple silicon Mac or MacBook with Portnaut, for free, and learn which EA games can run under Wine and which cannot.
-- [How to play Windows games from the Epic Games Store on a Mac](https://portnaut.com/guides/epic-games-on-mac/): Run the Windows Epic Games Launcher on an Apple silicon Mac or MacBook with Portnaut, for free, and play the Windows games in your Epic library.
+- [Epic Games Store games on a Mac: what works with Portnaut today](https://portnaut.com/guides/epic-games-on-mac/): The Windows Epic Games Launcher signs in on a Mac with Portnaut, but installing games from it fails under Wine for now (error DP-06). What works today.
 - [How to open .exe files on a Mac, free](https://portnaut.com/guides/open-exe-files-on-mac/): Run Windows .exe and .msi files on an Apple silicon Mac for free: why macOS can't open them, and how to run installers and games with Portnaut.
 - [How to play Windows GOG games on a Mac](https://portnaut.com/guides/gog-games-on-mac/): Play Windows-only GOG games on an Apple silicon Mac or MacBook with Portnaut, for free: with GOG Galaxy, or straight from GOG's offline installers.
 - [How to use Apple's Game Porting Toolkit, without Terminal](https://portnaut.com/guides/game-porting-toolkit/): D3DMetal, from Apple's Game Porting Toolkit, runs DirectX 11 and 12 games on a Mac. What it is, and how to use it free through Portnaut, with no Terminal.

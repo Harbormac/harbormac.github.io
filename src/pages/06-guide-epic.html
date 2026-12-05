@@ -1,13 +1,13 @@
 <!--page
 {"path": "/guides/epic-games-on-mac/",
  "title": "Epic Games Store Games on a Mac or MacBook – Portnaut",
- "social_title": "How to play Windows games from the Epic Games Store on a Mac",
+ "social_title": "Epic Games Store games on a Mac: what works with Portnaut today",
  "image": "/assets/og-epic-games-on-mac.jpg",
  "image_alt": "Portnaut guide: Epic Games Store games on a Mac",
- "description": "Run the Windows Epic Games Launcher on an Apple silicon Mac or MacBook with Portnaut, for free, and play the Windows games in your Epic library.",
+ "description": "The Windows Epic Games Launcher signs in on a Mac with Portnaut, but installing games from it fails under Wine for now (error DP-06). What works today.",
  "faq": true,
  "jsonld": [
-  {"@type": "TechArticle", "@id": "{{site}}/guides/epic-games-on-mac/#article", "headline": "How to play Windows games from the Epic Games Store on a Mac", "url": "{{site}}/guides/epic-games-on-mac/", "inLanguage": "en", "datePublished": "2026-11-02", "dateModified": "2026-11-09", "image": "{{site}}/assets/og-epic-games-on-mac.jpg", "author": {"@id": "{{site}}/#builtbyargo"}, "publisher": {"@id": "{{site}}/#builtbyargo"}, "about": {"@id": "{{site}}/#app"}, "isPartOf": {"@id": "{{site}}/#website"}},
+  {"@type": "TechArticle", "@id": "{{site}}/guides/epic-games-on-mac/#article", "headline": "Epic Games Store games on a Mac: what works with Portnaut today", "url": "{{site}}/guides/epic-games-on-mac/", "inLanguage": "en", "datePublished": "2026-11-02", "dateModified": "2026-12-05", "image": "{{site}}/assets/og-epic-games-on-mac.jpg", "author": {"@id": "{{site}}/#builtbyargo"}, "publisher": {"@id": "{{site}}/#builtbyargo"}, "about": {"@id": "{{site}}/#app"}, "isPartOf": {"@id": "{{site}}/#website"}},
   {"@type": "BreadcrumbList", "itemListElement": [
    {"@type": "ListItem", "position": 1, "name": "Portnaut", "item": "{{site}}/"},
    {"@type": "ListItem", "position": 2, "name": "Guides", "item": "{{site}}/guides/"},
@@ -17,54 +17,64 @@
 <div class="page-head">
   <div class="wrap narrow">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Epic Games on Mac</li></ol></nav>
-    <h1>How to play Epic Games Store games on a Mac</h1>
-    <p class="lead">The Mac version of the Epic Games Launcher only installs games made for macOS. With Portnaut you can run the Windows version on a Mac or MacBook with Apple silicon and install the Windows games in your Epic library, including the free ones.</p>
-    <p class="tested">Launcher tested up to its sign-in page (macOS 27.2, 1 November 2026); no game played through it yet · Updated 9 November 2026</p>
+    <h1>Epic Games Store games on a Mac: what works today</h1>
+    <p class="lead">Portnaut runs the Windows Epic Games Launcher on a Mac with Apple silicon, and you can sign in. Installing games from it doesn't work yet: Epic's installer stops with error <strong>DP-06</strong>, whichever folder you choose. Here's what you can do today, and what we're working on.</p>
+    <p class="tested">Launcher installs and signs in (macOS 27.2, November 2026); installing a game fails with DP-06 (player report, December 2026) · Updated 5 December 2026</p>
   </div>
 </div>
 
 <article class="prose">
   <div class="wrap narrow">
-    <h2 id="tested">What has been tested</h2>
-    <p>The Windows Epic Games Launcher installs and opens to its sign-in page in Portnaut, with nothing to set up by hand. How well a particular game then runs depends on the game: Portnaut's <strong>Will It Run?</strong> (⌘K) checks about 13,000 games before you download one.</p>
+    <h2 id="dp-06">Why installing Epic games fails</h2>
+    <p>When you install a game, the Epic Games Launcher shows <strong>DP-06</strong>: “You do not have the necessary permission for this installation directory.” A player reported it with GTA V, in two folders on two drives. Another Wine-based Mac app traced the same error (there as DP-07) to Epic's own check of the install folder: it relies on Windows security features that Wine doesn't really implement, so it fails for every folder, even <code>C:\</code>. Steam and the other launchers don't make this check.</p>
+    <p>So it isn't your folder, your settings or your free space, and choosing another install path doesn't help.</p>
 
-    <h2 id="steps">Install the Epic Games Launcher in Portnaut</h2>
+    <h2 id="works">What works today</h2>
+    <ul>
+      <li><strong>The launcher itself:</strong> Portnaut installs the Windows Epic Games Launcher from Epic's own installer, and you can sign in and browse your library and the store. Your password goes to Epic; Portnaut never sees or stores it.</li>
+      <li><strong>Games with a Mac version:</strong> Epic's own Mac app installs those.</li>
+      <li><strong>The same game on another store:</strong> if you also have it on Steam or GOG, those launchers install games in Portnaut. <a href="/games/">Will It Run?</a> says how a game runs.</li>
+      <li><strong>Another app for Epic games:</strong> <a href="https://heroicgameslauncher.com/">Heroic Games Launcher</a>, a free app, downloads Epic games without Epic's launcher and runs them with Wine.</li>
+    </ul>
+
+    <h2 id="next">What we're working on</h2>
+    <p>Installing Epic games without the launcher's own installer, which is how other apps get around DP-06. There's no date yet. <a href="/whats-new/">What's new</a> will say when it's there.</p>
+
+    <h2 id="steps">Set up the Epic Games Launcher in Portnaut</h2>
+    <p>For signing in and browsing, or to try a fix later:</p>
     <ol>
       <li><strong><a href="/download/">Download Portnaut</a></strong>, open it, and choose <strong>Prepare Portnaut</strong>.</li>
       <li><strong>Create an Epic Games bottle.</strong> Choose <strong>Bottles › New Bottle…</strong>, select <strong>Epic Games</strong> and keep <strong>easy mode</strong> on.</li>
       <li><strong>Install the launcher.</strong> Choose <strong>Install Epic Games Launcher</strong>. Portnaut downloads Epic's own installer and installs it with a progress bar.</li>
-      <li><strong>Sign in.</strong> Choose <strong>Open Epic Games Launcher</strong> and sign in. Your password goes to Epic; Portnaut never sees or stores it.</li>
-      <li><strong>Install a game</strong> as you would on a PC. When Epic finishes installing it, it appears in Portnaut's library by itself.</li>
-      <li><strong>Play</strong> from Portnaut's library. Epic games start through the launcher, which signs them in to Epic's online services; in easy mode, Portnaut first switches the bottle to the renderer that suits the game.</li>
+      <li><strong>Sign in.</strong> Choose <strong>Open Epic Games Launcher</strong> and sign in.</li>
     </ol>
-    {{shot bottles "A Portnaut bottle's settings, with the recommended renderer"}}
+    <p>If you get an Epic error we haven't described here, <strong>Help › Report a Problem…</strong> in Portnaut includes Epic's own log in the report, which says what the launcher tried.</p>
 
     <h2 id="limits">Good to know</h2>
     <ul>
-      <li><strong>Check a game first.</strong> Games protected by anti-cheat that runs in the Windows kernel can't run under Wine, in Portnaut or anywhere else. Will It Run? names them.</li>
-      <li><strong>Online and anti-cheat:</strong> some games run but block online play under Wine. Will It Run? says when a game's anti-cheat may do that.</li>
-      <li><strong>Free games:</strong> games you claim on Epic's Mac app or website are in the same library, so the Windows launcher in Portnaut shows them too.</li>
+      <li><strong>Anti-cheat:</strong> games protected by anti-cheat that runs in the Windows kernel can't run under Wine, in Portnaut or anywhere else, whichever store they come from. Will It Run? names them.</li>
+      <li><strong>Free games:</strong> games you claim on Epic's website or Mac app stay in your library for later.</li>
     </ul>
 
     <h2 id="faq">Questions</h2>
     <details>
       <summary>Can I play Epic Games Store games on a Mac?</summary>
-      <p>Games with a Mac version, through Epic's Mac app. Windows-only games, through the Windows Epic Games Launcher in Portnaut, if the game itself runs under Wine. Check it with Will It Run? first.</p>
+      <p>Games with a Mac version, through Epic's Mac app. Windows-only games not through Portnaut yet: the Windows Epic Games Launcher runs and signs in, but installing games from it fails under Wine with error DP-06. Heroic Games Launcher is one way to get them today.</p>
+    </details>
+    <details>
+      <summary>What does Epic error DP-06 mean on a Mac?</summary>
+      <p>Epic's launcher couldn't confirm it may write to the install folder. Under Wine that check fails for every folder, so changing the path or the drive doesn't help.</p>
     </details>
     <details>
       <summary>Can I install the Epic Games Launcher on a Mac?</summary>
-      <p>Yes. Epic makes a Mac version, but it only installs games made for macOS. For Windows-only games, Portnaut installs the Windows version of the launcher, which we've tested up to its sign-in page.</p>
+      <p>Yes. Epic makes a Mac version, but it only installs games made for macOS. Portnaut installs the Windows version, which signs in and shows your library, but can't install games under Wine yet.</p>
     </details>
     <details>
       <summary>Do I need a second Epic account?</summary>
       <p>No. Sign in with the account you already have; your library is the same on every platform.</p>
     </details>
-    <details>
-      <summary>Is it free?</summary>
-      <p>Portnaut and the Epic Games Launcher are free. Games cost what they cost on Epic.</p>
-    </details>
 
     <p>Next: <a href="/guides/steam-on-mac/">Steam on Mac</a> · <a href="/guides/gog-games-on-mac/">GOG games on Mac</a> · <a href="/guides/troubleshooting/#launchers">If a launcher won't open</a></p>
-    <p class="muted"><small>Epic Games and the Epic Games Store are trademarks of Epic Games, Inc. Portnaut is not affiliated with Epic Games.</small></p>
+    <p class="muted"><small>Epic Games and the Epic Games Store are trademarks of Epic Games, Inc. Heroic Games Launcher is the name of its owners' project. Portnaut is not affiliated with either.</small></p>
   </div>
 </article>
