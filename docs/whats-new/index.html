@@ -45,7 +45,7 @@
     "@id": "https://portnaut.com/#app"
    },
    "datePublished": "2026-10-30",
-   "dateModified": "2026-11-22"
+   "dateModified": "2026-12-05"
   },
   {
    "@type": "BreadcrumbList",
@@ -87,19 +87,30 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li aria-current="page">What's new</li></ol></nav>
     <h1>What's new in Portnaut</h1>
     <p class="lead">The changes in each version of Portnaut, newest first. Every release is also on GitHub, with its download and checksum.</p>
-    <p class="tested">Latest version: Portnaut 0.13.1 · 22 November 2026</p>
+    <p class="tested">Latest version: Portnaut 0.14.0 · 22 November 2026</p>
   </div>
 </div>
 
 <article class="prose">
   <div class="wrap narrow">
+    <h2 id="v0-14-0">Portnaut 0.14.0 · 5 December 2026</h2>
+    <p><strong>When a game crashes, Portnaut now says so, and helps you report it.</strong></p>
+    <ul>
+      <li><strong>Report a Problem:</strong> in the Help menu, on the Diagnostics page and in Portnaut's error messages. Portnaut saves a report to your Downloads folder and tells you where to send it: Write Email starts a message (Apple Mail attaches the report for you), or attach it in the mail you use. Nothing is sent unless you send it.</li>
+      <li><strong>Crashes are noticed:</strong> when a game crashes, or closes with an error within half a minute of starting, Portnaut says so, with a button to report it. It stays quiet when a launcher restarts itself or one of its helpers crashes.</li>
+      <li><strong>Crash details in the log:</strong> Wine's crash dialog is replaced by Portnaut's message, and Wine's crash details now go into the log, where they help find the cause.</li>
+      <li><strong>Fuller reports:</strong> the whole logs rather than their last lines, your Mac's model and memory, each bottle's settings, the session that went wrong, and the Epic Games Launcher's own log in Epic bottles. Your name, email addresses, passwords and tokens are left out.</li>
+    </ul>
+    <p>Tested with a program that crashes the way a game in a player's report did. Have 0.13.0 or later? Click Check for Updates in Portnaut's sidebar.</p>
+    <p><a href="/download/">Download Portnaut 0.14.0</a> · <a href="https://github.com/BuiltByArgo/Portnaut/releases">Release notes on GitHub</a></p>
+
     <h2 id="v0-13-1">Portnaut 0.13.1 · 22 November 2026</h2>
     <p><strong>Voice chat in games can use your microphone.</strong></p>
     <ul>
       <li><strong>The microphone, for voice chat:</strong> games that use your microphone got only silence, because macOS never asked whether Portnaut may use it. Now macOS asks the first time a game wants it; choose Allow. You can change it later in System Settings › Privacy &amp; Security › Microphone.</li>
     </ul>
     <p>Tested with FNAF Online Multiplayer's voice chat: macOS now asks for the microphone when you join a lobby. Have 0.13.0? Click Check for Updates in Portnaut's sidebar.</p>
-    <p><a href="/download/">Download Portnaut 0.13.1</a> · <a href="https://github.com/BuiltByArgo/Portnaut/releases">Release notes on GitHub</a></p>
+    <p><a href="https://github.com/BuiltByArgo/Portnaut/releases">Release notes on GitHub</a></p>
 
     <h2 id="v0-13-0">Portnaut 0.13.0 · 22 November 2026</h2>
     <p><strong>Portnaut now updates itself, and setting up a game is one menu away.</strong></p>
