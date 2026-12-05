@@ -87,12 +87,23 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li aria-current="page">What's new</li></ol></nav>
     <h1>What's new in Portnaut</h1>
     <p class="lead">The changes in each version of Portnaut, newest first. Every release is also on GitHub, with its download and checksum.</p>
-    <p class="tested">Latest version: Portnaut 0.14.0 · 22 November 2026</p>
+    <p class="tested">Latest version: Portnaut 0.14.1 · 22 November 2026</p>
   </div>
 </div>
 
 <article class="prose">
   <div class="wrap narrow">
+    <h2 id="v0-14-1">Portnaut 0.14.1 · 5 December 2026</h2>
+    <p><strong>Older games that play music through DirectMusic can have their instruments.</strong></p>
+    <ul>
+      <li><strong>General MIDI sound bank:</strong> a new Windows component with Windows' General MIDI instruments (gm.dls), which Wine doesn't include. Older games play their music with it, and some crash at start without it, as Mall Tycoon 3 did in a player's report. It's Microsoft's file from its April 2006 DirectX package, which Microsoft no longer hosts, so Portnaut downloads the Internet Archive's copy and checks it against the original.</li>
+      <li><strong>Offered when needed:</strong> if a game crashes right after looking for the sound bank, Portnaut's crash message offers to install it.</li>
+      <li><strong>More crashes noticed:</strong> also when a game's own launcher program starts the part that crashes.</li>
+      <li><strong>Epic Games bottles</strong> say that installing games from the launcher fails under Wine for now (error DP-06).</li>
+    </ul>
+    <p>Have 0.13.0 or later? Click Check for Updates in Portnaut's sidebar.</p>
+    <p><a href="/download/">Download Portnaut 0.14.1</a> · <a href="https://github.com/BuiltByArgo/Portnaut/releases">Release notes on GitHub</a></p>
+
     <h2 id="v0-14-0">Portnaut 0.14.0 · 5 December 2026</h2>
     <p><strong>When a game crashes, Portnaut now says so, and helps you report it.</strong></p>
     <ul>
@@ -101,8 +112,8 @@
       <li><strong>Crash details in the log:</strong> Wine's crash dialog is replaced by Portnaut's message, and Wine's crash details now go into the log, where they help find the cause.</li>
       <li><strong>Fuller reports:</strong> the whole logs rather than their last lines, your Mac's model and memory, each bottle's settings, the session that went wrong, and the Epic Games Launcher's own log in Epic bottles. Your name, email addresses, passwords and tokens are left out.</li>
     </ul>
-    <p>Tested with a program that crashes the way a game in a player's report did. Have 0.13.0 or later? Click Check for Updates in Portnaut's sidebar.</p>
-    <p><a href="/download/">Download Portnaut 0.14.0</a> · <a href="https://github.com/BuiltByArgo/Portnaut/releases">Release notes on GitHub</a></p>
+    <p>Tested with a program that crashes the way a game in a player's report did.</p>
+    <p><a href="https://github.com/BuiltByArgo/Portnaut/releases">Release notes on GitHub</a></p>
 
     <h2 id="v0-13-1">Portnaut 0.13.1 · 22 November 2026</h2>
     <p><strong>Voice chat in games can use your microphone.</strong></p>
