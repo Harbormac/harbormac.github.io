@@ -1,13 +1,13 @@
 # Portnaut
 
-> Portnaut is a free, open-source Mac app for playing Windows PC games on Apple silicon through Wine. It sets up Steam, Epic Games, the EA app, Ubisoft Connect, Battle.net, the Rockstar Games Launcher, GOG Galaxy and Amazon Games, and picks a graphics renderer (DXMT, D3DMetal, DXVK or Wine's own) for each game. Version 0.14.1, public beta, by Built by Argo.
+> Portnaut is a free, open-source Mac app for playing Windows PC games on Apple silicon through Wine. It sets up Steam, Epic Games, the EA app, Ubisoft Connect, Battle.net, the Rockstar Games Launcher, GOG Galaxy and Amazon Games, and picks a graphics renderer (DXMT, D3DMetal, DXVK or Wine's own) for each game. Version 0.15.0, public beta, by Built by Argo.
 
 Games with kernel-level anti-cheat don't run. Pages say what was tested with Portnaut and what comes from players' reports.
 
 ## Portnaut
 
 - [Portnaut: play Windows games on your Mac](https://portnaut.com/): Portnaut is a free app for playing Windows PC games on an Apple silicon Mac or MacBook: Steam, Battle.net, Ubisoft Connect and more. No Windows needed.
-- [Download Portnaut for Mac – Free Windows Game Launcher](https://portnaut.com/download/): Download Portnaut 0.14.1, the free app for playing Windows games on Apple silicon Macs. Requirements, install steps, first launch, and how to uninstall.
+- [Download Portnaut for Mac – Free Windows Game Launcher](https://portnaut.com/download/): Download Portnaut 0.15.0, the free app for playing Windows games on Apple silicon Macs. Requirements, install steps, first launch, and how to uninstall.
 - [Portnaut FAQ – PC Games on a Mac or MacBook, Answered](https://portnaut.com/faq/): Is Portnaut free, and is it an emulator? Which Macs and games work, can it open .exe files, and is it safe? Answers about Windows games on a Mac.
 - [What's new in Portnaut](https://portnaut.com/whats-new/): Release notes for Portnaut, the free app for Windows games on Apple silicon Macs: what changed in each version, and how to update to the newest one.
 - [Privacy – Portnaut, the Free Windows Game Launcher for Mac](https://portnaut.com/privacy/): Portnaut's website and app have no accounts, no analytics and no tracking. What the site and the app connect to, and what is stored where.

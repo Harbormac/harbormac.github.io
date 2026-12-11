@@ -4,7 +4,7 @@
  "social_title": "What's new in Portnaut",
  "description": "Release notes for Portnaut, the free app for Windows games on Apple silicon Macs: what changed in each version, and how to update to the newest one.",
  "jsonld": [
-  {"@type": "WebPage", "@id": "{{site}}/whats-new/#page", "url": "{{site}}/whats-new/", "name": "What's new in Portnaut", "inLanguage": "en", "isPartOf": {"@id": "{{site}}/#website"}, "about": {"@id": "{{site}}/#app"}, "datePublished": "2026-10-30", "dateModified": "2026-12-05"},
+  {"@type": "WebPage", "@id": "{{site}}/whats-new/#page", "url": "{{site}}/whats-new/", "name": "What's new in Portnaut", "inLanguage": "en", "isPartOf": {"@id": "{{site}}/#website"}, "about": {"@id": "{{site}}/#app"}, "datePublished": "2026-10-30", "dateModified": "2026-12-11"},
   {"@type": "BreadcrumbList", "itemListElement": [
    {"@type": "ListItem", "position": 1, "name": "Portnaut", "item": "{{site}}/"},
    {"@type": "ListItem", "position": 2, "name": "What's new", "item": "{{site}}/whats-new/"}]}
@@ -21,6 +21,17 @@
 
 <article class="prose">
   <div class="wrap narrow">
+    <h2 id="v0-15-0">Portnaut 0.15.0 · 11 December 2026</h2>
+    <p><strong>Setting up Portnaut works again, and Portnaut notices more kinds of crashes.</strong></p>
+    <ul>
+      <li><strong>Prepare Portnaut works again:</strong> since about 10 December, setting up Portnaut for the first time stopped with "The download server returned an error". One of the three packages it downloads, the Sikarugir project's template 1.0.11, was removed from its old download page. Portnaut now downloads Highball's copy of the exact same file, checked against the same checksum. If you already use Portnaut, nothing changes for you.</li>
+      <li><strong>Clearer download errors:</strong> a failed download now names the file and what the server answered.</li>
+      <li><strong>More crashes noticed:</strong> programs that end themselves when something goes wrong, as Ubisoft Connect did in a player's report, now get Portnaut's crash message and Report a Problem.</li>
+      <li><strong>Better reports:</strong> Ubisoft Connect's own logs (without your Ubisoft account id), the messages Portnaut showed you, and whether Rosetta is installed.</li>
+    </ul>
+    <p>Have 0.13.0 or later? Click Check for Updates in Portnaut's sidebar.</p>
+    <p><a href="/download/">Download Portnaut {{version}}</a> · <a href="{{releases_url}}">Release notes on GitHub</a></p>
+
     <h2 id="v0-14-1">Portnaut 0.14.1 · 5 December 2026</h2>
     <p><strong>Older games that play music through DirectMusic can have their instruments.</strong></p>
     <ul>
@@ -29,8 +40,7 @@
       <li><strong>More crashes noticed:</strong> also when a game's own launcher program starts the part that crashes.</li>
       <li><strong>Epic Games bottles</strong> say that installing games from the launcher fails under Wine for now (error DP-06).</li>
     </ul>
-    <p>Have 0.13.0 or later? Click Check for Updates in Portnaut's sidebar.</p>
-    <p><a href="/download/">Download Portnaut {{version}}</a> · <a href="{{releases_url}}">Release notes on GitHub</a></p>
+    <p><a href="{{releases_url}}">Release notes on GitHub</a></p>
 
     <h2 id="v0-14-0">Portnaut 0.14.0 · 5 December 2026</h2>
     <p><strong>When a game crashes, Portnaut now says so, and helps you report it.</strong></p>
