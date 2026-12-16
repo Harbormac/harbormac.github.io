@@ -22,6 +22,8 @@ from html.parser import HTMLParser
 
 SITE = "https://portnaut.com"
 VERSION = "0.15.0"
+# The day VERSION was released. Pages that show the version count as changed on this day.
+RELEASE_DATE = "2026-12-11"
 RELEASES_URL = "https://github.com/BuiltByArgo/Portnaut/releases"
 DOWNLOAD_URL = "https://github.com/BuiltByArgo/Portnaut/releases/latest"
 SOURCE_URL = "https://github.com/BuiltByArgo/Portnaut"
@@ -49,7 +51,6 @@ REDIRECT_PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <title>Moved – Portnaut</title>
-<meta name="robots" content="noindex">
 <link rel="canonical" href="{site}{path}">
 <meta http-equiv="refresh" content="0; url={target}">
 </head>
@@ -58,6 +59,17 @@ REDIRECT_PAGE = """<!doctype html>
 </body>
 </html>
 """
+# Short versions of the nodes the home page defines in full. A page that refers to one of them carries
+# its stub, because search engines read each page's structured data on its own.
+STUBS = {
+    "/#builtbyargo": {"@type": "Organization", "name": "Built by Argo", "url": "https://github.com/BuiltByArgo",
+                      "logo": {"@type": "ImageObject", "url": "{{site}}/built-by-argo.png"}, "sameAs": ["https://github.com/BuiltByArgo", "{{kofi_url}}"]},
+    "/#website": {"@type": "WebSite", "url": "{{site}}/", "name": "Portnaut", "publisher": {"@id": "{{site}}/#builtbyargo"}},
+    "/#app": {"@type": "SoftwareApplication", "name": "Portnaut", "url": "{{site}}/", "applicationCategory": "GameApplication",
+              "operatingSystem": "macOS 14.6 or later on Apple silicon", "softwareVersion": "{{version}}", "downloadUrl": "{{download_url}}",
+              "isAccessibleForFree": True, "license": "https://opensource.org/license/mit",
+              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@id": "{{site}}/#builtbyargo"}},
+}
 SHOT_SIZES = {"library": (1600, 1166), "bottles": (1600, 1166), "game-settings": (1600, 1166),
               "snapshots": (1600, 1166), "component-updates": (1600, 1166)}
 
@@ -110,7 +122,8 @@ def build():
         shutil.copy2(os.path.join(SRC, "root", name), os.path.join(OUT, name))
     layout = open(os.path.join(SRC, "layout.html"), encoding="utf-8").read()
     common = {"site": SITE, "version": VERSION, "download_url": DOWNLOAD_URL, "releases_url": RELEASES_URL, "source_url": SOURCE_URL,
-              "kofi_url": KOFI_URL, "support_email": SUPPORT_EMAIL, "zip_sha256": ZIP_SHA256, "zip_size": ZIP_SIZE}
+              "kofi_url": KOFI_URL, "support_email": SUPPORT_EMAIL, "zip_sha256": ZIP_SHA256, "zip_size": ZIP_SIZE,
+              "release_date": "%d %s" % (int(RELEASE_DATE[8:]), datetime.date.fromisoformat(RELEASE_DATE).strftime("%B %Y"))}
     pages = read_pages()
     for page in pages:
         path = page["path"]
@@ -124,6 +137,14 @@ def build():
             questions = re.findall(r"<details[^>]*>\s*<summary>(.*?)</summary>(.*?)</details>", body, re.S)
             jsonld.append({"@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in questions]})
+        # Add a stub for every node the page refers to but doesn't define (stubs can refer to each other).
+        while True:
+            text = json.dumps(jsonld)
+            missing = [key for key in STUBS if '"{{site}}%s"' % key in text
+                       and not any(node.get("@id") == "{{site}}" + key for node in jsonld)]
+            if not missing:
+                break
+            jsonld += [dict({"@id": "{{site}}" + key}, **STUBS[key]) for key in missing]
         graph = {"@context": "https://schema.org", "@graph": jsonld}
         values = dict(common)
         values.update({
@@ -141,6 +162,11 @@ def build():
             "body": body.strip(),
         })
         out = fill(layout, values)
+        if not jsonld:
+            out = re.sub(r'<script type="application/ld\+json">\s*\{.*?\}\s*</script>\n', "", out, flags=re.S)
+        if path == "/404.html":
+            # A missing page has no address of its own to name as canonical.
+            out = out.replace('<link rel="canonical" href="%s/">\n' % SITE, "")
         # Mark the current page in the main navigation.
         out = out.replace('<li><a href="%s">' % path, '<li><a href="%s" aria-current="page">' % path, 1)
         target = os.path.join(OUT, "404.html") if path == "/404.html" else os.path.join(OUT, path.strip("/"), "index.html")
@@ -152,10 +178,14 @@ def build():
         os.makedirs(folder, exist_ok=True)
         open(os.path.join(folder, "index.html"), "w", encoding="utf-8").write(
             REDIRECT_PAGE.format(site=SITE, path=target.partition("#")[0], target=target))
-    # Each page's own date of change: its structured data's dateModified, or "modified" in its settings.
+    # Each page's own date of change: its structured data's dateModified, or "modified" in its settings,
+    # or the release date if the page shows the version and that is newer.
     def modified(page):
         found = re.search(r'"dateModified": "(\d{4}-\d\d-\d\d)"', json.dumps(page.get("jsonld", [])))
-        return found.group(1) if found else page.get("modified")
+        own = found.group(1) if found else page.get("modified")
+        if "{{version}}" in page["body"] + page["description"]:
+            return max(filter(None, [own, RELEASE_DATE]))
+        return own
     urls = "".join("  <url><loc>%s%s</loc>%s</url>\n" % (SITE, p["path"], "<lastmod>%s</lastmod>" % modified(p) if modified(p) else "")
                    for p in pages if not p.get("noindex"))
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
@@ -172,8 +202,9 @@ def build():
         "# Portnaut\n\n> Portnaut is a free, open-source Mac app for playing Windows PC games on Apple silicon through Wine. "
         "It sets up Steam, Epic Games, the EA app, Ubisoft Connect, Battle.net, the Rockstar Games Launcher, GOG Galaxy and Amazon Games, "
         "and picks a graphics renderer (DXMT, D3DMetal, DXVK or Wine's own) for each game. Version %s, public beta, by Built by Argo.\n\n"
+        "Source code: %s (MIT licence). Release notes: %s/whats-new/\n\n"
         "Games with kernel-level anti-cheat don't run. Pages say what was tested with Portnaut and what comes from players' reports.\n\n%s"
-        % (VERSION, "\n".join("## %s\n\n%s\n" % (name, "\n".join(entry(p) for p in group)) for name, group in groups if group)))
+        % (VERSION, SOURCE_URL, SITE, "\n".join("## %s\n\n%s\n" % (name, "\n".join(entry(p) for p in group)) for name, group in groups if group)))
     # Plain files: GitHub Pages must not run them through Jekyll.
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     return pages
@@ -244,6 +275,9 @@ def check(pages):
         for line in re.findall(r'<p class="tested">(.*?)</p>', page["body"]):
             if "{{version}}" in line and re.search(r"tested|played", line, re.I):
                 problems.append('%s: a "tested" line must name the version really tested, not {{version}}' % page["path"])
+            # The version changes with every release; a date typed next to it doesn't, and goes wrong.
+            if "{{version}}" in line and re.search(r"\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d", line):
+                problems.append('%s: a "tested" line pairs {{version}} with a typed date; use {{release_date}} or name the version' % page["path"])
     for page in pages:
         parser = Page()
         parser.feed(open(page["output"], encoding="utf-8").read())

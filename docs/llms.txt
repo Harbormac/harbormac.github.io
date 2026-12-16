@@ -2,6 +2,8 @@
 
 > Portnaut is a free, open-source Mac app for playing Windows PC games on Apple silicon through Wine. It sets up Steam, Epic Games, the EA app, Ubisoft Connect, Battle.net, the Rockstar Games Launcher, GOG Galaxy and Amazon Games, and picks a graphics renderer (DXMT, D3DMetal, DXVK or Wine's own) for each game. Version 0.15.0, public beta, by Built by Argo.
 
+Source code: https://github.com/BuiltByArgo/Portnaut (MIT licence). Release notes: https://portnaut.com/whats-new/
+
 Games with kernel-level anti-cheat don't run. Pages say what was tested with Portnaut and what comes from players' reports.
 
 ## Portnaut

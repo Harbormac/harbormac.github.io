@@ -61,6 +61,49 @@
      "item": "https://portnaut.com/about/"
     }
    ]
+  },
+  {
+   "@id": "https://portnaut.com/#website",
+   "@type": "WebSite",
+   "url": "https://portnaut.com/",
+   "name": "Portnaut",
+   "publisher": {
+    "@id": "https://portnaut.com/#builtbyargo"
+   }
+  },
+  {
+   "@id": "https://portnaut.com/#app",
+   "@type": "SoftwareApplication",
+   "name": "Portnaut",
+   "url": "https://portnaut.com/",
+   "applicationCategory": "GameApplication",
+   "operatingSystem": "macOS 14.6 or later on Apple silicon",
+   "softwareVersion": "0.15.0",
+   "downloadUrl": "https://github.com/BuiltByArgo/Portnaut/releases/latest",
+   "isAccessibleForFree": true,
+   "license": "https://opensource.org/license/mit",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+   },
+   "author": {
+    "@id": "https://portnaut.com/#builtbyargo"
+   }
+  },
+  {
+   "@id": "https://portnaut.com/#builtbyargo",
+   "@type": "Organization",
+   "name": "Built by Argo",
+   "url": "https://github.com/BuiltByArgo",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://portnaut.com/built-by-argo.png"
+   },
+   "sameAs": [
+    "https://github.com/BuiltByArgo",
+    "https://ko-fi.com/A2H229BWWV"
+   ]
   }
  ]
 }
@@ -99,7 +142,7 @@
     <h2 id="testing">How things are tested, and what the labels mean</h2>
     <p>A page about running games is only useful if you can tell what was really tried. Every guide here says so under its title, in one of three ways:</p>
     <ul>
-      <li><strong>Tested with Portnaut:</strong> we did it ourselves, on our own Mac (a MacBook Pro with an M4 Pro), and the page names the Portnaut version or the month. So far that covers Assassin's Creed III Remastered through Ubisoft Connect, and each launcher up to its sign-in page.</li>
+      <li><strong>Tested with Portnaut:</strong> we did it ourselves, on our own Mac (a MacBook Pro with an M4 Pro), and the page names the Portnaut version or the month. So far that covers Assassin's Creed III Remastered through Ubisoft Connect, most launchers up to their sign-in page, and the EA app up to its installer's agreement screen.</li>
       <li><strong>Played on a Mac, as recorded in Highball's database:</strong> the maintainer of <a href="https://github.com/gauthierpiarrette/highball-db">Highball's open compatibility database</a> played it, with the Wine build Portnaut also installs or one close to it. We haven't played it through Portnaut.</li>
       <li><strong>Players report:</strong> Mac players sent a report with their chip, macOS version and a rating. Nobody has verified it. <a href="/games/">The games list</a> is made from these.</li>
     </ul>
@@ -158,6 +201,8 @@
           <li><a href="/guides/gog-games-on-mac/">GOG games on Mac</a></li>
           <li><a href="/guides/boot-camp-apple-silicon/">Boot Camp on Apple silicon?</a></li>
           <li><a href="/guides/open-exe-files-on-mac/">Open .exe files on a Mac</a></li>
+          <li><a href="/guides/install-wine-on-mac/">Install Wine on a Mac</a></li>
+          <li><a href="/guides/game-porting-toolkit/">Game Porting Toolkit</a></li>
           <li><a href="/guides/dxmt-vs-d3dmetal-vs-dxvk/">DXMT vs D3DMetal vs DXVK</a></li>
           <li><a href="/guides/whisky-alternative/">Whisky alternatives</a></li>
           <li><a href="/guides/troubleshooting/">Troubleshooting</a></li>
