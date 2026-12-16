@@ -7,7 +7,7 @@
  "description": "Play Windows PC games on an Apple silicon Mac or MacBook, step by step: check for a Mac version, set up your game store in Portnaut, and know what won't run.",
  "faq": true,
  "jsonld": [
-  {"@type": "TechArticle", "@id": "{{site}}/guides/play-pc-games-on-mac/#article", "headline": "How to play PC games on a Mac", "url": "{{site}}/guides/play-pc-games-on-mac/", "inLanguage": "en", "datePublished": "2026-11-03", "dateModified": "2026-12-05", "image": "{{site}}/assets/og-play-pc-games-on-mac.jpg", "author": {"@id": "{{site}}/#builtbyargo"}, "publisher": {"@id": "{{site}}/#builtbyargo"}, "about": {"@id": "{{site}}/#app"}, "isPartOf": {"@id": "{{site}}/#website"}},
+  {"@type": "TechArticle", "@id": "{{site}}/guides/play-pc-games-on-mac/#article", "headline": "How to play PC games on a Mac", "url": "{{site}}/guides/play-pc-games-on-mac/", "inLanguage": "en", "datePublished": "2026-11-03", "dateModified": "2026-12-16", "image": "{{site}}/assets/og-play-pc-games-on-mac.jpg", "author": {"@id": "{{site}}/#builtbyargo"}, "publisher": {"@id": "{{site}}/#builtbyargo"}, "about": {"@id": "{{site}}/#app"}, "isPartOf": {"@id": "{{site}}/#website"}},
   {"@type": "BreadcrumbList", "itemListElement": [
    {"@type": "ListItem", "position": 1, "name": "Portnaut", "item": "{{site}}/"},
    {"@type": "ListItem", "position": 2, "name": "Guides", "item": "{{site}}/guides/"},
@@ -19,7 +19,7 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">PC games on a Mac</li></ol></nav>
     <h1>How to play PC games on a Mac</h1>
     <p class="lead">Most PC games are made for Windows, but many of them run on a Mac or MacBook with Apple silicon, with no copy of Windows. This guide takes you from “does it have a Mac version?” to pressing Play, and says plainly what won't work.</p>
-    <p class="tested">Portnaut {{version}} · Updated 5 December 2026</p>
+    <p class="tested">Portnaut {{version}} · Updated 16 December 2026</p>
   </div>
 </div>
 
@@ -77,7 +77,6 @@
     <ul>
       <li><a href="/guides/gta-5-on-mac/">GTA 5</a>: story mode, not GTA Online</li>
       <li><a href="/guides/red-dead-redemption-2-on-mac/">Red Dead Redemption 2</a>: the story, after one component update</li>
-      <li><a href="/guides/guardians-of-the-galaxy-on-mac/">Marvel's Guardians of the Galaxy</a></li>
       <li><a href="/guides/metaphor-refantazio-on-mac/">Metaphor: ReFantazio</a></li>
       <li><a href="/guides/ubisoft-connect-on-mac/">Assassin's Creed III Remastered</a>, the game Portnaut has been tested with most</li>
     </ul>
@@ -87,21 +86,40 @@
     <ul>
       <li><strong>Pro, Max and newer chips</strong> are noticeably faster in demanding games.</li>
       <li><strong>Memory counts.</strong> Large open-world games can use most of 16 GB; with less, they slow down when macOS starts swapping.</li>
-      <li><strong>A MacBook Air has no fan,</strong> so a demanding game can slow down after a while. Lighter and older games are fine. <a href="/guides/macbook-air-pc-games/">What players report on a MacBook Air</a>, and <a href="/guides/macbook-neo-pc-games/">on a MacBook Neo</a>.</li>
+      <li><strong>A MacBook Air has no fan,</strong> so a demanding game can slow down after a while. Lighter and older games are fine. <a href="/faq/#macbook-air">What players report on a MacBook Air</a>, and <a href="/faq/#macbook-neo">on a MacBook Neo</a>.</li>
       <li><strong>Find My Best Setup</strong> in Portnaut plays a game on each renderer that can run it, measures every round on your Mac, and keeps the fastest.</li>
     </ul>
 
-    <h2 id="other-ways">Other ways to play</h2>
-    <ul>
-      <li><strong>Cloud gaming,</strong> such as GeForce NOW or Xbox Cloud Gaming, streams games from a PC elsewhere. It's the way to play online games whose anti-cheat won't run on a Mac, if the service offers them.</li>
-      <li><strong>A virtual machine</strong> runs a whole copy of Windows for Arm, which suits Windows apps more than games. Boot Camp doesn't exist on Macs with Apple silicon: <a href="/guides/boot-camp-apple-silicon/">what to use instead of Boot Camp</a>.</li>
-    </ul>
-    <p><a href="/guides/windows-emulator-for-mac/">All the options compared</a>.</p>
+    <h2 id="other-ways">Is there a Windows emulator for Mac? The other ways compared</h2>
+    <p>Not one that's fast enough for games, and you don't need one. An emulator imitates a whole PC in software, which is far too slow for modern games. What Portnaut does is translation: Wine provides the parts of Windows that games call, directly on macOS; Rosetta translates the game's Intel code for Apple silicon; and a renderer such as DXMT or D3DMetal translates its DirectX graphics to Metal (<a href="/guides/dxmt-vs-d3dmetal-vs-dxvk/">how the renderers compare</a>). No copy of Windows runs at all. There are three other ways to play Windows games on a Mac:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">Portnaut (Wine)</th><th scope="col">Virtual machine</th><th scope="col">Cloud gaming</th><th scope="col">Boot Camp</th></tr></thead>
+        <tbody>
+          <tr><td><strong>How it works</strong></td><td>Runs Windows programs directly on macOS</td><td>Runs a whole copy of Windows inside macOS</td><td>Streams games from a PC in a data centre</td><td>Installs Windows next to macOS</td></tr>
+          <tr><td><strong>Apple silicon Macs</strong></td><td>Yes</td><td>Yes, with Windows for Arm</td><td>Yes</td><td>No, Intel Macs only</td></tr>
+          <tr><td><strong>Windows licence</strong></td><td>Not needed</td><td>Needed</td><td>Not needed</td><td>Needed</td></tr>
+          <tr><td><strong>Cost</strong></td><td>Free</td><td>Windows licence, and some apps are paid</td><td>A subscription; some have a limited free tier</td><td>Windows licence</td></tr>
+          <tr><td><strong>Games</strong></td><td>Many DirectX 9–12 games; not kernel-level anti-cheat</td><td>Limited 3D graphics, so demanding games often struggle</td><td>Only games the service supports</td><td>Nearly all</td></tr>
+          <tr><td><strong>Works offline</strong></td><td>Yes</td><td>Yes</td><td>No, needs a fast connection</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 id="virtual-machine">A virtual machine</h3>
+    <p>Parallels Desktop, VMware Fusion or UTM run Windows 11 for Arm inside macOS, and Windows then runs Intel programs through its own translation. That suits Windows software that needs a full copy of Windows, such as business apps, except programs that bring their own Intel drivers. For games it's less good: it needs a Windows licence, a lot of memory and disk space, and its 3D graphics support is limited, so demanding games often run slowly or not at all.</p>
+    <h3 id="cloud-gaming">Cloud gaming</h3>
+    <p>GeForce NOW and Xbox Cloud Gaming run games on their own PCs and stream the picture to your Mac. It's the way to play online games whose kernel-level anti-cheat won't run through Wine, if the service offers them, and it suits Macs with little free space. It needs a fast, stable connection and a subscription.</p>
+    <h3 id="boot-camp">Boot Camp</h3>
+    <p>Boot Camp installs Windows next to macOS and runs nearly every game, but only on Intel Macs. Macs with Apple silicon can't use it: <a href="/guides/boot-camp-apple-silicon/">what to use instead of Boot Camp</a>.</p>
 
     <h2 id="faq">Questions</h2>
     <details>
       <summary>Can you play PC games on a Mac?</summary>
       <p>Yes, many of them. Games with a Mac version run directly. Windows-only games run through Wine, which Portnaut sets up for free on Macs with Apple silicon. Games with kernel-level anti-cheat don't run, and some games run only their single-player part.</p>
+    </details>
+    <details>
+      <summary>Is there a free Windows emulator for Mac?</summary>
+      <p>For games, the free option is Portnaut. It isn't an emulator: it runs Windows games through Wine, with Rosetta and a graphics renderer, so no copy of Windows and no Windows licence is needed. Virtual machines need a Windows licence and handle demanding games poorly.</p>
     </details>
     <details>
       <summary>Do I need Windows to play PC games on a Mac?</summary>
@@ -121,6 +139,6 @@
     </details>
 
     <p>Next: <a href="/guides/steam-on-mac/">Steam on a Mac</a> · <a href="/guides/boot-camp-apple-silicon/">Boot Camp on Apple silicon?</a> · <a href="/guides/troubleshooting/">Troubleshooting</a></p>
-    <p class="muted"><small>Steam, Epic Games, EA, Ubisoft Connect, Battle.net, GOG, Rockstar Games, Amazon Games, GeForce NOW, Xbox Cloud Gaming and Boot Camp are trademarks of their owners. Portnaut is not affiliated with them.</small></p>
+    <p class="muted"><small>Steam, Epic Games, EA, Ubisoft Connect, Battle.net, GOG, Rockstar Games, Amazon Games, GeForce NOW, Xbox Cloud Gaming, Parallels Desktop, VMware Fusion, UTM and Boot Camp are trademarks of their owners. Portnaut is not affiliated with them.</small></p>
   </div>
 </article>

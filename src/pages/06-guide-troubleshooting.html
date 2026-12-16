@@ -6,7 +6,7 @@
  "image_alt": "Portnaut guide: troubleshooting",
  "description": "Fixes for common problems with Windows games on a Mac in Portnaut: the app won't open, Rosetta, black screens, crashes, launchers, controllers and slow games.",
  "jsonld": [
-  {"@type": "TechArticle", "@id": "{{site}}/guides/troubleshooting/#article", "headline": "Windows games on a Mac not working? Fixes for common problems", "url": "{{site}}/guides/troubleshooting/", "inLanguage": "en", "datePublished": "2026-10-30", "dateModified": "2026-12-05", "image": ["{{site}}/assets/og-troubleshooting.jpg", "{{site}}/assets/snapshots-1600.jpg"], "author": {"@id": "{{site}}/#builtbyargo"}, "publisher": {"@id": "{{site}}/#builtbyargo"}, "about": {"@id": "{{site}}/#app"}, "isPartOf": {"@id": "{{site}}/#website"}},
+  {"@type": "TechArticle", "@id": "{{site}}/guides/troubleshooting/#article", "headline": "Windows games on a Mac not working? Fixes for common problems", "url": "{{site}}/guides/troubleshooting/", "inLanguage": "en", "datePublished": "2026-10-30", "dateModified": "2026-12-16", "image": ["{{site}}/assets/og-troubleshooting.jpg", "{{site}}/assets/snapshots-1600.jpg"], "author": {"@id": "{{site}}/#builtbyargo"}, "publisher": {"@id": "{{site}}/#builtbyargo"}, "about": {"@id": "{{site}}/#app"}, "isPartOf": {"@id": "{{site}}/#website"}},
   {"@type": "BreadcrumbList", "itemListElement": [
    {"@type": "ListItem", "position": 1, "name": "Portnaut", "item": "{{site}}/"},
    {"@type": "ListItem", "position": 2, "name": "Guides", "item": "{{site}}/guides/"},
@@ -18,13 +18,13 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Troubleshooting</li></ol></nav>
     <h1>Troubleshooting Windows games on a Mac</h1>
     <p class="lead">Fixes for the problems people run into most with Portnaut, from the first start to a game that crashes. Find your problem below; each fix uses the same names you see in the app.</p>
-    <p class="tested">Written for Portnaut 0.12.0 · Updated 5 December 2026</p>
+    <p class="tested">Written for Portnaut 0.15.0, with problems players reported to us · Updated 16 December 2026</p>
   </div>
 </div>
 
 <article class="prose">
   <div class="wrap narrow">
-    <p><strong>On this page:</strong> <a href="#cant-be-opened">Portnaut can't be opened</a> · <a href="#rosetta">Rosetta</a> · <a href="#greyed-out">Greyed-out buttons</a> · <a href="#integrity-check">Failed download</a> · <a href="#black-screen">Black screen or crash</a> · <a href="#missing-components">Missing DLL errors</a> · <a href="#not-in-library">Game not in the library</a> · <a href="#launchers">Launchers</a> · <a href="#anti-cheat">Anti-cheat</a> · <a href="#controller">Controllers</a> · <a href="#slow">Slow games</a> · <a href="#after-update">After an update</a> · <a href="#get-help">Get help</a></p>
+    <p><strong>On this page:</strong> <a href="#cant-be-opened">Portnaut can't be opened</a> · <a href="#rosetta">Rosetta</a> · <a href="#greyed-out">Greyed-out buttons</a> · <a href="#integrity-check">Failed download</a> · <a href="#reported">Problems players reported</a> · <a href="#black-screen">Black screen or crash</a> · <a href="#missing-components">Missing DLL errors</a> · <a href="#not-in-library">Game not in the library</a> · <a href="#launchers">Launchers</a> · <a href="#anti-cheat">Anti-cheat</a> · <a href="#controller">Controllers</a> · <a href="#slow">Slow games</a> · <a href="#after-update">After an update</a> · <a href="#get-help">Get help</a></p>
 
     <h2 id="cant-be-opened">“Portnaut” can't be opened</h2>
     <p>Portnaut isn't notarized by Apple yet, so macOS can't check it and won't open it the first time. Nothing is wrong with your download. Allow it once:</p>
@@ -45,6 +45,24 @@
 
     <h2 id="integrity-check">A download “failed its integrity check”</h2>
     <p>Portnaut checks every download against its published SHA-256 checksum before installing it. When a file doesn't match, often because the download was interrupted, Portnaut installs nothing. It's safe to retry. If it keeps failing, <a href="#get-help">send diagnostics</a>.</p>
+
+    <h2 id="reported">Problems players reported to us, and what we found</h2>
+    <p>Each of these reached us by email or through Report a Problem in December 2026. We reproduced what we could on our own Mac, an M4 Pro.</p>
+
+    <h3 id="download-server-error">Prepare Portnaut stops with “The download server returned an error”</h3>
+    <p><strong>What happened:</strong> on Portnaut 0.14.1 and earlier, Prepare Portnaut failed on every Mac it hadn't run on before, whatever the connection. One of the files it downloads, a set of support libraries and renderers, was removed from the place it came from. <strong>Fix:</strong> <a href="/download/">download Portnaut 0.15.0 or later</a>, which takes the same file, with the same checksum, from Highball's copy. Your bottles and games stay as they are.</p>
+
+    <h3 id="visual-cpp-code">The Visual C++ installer “exited with code 102”</h3>
+    <p><strong>What happened:</strong> a player installed Visual C++ 2015–2022 from the bottle's Windows components and Portnaut reported a failure with code 102. It wasn't one. Microsoft's installer ends with code 1638 when a newer Visual C++ is already installed, but a Mac program passes on only part of an exit code, so 1638 arrives as 102 (likewise 1641 and 3010, “done, restart needed”, arrive as 105 and 194). We checked this with Wine on our Mac. <strong>What to do:</strong> start the game anyway: code 102 means a newer Visual C++ is already installed. We've fixed Portnaut so the next version accepts these codes.</p>
+
+    <h3 id="unreal-visual-cpp">An Unreal Engine game says it needs Visual C++ 2015–2022, even after installing it</h3>
+    <p><strong>What happened:</strong> a Steam game made with Unreal Engine stopped with a message that it requires the Microsoft Visual C++ 2015–2022 Redistributable, and installing it changed nothing. The check isn't in the game: Steam starts a small program first that looks for Visual C++ in a way Wine doesn't answer (<a href="https://bugs.winehq.org/show_bug.cgi?id=56695">Wine bug 56695</a>). <strong>What should work:</strong> start the game's own program, which skips that check. With Steam open in the bottle, choose <strong>Programs › Add Game…</strong>, open the game's folder under <code>steamapps/common</code>, then <code>Binaries/Win64</code>, and pick the file that ends in <code>-Shipping.exe</code>. Play that entry. We haven't confirmed this with that game yet; if it doesn't help, <a href="#get-help">send a report</a>.</p>
+
+    <h3 id="ubisoft-closes">Ubisoft Connect closes a few seconds after a game starts</h3>
+    <p><strong>What happened:</strong> one player's game, through Ubisoft Connect, ran one day and from the next day Ubisoft Connect closed itself 4 to 8 seconds after every game start. Its version hadn't changed, and switching renderer, rolling back the components and clearing Ubisoft's caches didn't help. <strong>Not solved yet.</strong> If it happens to you, <a href="#get-help">send a report</a> and attach the newest files from the bottle's <code>C:\Program Files (x86)\Ubisoft\Ubisoft Game Launcher\crashes</code> folder (open the bottle's C: drive from <strong>Programs › Open C: Drive in Finder</strong>). Those crash files say where it fails.</p>
+
+    <h3 id="microphone">Voice chat sends silence</h3>
+    <p><strong>What happened:</strong> in an online game's voice chat, other players heard nothing. macOS had never asked whether Portnaut may use the microphone, so it quietly gave games silence. We reproduced it with FNAF Online Multiplayer. <strong>Fix:</strong> Portnaut 0.13.1 and later ask for the microphone the first time a game wants it. If you chose Don't Allow, turn Portnaut on in <strong>System Settings › Privacy &amp; Security › Microphone</strong>.</p>
 
     <h2 id="black-screen">A game shows a black screen or crashes at start</h2>
     <p>Most of the time the renderer is the cause. Try these in order:</p>
@@ -86,7 +104,7 @@
     <p>If a launcher worked before and stopped, <a href="#after-update">restore a snapshot</a> from before the problem started.</p>
 
     <h2 id="anti-cheat">An online game with anti-cheat won't start</h2>
-    <p>Games with kernel-level anti-cheat, such as many competitive shooters, Battlefield and EA Sports FC, don't run under Wine, whatever the settings. No fix in Portnaut changes that. A cloud gaming service may offer them. <a href="/guides/windows-emulator-for-mac/#cloud-gaming">More about cloud gaming</a>.</p>
+    <p>Games with kernel-level anti-cheat, such as many competitive shooters, Battlefield and EA Sports FC, don't run under Wine, whatever the settings. No fix in Portnaut changes that. A cloud gaming service may offer them. <a href="/guides/play-pc-games-on-mac/#cloud-gaming">More about cloud gaming</a>.</p>
 
     <h2 id="controller">A controller isn't detected</h2>
     <ol>

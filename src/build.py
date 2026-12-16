@@ -36,6 +36,28 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
 OUT = os.path.join(ROOT, "docs")
 RELEASE_ASSETS = os.path.join(os.path.dirname(ROOT), "portnaut-release", "release-assets")
+# Pages that were removed or merged: the old address forwards at once, and names the new one as
+# canonical, which Google treats as a redirect (GitHub Pages can't send real ones). No page may link
+# to an old address.
+REDIRECTS = {
+    "/guides/macbook-air-pc-games/": "/faq/#macbook-air",
+    "/guides/macbook-neo-pc-games/": "/faq/#macbook-neo",
+    "/guides/windows-emulator-for-mac/": "/guides/play-pc-games-on-mac/#other-ways",
+}
+REDIRECT_PAGE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved – Portnaut</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{site}{path}">
+<meta http-equiv="refresh" content="0; url={target}">
+</head>
+<body>
+<p>This page has moved: <a href="{target}">{site}{target}</a>.</p>
+</body>
+</html>
+"""
 SHOT_SIZES = {"library": (1600, 1166), "bottles": (1600, 1166), "game-settings": (1600, 1166),
               "snapshots": (1600, 1166), "component-updates": (1600, 1166)}
 
@@ -125,6 +147,11 @@ def build():
         os.makedirs(os.path.dirname(target), exist_ok=True)
         open(target, "w", encoding="utf-8").write(out)
         page["output"] = target
+    for old, target in REDIRECTS.items():
+        folder = os.path.join(OUT, old.strip("/"))
+        os.makedirs(folder, exist_ok=True)
+        open(os.path.join(folder, "index.html"), "w", encoding="utf-8").write(
+            REDIRECT_PAGE.format(site=SITE, path=target.partition("#")[0], target=target))
     # Each page's own date of change: its structured data's dateModified, or "modified" in its settings.
     def modified(page):
         found = re.search(r'"dateModified": "(\d{4}-\d\d-\d\d)"', json.dumps(page.get("jsonld", [])))
@@ -209,6 +236,9 @@ def check_release():
 
 def check(pages):
     problems, parsed, titles, descriptions = check_release(), {}, {}, {}
+    for old, target in REDIRECTS.items():
+        if any(page["path"] == old for page in pages):
+            problems.append("%s is both a page and a forwarded old address" % old)
     for page in pages:
         # A version filled in automatically would claim tests of a release nobody tested.
         for line in re.findall(r'<p class="tested">(.*?)</p>', page["body"]):
@@ -243,10 +273,16 @@ def check(pages):
             if not href.startswith("/"):
                 continue
             target, _, anchor = href.partition("#")
-            if target not in parsed and not os.path.exists(os.path.join(OUT, target.lstrip("/"))):
+            if target in REDIRECTS:
+                problems.append("%s: link to %s, which now forwards to %s" % (where, href, REDIRECTS[target]))
+            elif target not in parsed and not os.path.exists(os.path.join(OUT, target.lstrip("/"))):
                 problems.append("%s: link to %s, which does not exist" % (where, href))
             elif anchor and target in parsed and anchor not in parsed[target].ids:
                 problems.append("%s: link to %s, but that page has no id %s" % (where, href, anchor))
+    for old, target in REDIRECTS.items():
+        page, _, anchor = target.partition("#")
+        if page not in parsed or (anchor and anchor not in parsed[page].ids):
+            problems.append("%s forwards to %s, which does not exist" % (old, target))
     for kind, seen in (("title", titles), ("description", descriptions)):
         for text, paths in seen.items():
             if len(paths) > 1:
