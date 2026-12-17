@@ -6,7 +6,7 @@
  "image_alt": "Portnaut guide: troubleshooting",
  "description": "Fixes for common problems with Windows games on a Mac in Portnaut: the app won't open, Rosetta, black screens, crashes, launchers, controllers and slow games.",
  "jsonld": [
-  {"@type": "TechArticle", "@id": "{{site}}/guides/troubleshooting/#article", "headline": "Windows games on a Mac not working? Fixes for common problems", "url": "{{site}}/guides/troubleshooting/", "inLanguage": "en", "datePublished": "2026-10-30", "dateModified": "2026-12-16", "image": ["{{site}}/assets/og-troubleshooting.jpg", "{{site}}/assets/snapshots-1600.jpg"], "author": {"@id": "{{site}}/#builtbyargo"}, "publisher": {"@id": "{{site}}/#builtbyargo"}, "about": {"@id": "{{site}}/#app"}, "isPartOf": {"@id": "{{site}}/#website"}},
+  {"@type": "TechArticle", "@id": "{{site}}/guides/troubleshooting/#article", "headline": "Windows games on a Mac not working? Fixes for common problems", "url": "{{site}}/guides/troubleshooting/", "inLanguage": "en", "datePublished": "2026-10-30", "dateModified": "2026-12-17", "image": ["{{site}}/assets/og-troubleshooting.jpg", "{{site}}/assets/snapshots-1600.jpg"], "author": {"@id": "{{site}}/#builtbyargo"}, "publisher": {"@id": "{{site}}/#builtbyargo"}, "about": {"@id": "{{site}}/#app"}, "isPartOf": {"@id": "{{site}}/#website"}},
   {"@type": "BreadcrumbList", "itemListElement": [
    {"@type": "ListItem", "position": 1, "name": "Portnaut", "item": "{{site}}/"},
    {"@type": "ListItem", "position": 2, "name": "Guides", "item": "{{site}}/guides/"},
@@ -18,7 +18,7 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Troubleshooting</li></ol></nav>
     <h1>Troubleshooting Windows games on a Mac</h1>
     <p class="lead">Fixes for the problems people run into most with Portnaut, from the first start to a game that crashes. Find your problem below; each fix uses the same names you see in the app.</p>
-    <p class="tested">Written for Portnaut 0.15.0, with problems players reported to us · Updated 16 December 2026</p>
+    <p class="tested">Written for Portnaut 0.15.0, with problems players reported to us · Updated 17 December 2026</p>
   </div>
 </div>
 
@@ -58,8 +58,8 @@
     <h3 id="unreal-visual-cpp">An Unreal Engine game says it needs Visual C++ 2015–2022, even after installing it</h3>
     <p><strong>What happened:</strong> a Steam game made with Unreal Engine stopped with a message that it requires the Microsoft Visual C++ 2015–2022 Redistributable, and installing it changed nothing. The check isn't in the game: Steam starts a small program first that looks for Visual C++ in a way Wine doesn't answer (<a href="https://bugs.winehq.org/show_bug.cgi?id=56695">Wine bug 56695</a>). <strong>What should work:</strong> start the game's own program, which skips that check. With Steam open in the bottle, choose <strong>Programs › Add Game…</strong>, open the game's folder under <code>steamapps/common</code>, then <code>Binaries/Win64</code>, and pick the file that ends in <code>-Shipping.exe</code>. Play that entry. We haven't confirmed this with that game yet; if it doesn't help, <a href="#get-help">send a report</a>.</p>
 
-    <h3 id="ubisoft-closes">Ubisoft Connect closes a few seconds after a game starts</h3>
-    <p><strong>What happened:</strong> one player's game, through Ubisoft Connect, ran one day and from the next day Ubisoft Connect closed itself 4 to 8 seconds after every game start. Its version hadn't changed, and switching renderer, rolling back the components and clearing Ubisoft's caches didn't help. <strong>Not solved yet.</strong> If it happens to you, <a href="#get-help">send a report</a> and attach the newest files from the bottle's <code>C:\Program Files (x86)\Ubisoft\Ubisoft Game Launcher\crashes</code> folder (open the bottle's C: drive from <strong>Programs › Open C: Drive in Finder</strong>). Those crash files say where it fails.</p>
+    <h3 id="ubisoft-closes">Ubisoft Connect closes by itself within a minute</h3>
+    <p><strong>What happened:</strong> one player's Ubisoft Connect ran their game for hours one evening, and from the next day it closed itself 25 to 50 seconds after every start, with or without a game. Their report shows Connect ends with a Windows error (c0000409) that stops it at once, so Ubisoft's own <code>crashes</code> folder stays empty. Connect updating itself later and a newer Wine didn't change it, and neither did switching renderer, rolling back the components or clearing Ubisoft's caches. <strong>Not solved yet.</strong> <strong>What to try:</strong> keep your bottle, make a second one with <strong>Bottles › New Bottle…</strong> and <strong>Ubisoft Connect</strong>, install and sign in, then leave Connect open for two minutes without starting anything. Whether it stays open tells us if the problem is in the bottle or in Connect. If it happens to you, <a href="#get-help">send a report</a> from Portnaut: it includes Connect's own log.</p>
 
     <h3 id="microphone">Voice chat sends silence</h3>
     <p><strong>What happened:</strong> in an online game's voice chat, other players heard nothing. macOS had never asked whether Portnaut may use the microphone, so it quietly gave games silence. We reproduced it with FNAF Online Multiplayer. <strong>Fix:</strong> Portnaut 0.13.1 and later ask for the microphone the first time a game wants it. If you chose Don't Allow, turn Portnaut on in <strong>System Settings › Privacy &amp; Security › Microphone</strong>.</p>
