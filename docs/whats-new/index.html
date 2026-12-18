@@ -45,7 +45,7 @@
     "@id": "https://portnaut.com/#app"
    },
    "datePublished": "2026-10-30",
-   "dateModified": "2026-12-11"
+   "dateModified": "2026-12-19"
   },
   {
    "@type": "BreadcrumbList",
@@ -80,7 +80,7 @@
    "url": "https://portnaut.com/",
    "applicationCategory": "GameApplication",
    "operatingSystem": "macOS 14.6 or later on Apple silicon",
-   "softwareVersion": "0.15.0",
+   "softwareVersion": "0.15.1",
    "downloadUrl": "https://github.com/BuiltByArgo/Portnaut/releases/latest",
    "isAccessibleForFree": true,
    "license": "https://opensource.org/license/mit",
@@ -130,12 +130,24 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li aria-current="page">What's new</li></ol></nav>
     <h1>What's new in Portnaut</h1>
     <p class="lead">The changes in each version of Portnaut, newest first. Every release is also on GitHub, with its download and checksum.</p>
-    <p class="tested">Latest version: Portnaut 0.15.0 · 11 December 2026</p>
+    <p class="tested">Latest version: Portnaut 0.15.1 · 19 December 2026</p>
   </div>
 </div>
 
 <article class="prose">
   <div class="wrap narrow">
+    <h2 id="v0-15-1">Portnaut 0.15.1 · 19 December 2026</h2>
+    <p><strong>Visual C++ installs no longer look like failures, Steam games can start on their own, and reports ask what you were doing.</strong></p>
+    <ul>
+      <li><strong>Visual C++ said it failed when it hadn't:</strong> if a bottle already had a newer Visual C++, installing it stopped with "exited with code 102". Portnaut now knows that code means a newer version is already there.</li>
+      <li><strong>Start a Steam game without going through Steam:</strong> some Unreal Engine games stop with a message that they need Visual C++, even when it's installed. That check sits in a small program Steam starts before the game. A new switch in the game's settings starts the game itself. Most games still need Steam open first.</li>
+      <li><strong>Report a Problem asks what you were doing:</strong> the line you type goes into the report and the email. Reports also say which game you started last, and how.</li>
+      <li><strong>Reports keep ordinary words:</strong> a game with "Ticket" in its name lost part of its folder path in a report. Passwords and tokens are still left out of Windows programs' logs.</li>
+    </ul>
+    <p>We tested the new switch with a stand-in program, not yet with a real Unreal Engine game from Steam. If you try one, tell us how it went.</p>
+    <p>Have 0.13.0 or later? Click Check for Updates in Portnaut's sidebar.</p>
+    <p><a href="/download/">Download Portnaut 0.15.1</a> · <a href="https://github.com/BuiltByArgo/Portnaut/releases">Release notes on GitHub</a></p>
+
     <h2 id="v0-15-0">Portnaut 0.15.0 · 11 December 2026</h2>
     <p><strong>Setting up Portnaut works again, and Portnaut notices more kinds of crashes.</strong></p>
     <ul>
@@ -144,8 +156,7 @@
       <li><strong>More crashes noticed:</strong> programs that end themselves when something goes wrong, as Ubisoft Connect did in a player's report, now get Portnaut's crash message and Report a Problem.</li>
       <li><strong>Better reports:</strong> Ubisoft Connect's own logs (without your Ubisoft account id), the messages Portnaut showed you, and whether Rosetta is installed.</li>
     </ul>
-    <p>Have 0.13.0 or later? Click Check for Updates in Portnaut's sidebar.</p>
-    <p><a href="/download/">Download Portnaut 0.15.0</a> · <a href="https://github.com/BuiltByArgo/Portnaut/releases">Release notes on GitHub</a></p>
+    <p><a href="https://github.com/BuiltByArgo/Portnaut/releases">Release notes on GitHub</a></p>
 
     <h2 id="v0-14-1">Portnaut 0.14.1 · 5 December 2026</h2>
     <p><strong>Older games that play music through DirectMusic can have their instruments.</strong></p>

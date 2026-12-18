@@ -6,7 +6,7 @@
  "image_alt": "Portnaut guide: troubleshooting",
  "description": "Fixes for common problems with Windows games on a Mac in Portnaut: the app won't open, Rosetta, black screens, crashes, launchers, controllers and slow games.",
  "jsonld": [
-  {"@type": "TechArticle", "@id": "{{site}}/guides/troubleshooting/#article", "headline": "Windows games on a Mac not working? Fixes for common problems", "url": "{{site}}/guides/troubleshooting/", "inLanguage": "en", "datePublished": "2026-10-30", "dateModified": "2026-12-17", "image": ["{{site}}/assets/og-troubleshooting.jpg", "{{site}}/assets/snapshots-1600.jpg"], "author": {"@id": "{{site}}/#builtbyargo"}, "publisher": {"@id": "{{site}}/#builtbyargo"}, "about": {"@id": "{{site}}/#app"}, "isPartOf": {"@id": "{{site}}/#website"}},
+  {"@type": "TechArticle", "@id": "{{site}}/guides/troubleshooting/#article", "headline": "Windows games on a Mac not working? Fixes for common problems", "url": "{{site}}/guides/troubleshooting/", "inLanguage": "en", "datePublished": "2026-10-30", "dateModified": "2026-12-19", "image": ["{{site}}/assets/og-troubleshooting.jpg", "{{site}}/assets/snapshots-1600.jpg"], "author": {"@id": "{{site}}/#builtbyargo"}, "publisher": {"@id": "{{site}}/#builtbyargo"}, "about": {"@id": "{{site}}/#app"}, "isPartOf": {"@id": "{{site}}/#website"}},
   {"@type": "BreadcrumbList", "itemListElement": [
    {"@type": "ListItem", "position": 1, "name": "Portnaut", "item": "{{site}}/"},
    {"@type": "ListItem", "position": 2, "name": "Guides", "item": "{{site}}/guides/"},
@@ -18,7 +18,7 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Troubleshooting</li></ol></nav>
     <h1>Troubleshooting Windows games on a Mac</h1>
     <p class="lead">Fixes for the problems people run into most with Portnaut, from the first start to a game that crashes. Find your problem below; each fix uses the same names you see in the app.</p>
-    <p class="tested">Written for Portnaut 0.15.0, with problems players reported to us · Updated 17 December 2026</p>
+    <p class="tested">Written for Portnaut 0.15.1, with problems players reported to us · Updated 19 December 2026</p>
   </div>
 </div>
 
@@ -53,10 +53,10 @@
     <p><strong>What happened:</strong> on Portnaut 0.14.1 and earlier, Prepare Portnaut failed on every Mac it hadn't run on before, whatever the connection. One of the files it downloads, a set of support libraries and renderers, was removed from the place it came from. <strong>Fix:</strong> <a href="/download/">download Portnaut 0.15.0 or later</a>, which takes the same file, with the same checksum, from Highball's copy. Your bottles and games stay as they are.</p>
 
     <h3 id="visual-cpp-code">The Visual C++ installer “exited with code 102”</h3>
-    <p><strong>What happened:</strong> a player installed Visual C++ 2015–2022 from the bottle's Windows components and Portnaut reported a failure with code 102. It wasn't one. Microsoft's installer ends with code 1638 when a newer Visual C++ is already installed, but a Mac program passes on only part of an exit code, so 1638 arrives as 102 (likewise 1641 and 3010, “done, restart needed”, arrive as 105 and 194). We checked this with Wine on our Mac. <strong>What to do:</strong> start the game anyway: code 102 means a newer Visual C++ is already installed. We've fixed Portnaut so the next version accepts these codes.</p>
+    <p><strong>What happened:</strong> a player installed Visual C++ 2015–2022 from the bottle's Windows components and Portnaut reported a failure with code 102. It wasn't one. Microsoft's installer ends with code 1638 when a newer Visual C++ is already installed, but a Mac program passes on only part of an exit code, so 1638 arrives as 102 (likewise 1641 and 3010, “done, restart needed”, arrive as 105 and 194). We checked this with Wine on our Mac. <strong>Fix:</strong> <a href="/download/">update to Portnaut 0.15.1</a> or later, which accepts these codes. On an older version, start the game anyway: code 102 means a newer Visual C++ is already installed.</p>
 
     <h3 id="unreal-visual-cpp">An Unreal Engine game says it needs Visual C++ 2015–2022, even after installing it</h3>
-    <p><strong>What happened:</strong> a Steam game made with Unreal Engine stopped with a message that it requires the Microsoft Visual C++ 2015–2022 Redistributable, and installing it changed nothing. The check isn't in the game: Steam starts a small program first that looks for Visual C++ in a way Wine doesn't answer (<a href="https://bugs.winehq.org/show_bug.cgi?id=56695">Wine bug 56695</a>). <strong>What should work:</strong> start the game's own program, which skips that check. With Steam open in the bottle, choose <strong>Programs › Add Game…</strong>, open the game's folder under <code>steamapps/common</code>, then <code>Binaries/Win64</code>, and pick the file that ends in <code>-Shipping.exe</code>. Play that entry. We haven't confirmed this with that game yet; if it doesn't help, <a href="#get-help">send a report</a>.</p>
+    <p><strong>What happened:</strong> a Steam game made with Unreal Engine stopped with a message that it requires the Microsoft Visual C++ 2015–2022 Redistributable, and installing it changed nothing. The check isn't in the game: Steam starts a small program first that looks for Visual C++ in a way Wine doesn't answer (<a href="https://bugs.winehq.org/show_bug.cgi?id=56695">Wine bug 56695</a>). <strong>What should work:</strong> start the game's own program, which skips that check. From Portnaut 0.15.1, open the game's settings (the sliders button beside <strong>Play</strong>) and turn on <strong>Start the game itself, not through Steam</strong>. Then start Steam, and press <strong>Play</strong> with Steam open. We haven't confirmed this with a real Unreal Engine game yet; if it doesn't help, <a href="#get-help">send a report</a>.</p>
 
     <h3 id="ubisoft-closes">Ubisoft Connect closes by itself within a minute</h3>
     <p><strong>What happened:</strong> one player's Ubisoft Connect ran their game for hours one evening, and from the next day it closed itself 25 to 50 seconds after every start, with or without a game. Their report shows Connect ends with a Windows error (c0000409) that stops it at once, so Ubisoft's own <code>crashes</code> folder stays empty. Connect updating itself later and a newer Wine didn't change it, and neither did switching renderer, rolling back the components or clearing Ubisoft's caches. <strong>Not solved yet.</strong> <strong>What to try:</strong> keep your bottle, make a second one with <strong>Bottles › New Bottle…</strong> and <strong>Ubisoft Connect</strong>, install and sign in, then leave Connect open for two minutes without starting anything. Whether it stays open tells us if the problem is in the bottle or in Connect. If it happens to you, <a href="#get-help">send a report</a> from Portnaut: it includes Connect's own log.</p>
@@ -133,7 +133,7 @@
     <h2 id="get-help">Still stuck? Report a problem</h2>
     <ol>
       <li>Choose <strong>Help › Report a Problem…</strong> in Portnaut, or <strong>Report a Problem…</strong> on the Diagnostics page or in the message Portnaut shows when a game crashes.</li>
-      <li>Portnaut saves the report to your Downloads folder. It leaves out your name, email addresses and passwords; you can read it before you send it.</li>
+      <li>Type a line about what you were doing (from Portnaut 0.15.1), then choose <strong>Create Report</strong>. Portnaut saves the report to your Downloads folder. It leaves out your name, email addresses and passwords; you can read it before you send it.</li>
       <li>Choose <strong>Write Email</strong>, or attach the report in the mail you use, and send it to <a href="mailto:{{support_email}}">{{support_email}}</a> with the game and what happened.</li>
     </ol>
 
