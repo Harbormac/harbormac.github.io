@@ -12,7 +12,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
-<link rel="stylesheet" href="/assets/style.css?v=9b068a7b9b">
+<link rel="stylesheet" href="/assets/style.css?v=84f85a0c18">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Portnaut">
 <meta property="og:locale" content="en_US">
@@ -39,7 +39,7 @@
    "url": "https://portnaut.com/guides/battle-net-on-mac/",
    "inLanguage": "en",
    "datePublished": "2026-11-02",
-   "dateModified": "2026-11-19",
+   "dateModified": "2026-12-22",
    "image": "https://portnaut.com/assets/og-battle-net-on-mac.jpg",
    "author": {
     "@id": "https://portnaut.com/#builtbyargo"
@@ -101,7 +101,7 @@
      "name": "Will Battle.net work on macOS 28?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Not known yet. Apple says Rosetta works up to macOS 27, and that from macOS 28 it stays only for certain older, unmaintained games. Unless Blizzard releases an Apple silicon version, the Mac app depends on Rosetta. On macOS 27 and earlier it keeps working as now."
+      "text": "Not known yet. Apple says Rosetta works up to macOS 27, and that from macOS 28 it stays only for certain older, unmaintained games. Blizzard says it is planning for the change and that the Mac app is still fully supported, but hasn't announced a version for Apple silicon."
      }
     },
     {
@@ -117,7 +117,7 @@
      "name": "Can I play Overwatch 2 on a Mac?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "A player reports it playing well through Wine on a Mac with Apple silicon; it hasn't been verified yet. It's free, so you can try it in a Battle.net or Steam bottle in Portnaut."
+      "text": "Four players report playing it through Wine on Macs with M4 and M5 chips, in Highball. We haven't tried it in Portnaut. It's free, so you can try it yourself: start with a Steam bottle, because that's the copy the reports name."
      }
     },
     {
@@ -161,7 +161,7 @@
    "applicationCategory": "GameApplication",
    "operatingSystem": "macOS 14.6 or later on Apple silicon",
    "softwareVersion": "0.15.1",
-   "downloadUrl": "https://github.com/BuiltByArgo/Portnaut/releases/latest",
+   "downloadUrl": "https://github.com/BuiltByArgo/Portnaut/releases/download/0.15.1/Portnaut-0.15.1.zip",
    "isAccessibleForFree": true,
    "license": "https://opensource.org/license/mit",
    "offers": {
@@ -195,30 +195,39 @@
   <div class="wrap narrow">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Battle.net on Mac</li></ol></nav>
     <h1>Battle.net on an Apple silicon Mac: what works</h1>
-    <p class="lead">Short answer: apparently not native yet. A check on Blizzard's forums in September 2026 found Battle.net's Mac app still built for Intel, so on a Mac with Apple silicon it runs through Rosetta. It works that way on macOS 27 and earlier. Blizzard's own Mac app covers the Blizzard games made for macOS, such as World of Warcraft, Hearthstone and StarCraft II: use it for those. For Blizzard's Windows-only games, Portnaut runs the Windows Battle.net app.</p>
-    <p class="tested">Battle.net app tested up to its sign-in page (macOS 27.2, 1 November 2026); no game played through it yet · Updated 19 November 2026</p>
+    <p class="lead">Short answer: apparently not native yet. A check on Blizzard's forums in September 2026 found Battle.net's Mac app still built for Intel, so on a Mac with Apple silicon it runs through Rosetta. Blizzard says it is still fully supported.</p>
+    <ul class="verdict">
+      <li><strong>Works</strong> <span>Blizzard's own Mac app, for the games it makes for macOS, such as World of Warcraft, Hearthstone and StarCraft II.</span></li>
+      <li class="no"><strong>Doesn't work</strong> <span>Windows games with an anti-cheat that Wine can't run.</span></li>
+      <li class="untested"><strong>Not tested by us</strong> <span>Playing Blizzard's Windows-only games. In Portnaut, the Windows Battle.net app opens to its sign-in page; we haven't gone further.</span></li>
+    </ul>
+    <p class="tested">Battle.net app tested up to its sign-in page (macOS 27.2, 1 November 2026); no game played through it yet · Updated 22 December 2026</p>
   </div>
 </div>
 
 <article class="prose">
   <div class="wrap narrow">
     <h2 id="native">Is Battle.net native on Apple silicon?</h2>
-    <p>Apparently not yet. <a href="https://us.forums.blizzard.com/en/wow/t/rosetta-was-a-bridge-not-a-roadmap-battlenet-and-agent-are-56-for-56-intel/2344535">A check posted on Blizzard's forums in September 2026</a> found the Battle.net Mac app still built only for Intel, which means it runs through Rosetta. That's one player's check; we found no announcement from Blizzard either way. World of Warcraft itself has run natively on Apple silicon since 2020.</p>
+    <p>Apparently not yet. <a href="https://us.forums.blizzard.com/en/wow/t/rosetta-was-a-bridge-not-a-roadmap-battlenet-and-agent-are-56-for-56-intel/2344535">A check posted on Blizzard's forums in September 2026</a> found the Battle.net Mac app still built only for Intel, which means it runs through Rosetta. That's one player's check, but others <a href="https://us.forums.blizzard.com/en/blizzard/t/battlenet-for-macos-still-running-under-rosetta-2-in-2026/60412">still saw Intel in Activity Monitor in November</a>, and Blizzard hasn't announced a version for Apple silicon that we could find. World of Warcraft itself has run natively on Apple silicon since 2020.</p>
     <p>To see how your copy runs, open <strong>Activity Monitor</strong> while Battle.net is open: the <strong>Kind</strong> column shows Apple or Intel.</p>
 
     <h2 id="macos-28">Will Battle.net work on macOS 28?</h2>
     <p>That isn't known yet. <a href="https://support.apple.com/en-us/102527">Apple says</a> Rosetta is available on every Mac with Apple silicon up to macOS 27. From macOS 28, the next major version, Apple plans to keep it only for certain older, unmaintained games that rely on Intel-based frameworks.</p>
     <ul>
-      <li><strong>The Battle.net Mac app:</strong> Apple's statement doesn't name it, and we found no announcement from Blizzard of a version for Apple silicon. If an Intel app won't work on a future macOS, macOS 27 may warn you when you open it.</li>
+      <li><strong>The Battle.net Mac app:</strong> <a href="https://us.support.blizzard.com/en/help/article/385709">Blizzard says</a> it is planning for Apple's changes, that the app and its Mac games are still fully supported, and that you don't need to do anything for now. It doesn't say when, or whether, a version for Apple silicon comes. The warning macOS 27 may show when you open the app is Apple's, about future versions of macOS.</li>
       <li><strong>World of Warcraft</strong> is native, so it doesn't need Rosetta.</li>
       <li><strong>Windows Battle.net games in Portnaut</strong> need Rosetta too, because Wine runs the games' Intel code through it. Apple hasn't said whether that will keep working on macOS 28.</li>
     </ul>
-    <p>On macOS 27 and earlier, nothing changes: Rosetta, the Battle.net Mac app and Portnaut all work as they do now.</p>
+    <p>None of this affects macOS 27 and earlier.</p>
+
+    <h3 id="macos-27">Battle.net stopped working after updating to macOS 27?</h3>
+    <p><a href="https://us.support.blizzard.com/en/help/article/000386595">Blizzard's fix</a> is to install Rosetta again. Open Terminal and run:</p>
+    <p><code>softwareupdate --install-rosetta</code></p>
 
     <h2 id="tested">What has been tested with Portnaut</h2>
     <ul>
       <li>The Windows Battle.net app installs and opens to its sign-in page in Portnaut. Its window would stay white on a Mac; Portnaut sets it up to draw.</li>
-      <li><strong>Overwatch 2:</strong> a player reports it playing well on a Mac with Apple silicon, recorded in <a href="https://github.com/gauthierpiarrette/highball-db">Highball's open compatibility database</a>. It hasn't been verified there or by us yet.</li>
+      <li><strong>Overwatch 2:</strong> four players report playing it in Highball, on Macs with M4 and M5 chips, as recorded in <a href="https://github.com/gauthierpiarrette/highball-db">its open compatibility database</a>. Where a report says which copy it was, it came from Steam, not Battle.net. We haven't tried either.</li>
       <li><strong>Other Blizzard games:</strong> check each one with Portnaut's <strong>Will It Run?</strong> (⌘K) before installing it. Some Blizzard games use anti-cheat that Wine can't run.</li>
     </ul>
 
@@ -244,7 +253,7 @@
     </details>
     <details>
       <summary>Will Battle.net work on macOS 28?</summary>
-      <p>Not known yet. Apple says Rosetta works up to macOS 27, and that from macOS 28 it stays only for certain older, unmaintained games. Unless Blizzard releases an Apple silicon version, the Mac app depends on Rosetta. On macOS 27 and earlier it keeps working as now.</p>
+      <p>Not known yet. Apple says Rosetta works up to macOS 27, and that from macOS 28 it stays only for certain older, unmaintained games. Blizzard says it is planning for the change and that the Mac app is still fully supported, but hasn't announced a version for Apple silicon.</p>
     </details>
     <details>
       <summary>Does Battle.net work on a Mac?</summary>
@@ -252,7 +261,7 @@
     </details>
     <details>
       <summary>Can I play Overwatch 2 on a Mac?</summary>
-      <p>A player reports it playing well through Wine on a Mac with Apple silicon; it hasn't been verified yet. It's free, so you can try it in a Battle.net or Steam bottle in Portnaut.</p>
+      <p>Four players report playing it through Wine on Macs with M4 and M5 chips, in Highball. We haven't tried it in Portnaut. It's free, so you can try it yourself: start with a Steam bottle, because that's the copy the reports name.</p>
     </details>
     <details>
       <summary>Is it free?</summary>
@@ -260,7 +269,7 @@
     </details>
 
     <p>Next: <a href="/guides/steam-on-mac/">Steam on Mac</a> · <a href="/guides/epic-games-on-mac/">Epic Games on Mac</a> · <a href="/guides/troubleshooting/#launchers">If a launcher won't open</a></p>
-    <p class="muted"><small>Battle.net, Blizzard, World of Warcraft, Hearthstone, StarCraft and Overwatch are trademarks of Blizzard Entertainment, Inc. Portnaut is not affiliated with Blizzard. Compatibility facts come from Highball's database, checked on 2 November 2026.</small></p>
+    <p class="muted"><small>Battle.net, Blizzard, World of Warcraft, Hearthstone, StarCraft and Overwatch are trademarks of Blizzard Entertainment, Inc. Portnaut is not affiliated with Blizzard. Compatibility facts come from Highball's database, checked on 22 December 2026.</small></p>
   </div>
 </article>
 </main>

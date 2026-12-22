@@ -118,6 +118,7 @@ a.card .more { display: inline-block; margin-top: 14px; color: var(--accent-stro
 /* Tables, lists, notes */
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
 table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+table.wide { min-width: 720px; }
 th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { color: var(--muted); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; background: var(--card); }
 tr:last-child td { border-bottom: 0; }
@@ -126,6 +127,14 @@ tr:last-child td { border-bottom: 0; }
 .checks { list-style: none; padding: 0; margin: 0 0 1em; }
 .checks li { position: relative; padding-left: 30px; margin-bottom: 0.55em; }
 .checks li::before { content: ""; position: absolute; left: 4px; top: 0.55em; width: 12px; height: 7px; border-left: 2px solid var(--cyan); border-bottom: 2px solid var(--cyan); transform: rotate(-45deg); }
+
+/* The short answer at the top of a guide: what works, what doesn't, what we haven't tested */
+.verdict { list-style: none; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 22px; margin: 24px 0 0; }
+.verdict li { display: grid; grid-template-columns: 9.5em 1fr; gap: 4px 18px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.verdict li:last-child { border-bottom: 0; }
+.verdict strong { color: var(--cyan); }
+.verdict .no strong { color: #ff9b8f; }
+.verdict .untested strong { color: var(--muted); }
 
 /* Articles: download, guides, FAQ, privacy */
 .page-head { padding: 56px 0 8px; }
@@ -144,6 +153,7 @@ tr:last-child td { border-bottom: 0; }
 .download-card .version { font-family: var(--display); font-size: 1.6rem; }
 .download-card p { margin: 0; color: var(--muted); }
 .checksum { display: block; margin-top: 8px; padding: 12px 14px; font-size: 0.82rem; }
+.checksum + p { margin-top: 18px; }
 details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 20px; margin-bottom: 12px; }
 details[open] { padding-bottom: 6px; }
 summary { cursor: pointer; padding: 18px 0; font-weight: 600; font-size: 1.04rem; list-style: none; position: relative; padding-right: 28px; }
@@ -185,6 +195,7 @@ details p, details ul { color: var(--muted); }
   .hero .actions .button, .center .actions .button { flex: 1 1 100%; }
   .footer-grid { grid-template-columns: 1fr; }
   th, td { padding: 12px; }
+  .verdict li { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

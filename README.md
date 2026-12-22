@@ -14,7 +14,8 @@ services. GitHub Pages publishes the `docs/` folder of the `main` branch.
   `src/style.css` the styles.
 - `src/build.py` puts the pages in the frame, writes `docs/` with the sitemap and `robots.txt`, and
   checks the result: one main heading per page, unique titles and descriptions, alt text on images,
-  internal links that resolve, valid structured data.
+  internal links that resolve, valid structured data, a Download button that gives the right file, and a
+  new date on every page whose text changed.
 - `src/root/` holds files copied to the site's root unchanged: `favicon.ico`, `built-by-argo.png` (the
   logo in the structured data), and `googlefdcfea98ac17e55a.html`, which proves to Google Search
   Console that the site is ours. Keep it.
@@ -27,7 +28,8 @@ After changing anything in `src/`, run:
 python3 src/build.py
 ```
 
-and commit both `src/` and `docs/`. The version, download link, Ko-fi link and support address are
+and commit both `src/` and `docs/`. For a new version, publish the release on GitHub first: the Download
+button points straight at its zip. The version, download link, Ko-fi link and support address are
 set at the top of `src/build.py`; so is the site's address, for moving to a custom domain later.
 
 ## Licence

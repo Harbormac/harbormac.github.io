@@ -12,7 +12,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
-<link rel="stylesheet" href="/assets/style.css?v=9b068a7b9b">
+<link rel="stylesheet" href="/assets/style.css?v=84f85a0c18">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Portnaut">
 <meta property="og:locale" content="en_US">
@@ -39,7 +39,7 @@
    "url": "https://portnaut.com/guides/whisky-alternative/",
    "inLanguage": "en",
    "datePublished": "2026-10-30",
-   "dateModified": "2026-12-05",
+   "dateModified": "2026-12-22",
    "image": [
     "https://portnaut.com/assets/og-whisky-alternative.jpg",
     "https://portnaut.com/assets/library-1600.jpg"
@@ -104,7 +104,7 @@
      "name": "Is there a free alternative to Whisky?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Portnaut, Highball and the Whisky community fork are all free and open source, and all run Windows games on Apple silicon through Wine 11."
+      "text": "Yes. Portnaut, Highball, the Whisky community fork, Soju and Vermut are all free and open source, and all run Windows games on Apple silicon through Wine."
      }
     },
     {
@@ -156,7 +156,7 @@
    "applicationCategory": "GameApplication",
    "operatingSystem": "macOS 14.6 or later on Apple silicon",
    "softwareVersion": "0.15.1",
-   "downloadUrl": "https://github.com/BuiltByArgo/Portnaut/releases/latest",
+   "downloadUrl": "https://github.com/BuiltByArgo/Portnaut/releases/download/0.15.1/Portnaut-0.15.1.zip",
    "isAccessibleForFree": true,
    "license": "https://opensource.org/license/mit",
    "offers": {
@@ -191,7 +191,7 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Whisky alternatives</li></ol></nav>
     <h1>Free alternatives to Whisky for Mac</h1>
     <p class="lead">Whisky, the free Wine app many Mac gamers used, is no longer maintained. If you want a free replacement to keep playing Windows games, these are the options that are still being developed, Portnaut among them.</p>
-    <p class="tested">Compared from each project's own pages; the Portnaut parts from our own use of it · Updated 5 December 2026</p>
+    <p class="tested">Compared from each project's own pages; the Portnaut parts from our own use of it · Updated 22 December 2026</p>
   </div>
 </div>
 
@@ -207,23 +207,28 @@
     <p>The original repository was archived in May 2025. Whisky may still run your games today, but nothing gets fixed when they stop working.</p>
 
     <h2 id="at-a-glance">The free alternatives at a glance</h2>
-    <p>All three run Windows games on a Mac with Apple silicon through Wine 11, are free, and are open source.</p>
+    <p>All five run Windows games on a Mac with Apple silicon through Wine, are free and open source, and put out a new version in December 2026 (Vermut's is a beta).</p>
     <div class="table-wrap">
-      <table>
-        <thead><tr><th scope="col"></th><th scope="col">Portnaut</th><th scope="col">Highball</th><th scope="col">Whisky community fork</th></tr></thead>
+      <table class="wide">
+        <thead><tr><th scope="col">App</th><th scope="col">Launchers it installs</th><th scope="col">Renderers</th><th scope="col">macOS</th><th scope="col">Notarized</th><th scope="col">Licence</th></tr></thead>
         <tbody>
-          <tr><td><strong>Launchers set up for you</strong></td><td>Steam, the EA app, Ubisoft Connect, Epic Games, Battle.net, Rockstar Games, GOG Galaxy, Amazon Games</td><td>Steam; Epic Games accounts through Legendary</td><td>Steam, Epic, the EA app, Battle.net</td></tr>
-          <tr><td><strong>Renderers</strong></td><td>DXMT, D3DMetal, DXVK and Wine's own, recommended per game</td><td>DXMT, D3DMetal, DXVK, chosen per game from a compatibility database</td><td>D3DMetal, DXVK</td></tr>
-          <tr><td><strong>macOS</strong></td><td>14.6 or later</td><td>14 or later</td><td>15 or later</td></tr>
-          <tr><td><strong>Licence</strong></td><td>MIT</td><td>GPL-3.0</td><td>GPL-3.0</td></tr>
+          <tr><td><strong>Portnaut</strong></td><td>Steam, the EA app, Ubisoft Connect, Epic Games, Battle.net, Rockstar Games, GOG Galaxy, Amazon Games</td><td>DXMT, D3DMetal, DXVK and Wine's own, recommended per game</td><td>14.6+</td><td>Not yet</td><td>MIT</td></tr>
+          <tr><td><strong><a href="https://github.com/gauthierpiarrette/highball">Highball</a></strong></td><td>Steam, the EA app, Ubisoft Connect, Battle.net, Rockstar Games; Epic and GOG accounts connect without their launchers</td><td>DXMT, D3DMetal, DXVK, chosen per game from a compatibility database</td><td>14+</td><td>Yes</td><td>GPL-3.0</td></tr>
+          <tr><td><strong><a href="https://github.com/frankea/Whisky">Whisky community fork</a></strong></td><td>Steam, Epic, the EA app, Rockstar, Battle.net</td><td>DXMT, DXVK; D3DMetal once you import Apple's Game Porting Toolkit</td><td>15+</td><td>Yes</td><td>GPL-3.0</td></tr>
+          <tr><td><strong><a href="https://github.com/BCD1210/soju">Soju</a></strong></td><td>Steam, the EA app, Ubisoft Connect, Epic Games, Battle.net, Rockstar Games, GOG Galaxy</td><td>D3DMetal, DXMT, DXVK</td><td>14+, or 26+ for Steam games</td><td>Yes</td><td>GPL-3.0</td></tr>
+          <tr><td><strong><a href="https://github.com/Contessafry/Vermut">Vermut</a></strong></td><td>Steam; Epic accounts connect without the launcher (beta)</td><td>DXMT, DXVK and Wine's own; D3DMetal if you have Apple's Game Porting Toolkit</td><td>14+</td><td>No</td><td>MIT</td></tr>
         </tbody>
       </table>
     </div>
+    <p>An installed launcher isn't a promise that its games run. Portnaut, Highball and Soju have each tested some of theirs only up to the sign-in page.</p>
     <ul>
       <li><strong>Portnaut</strong> keeps each launcher in its own bottle, recommends a renderer for each game, and takes snapshots before risky changes. More below.</li>
-      <li><strong><a href="https://github.com/gauthierpiarrette/highball">Highball</a></strong> sets up Steam and Epic games. Portnaut downloads its Wine from Highball's public builds.</li>
+      <li><strong>Highball</strong> says for each game whether it runs, from a public database of tests and players' reports. Portnaut downloads its Wine from Highball's public builds, and uses its database too.</li>
       <li><strong>The Whisky community fork</strong> continues Whisky's code with a newer Wine. It looks and works most like the Whisky you know.</li>
+      <li><strong>Soju</strong> began as a way to run Battle.net and Diablo II: Resurrected, and lists the Blizzard games it has been tested with. It has an app and Terminal commands.</li>
+      <li><strong>Vermut</strong> covers Steam and, as a beta, your Epic Games library. It needs no account of its own.</li>
     </ul>
+    <p>Notarized means Apple has checked the app for malware. macOS stops an app that isn't, such as Portnaut or Vermut, the first time you open it, and you allow it once in System Settings.</p>
     <p>Other free tools fill narrower roles:</p>
     <ul>
       <li><strong><a href="https://heroicgameslauncher.com/">Heroic Games Launcher</a></strong> is for Epic, GOG and Amazon games, and runs them with Wine or Apple's Game Porting Toolkit.</li>
@@ -266,7 +271,7 @@
     </details>
     <details>
       <summary>Is there a free alternative to Whisky?</summary>
-      <p>Yes. Portnaut, Highball and the Whisky community fork are all free and open source, and all run Windows games on Apple silicon through Wine 11.</p>
+      <p>Yes. Portnaut, Highball, the Whisky community fork, Soju and Vermut are all free and open source, and all run Windows games on Apple silicon through Wine.</p>
     </details>
     <details>
       <summary>Can I keep Whisky and Portnaut on the same Mac?</summary>
@@ -278,7 +283,7 @@
     </details>
 
     <p>Next: <a href="/guides/steam-on-mac/">Steam on Mac</a> · <a href="/guides/install-wine-on-mac/">Install Wine on a Mac</a> · <a href="/guides/play-pc-games-on-mac/#other-ways">Windows emulator for Mac?</a></p>
-    <p class="muted"><small>Whisky, Highball, Heroic Games Launcher, Sikarugir, Porting Kit, Steam, Epic Games, Battle.net, Rockstar Games, GOG Galaxy and Amazon Games are the names or trademarks of their owners. Portnaut is not affiliated with them. Facts about other apps come from their own websites and repositories, checked on 30 October 2026.</small></p>
+    <p class="muted"><small>Whisky, Highball, Soju, Vermut, Heroic Games Launcher, Sikarugir, Porting Kit, Steam, Epic Games, Battle.net, Rockstar Games, GOG Galaxy and Amazon Games are the names or trademarks of their owners. Portnaut is not affiliated with them. Facts about other apps come from their own websites and repositories, checked on 22 December 2026.</small></p>
   </div>
 </article>
 </main>

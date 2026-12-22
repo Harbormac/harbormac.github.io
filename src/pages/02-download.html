@@ -1,6 +1,6 @@
 <!--page
 {"path": "/download/",
- "modified": "2026-12-05",
+ "modified": "2026-12-22",
  "title": "Download Portnaut for Mac – Free Windows Game Launcher",
  "description": "Download Portnaut {{version}}, the free app for playing Windows games on Apple silicon Macs. Requirements, install steps, first launch, and how to uninstall.",
  "jsonld": [
@@ -21,9 +21,9 @@
         <p>Portnaut-{{version}}.zip · {{zip_size}} · macOS 14.6 or later · Apple silicon</p>
       </div>
       <div class="actions">
-        <a class="button primary" href="{{download_url}}" rel="noopener">Download from GitHub</a>
+        <a class="button primary" href="{{zip_url}}">Download Portnaut {{version}}</a>
+        <a class="button secondary" href="{{download_url}}" rel="noopener">View on GitHub</a>
         <a class="button secondary" href="/whats-new/">What's new</a>
-        <a class="button secondary" href="{{source_url}}" rel="noopener">Source code</a>
       </div>
     </div>
   </div>
@@ -41,7 +41,7 @@
 
     <h2 id="install">Install Portnaut</h2>
     <ol>
-      <li><strong>Download</strong> <code>Portnaut-{{version}}.zip</code> from the <a href="{{download_url}}" rel="noopener">latest release on GitHub</a>.</li>
+      <li><strong>Download</strong> <a href="{{zip_url}}">Portnaut-{{version}}.zip</a>. It comes straight from <a href="{{download_url}}" rel="noopener">the latest release on GitHub</a>.</li>
       <li><strong>Open the zip</strong> and move <strong>Portnaut</strong> to your Applications folder.</li>
       <li><strong>Open Portnaut.</strong> The first time, macOS stops it; see <a href="#open-anyway">the next section</a>.</li>
       <li><strong>Choose Prepare Portnaut.</strong> Portnaut downloads Wine and the renderers once (a few hundred MB), checks each against its SHA-256 checksum, and sets them up in <code>~/Library/Application Support/Portnaut</code>.</li>

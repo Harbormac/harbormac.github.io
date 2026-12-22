@@ -13,11 +13,12 @@ and the rest is the page's <main> content. The script puts every page in src/lay
 the placeholders below, writes docs/<path>index.html, the sitemap, robots.txt, llms.txt and the assets, and
 then checks what search engines and visitors rely on: one <h1> per page, unique titles and
 descriptions of a sensible length, alt text and dimensions on every image, internal links and anchors
-that resolve, and structured data that parses. It stops with a list of problems if any check fails.
+that resolve, structured data that parses, a Download button that gives the right file, and a new
+date on every page whose text changed. It stops with a list of problems if any check fails.
 
 To move to a custom domain, change SITE and rebuild.
 """
-import datetime, hashlib, html, json, os, re, shutil, sys
+import datetime, difflib, hashlib, html, json, os, re, shutil, subprocess, sys, urllib.error, urllib.request
 from html.parser import HTMLParser
 
 SITE = "https://portnaut.com"
@@ -26,6 +27,8 @@ VERSION = "0.15.1"
 RELEASE_DATE = "2026-12-19"
 RELEASES_URL = "https://github.com/BuiltByArgo/Portnaut/releases"
 DOWNLOAD_URL = "https://github.com/BuiltByArgo/Portnaut/releases/latest"
+# The zip itself, for the Download button. Publish the release on GitHub before the site: until then this address doesn't exist.
+ZIP_URL = "%s/download/%s/Portnaut-%s.zip" % (RELEASES_URL, VERSION, VERSION)
 SOURCE_URL = "https://github.com/BuiltByArgo/Portnaut"
 KOFI_URL = "https://ko-fi.com/A2H229BWWV"
 SUPPORT_EMAIL = "builtbyargo@proton.me"
@@ -37,6 +40,8 @@ GOOGLE_VERIFICATION = ""
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
 OUT = os.path.join(ROOT, "docs")
+# A page needs a new date once this many of its words have changed. A corrected typo or label doesn't.
+DATED_CHANGE = 10
 RELEASE_ASSETS = os.path.join(os.path.dirname(ROOT), "portnaut-release", "release-assets")
 # Pages that were removed or merged: the old address forwards at once, and names the new one as
 # canonical, which Google treats as a redirect (GitHub Pages can't send real ones). No page may link
@@ -66,7 +71,7 @@ STUBS = {
                       "logo": {"@type": "ImageObject", "url": "{{site}}/built-by-argo.png"}, "sameAs": ["https://github.com/BuiltByArgo", "{{kofi_url}}"]},
     "/#website": {"@type": "WebSite", "url": "{{site}}/", "name": "Portnaut", "publisher": {"@id": "{{site}}/#builtbyargo"}},
     "/#app": {"@type": "SoftwareApplication", "name": "Portnaut", "url": "{{site}}/", "applicationCategory": "GameApplication",
-              "operatingSystem": "macOS 14.6 or later on Apple silicon", "softwareVersion": "{{version}}", "downloadUrl": "{{download_url}}",
+              "operatingSystem": "macOS 14.6 or later on Apple silicon", "softwareVersion": "{{version}}", "downloadUrl": "{{zip_url}}",
               "isAccessibleForFree": True, "license": "https://opensource.org/license/mit",
               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@id": "{{site}}/#builtbyargo"}},
 }
@@ -109,6 +114,19 @@ def read_pages():
     return pages
 
 
+def own_date(page):
+    """The page's own date of change: its structured data's dateModified, or "modified" in its settings."""
+    found = re.search(r'"dateModified": "(\d{4}-\d\d-\d\d)"', json.dumps(page.get("jsonld", [])))
+    return found.group(1) if found else page.get("modified")
+
+
+def modified(page):
+    """The page's date in the sitemap: its own, or the release date if it shows the version and that is newer."""
+    if "{{version}}" in page["body"] + page["description"]:
+        return max(filter(None, [own_date(page), RELEASE_DATE]))
+    return own_date(page)
+
+
 def build():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -121,7 +139,7 @@ def build():
     for name in os.listdir(os.path.join(SRC, "root")):
         shutil.copy2(os.path.join(SRC, "root", name), os.path.join(OUT, name))
     layout = open(os.path.join(SRC, "layout.html"), encoding="utf-8").read()
-    common = {"site": SITE, "version": VERSION, "download_url": DOWNLOAD_URL, "releases_url": RELEASES_URL, "source_url": SOURCE_URL,
+    common = {"site": SITE, "version": VERSION, "download_url": DOWNLOAD_URL, "zip_url": ZIP_URL, "releases_url": RELEASES_URL, "source_url": SOURCE_URL,
               "kofi_url": KOFI_URL, "support_email": SUPPORT_EMAIL, "zip_sha256": ZIP_SHA256, "zip_size": ZIP_SIZE,
               "release_date": "%d %s" % (int(RELEASE_DATE[8:]), datetime.date.fromisoformat(RELEASE_DATE).strftime("%B %Y"))}
     pages = read_pages()
@@ -178,14 +196,6 @@ def build():
         os.makedirs(folder, exist_ok=True)
         open(os.path.join(folder, "index.html"), "w", encoding="utf-8").write(
             REDIRECT_PAGE.format(site=SITE, path=target.partition("#")[0], target=target))
-    # Each page's own date of change: its structured data's dateModified, or "modified" in its settings,
-    # or the release date if the page shows the version and that is newer.
-    def modified(page):
-        found = re.search(r'"dateModified": "(\d{4}-\d\d-\d\d)"', json.dumps(page.get("jsonld", [])))
-        own = found.group(1) if found else page.get("modified")
-        if "{{version}}" in page["body"] + page["description"]:
-            return max(filter(None, [own, RELEASE_DATE]))
-        return own
     urls = "".join("  <url><loc>%s%s</loc>%s</url>\n" % (SITE, p["path"], "<lastmod>%s</lastmod>" % modified(p) if modified(p) else "")
                    for p in pages if not p.get("noindex"))
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
@@ -265,8 +275,68 @@ def check_release():
     return problems
 
 
+def check_download():
+    """The Download button's address must give the zip for VERSION: publish the release before the site."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(ZIP_URL, method="HEAD"), timeout=20) as answer:
+            size = answer.headers.get("Content-Length")
+    except urllib.error.HTTPError as error:
+        return ["the Download button's address answers %d: %s. Publish the release on GitHub before the site" % (error.code, ZIP_URL)]
+    except OSError as error:
+        print("Not checked: the Download button's address, because GitHub can't be reached (%s). Build again before publishing." % error)
+        return []
+    path = os.path.join(RELEASE_ASSETS, os.path.basename(ZIP_URL))
+    if os.path.exists(path) and size != str(os.path.getsize(path)):
+        return ["the Download button's file is %s bytes, but %s is %d" % (size, path, os.path.getsize(path))]
+    return []
+
+
+def git(*arguments):
+    """What a git command prints, or None if it fails."""
+    result = subprocess.run(["git", "-C", ROOT, *arguments], capture_output=True, text=True)
+    return result.stdout if result.returncode == 0 else None
+
+
+def check_dates(pages):
+    """A page whose text changed after its own date needs a new date, or search engines are told nothing changed."""
+    if git("rev-parse", "HEAD") is None:
+        print("Not checked: the pages' dates, because this folder has no git history.")
+        return []
+    problems = []
+    for page in pages:
+        date = modified(page)
+        for shown in re.findall(r"Updated (\d{1,2} [A-Z][a-z]+ 20\d\d)", page["body"]):
+            if datetime.datetime.strptime(shown, "%d %B %Y").date().isoformat() != own_date(page):
+                problems.append('%s: shows "Updated %s", but its settings say %s' % (page["path"], shown, own_date(page)))
+        if not date:
+            continue
+        # The page as it was on its date: the last commit up to that day, or the later one that set the date.
+        source = "src/pages/" + page["file"]
+        if date == own_date(page):
+            dated = git("log", "-1", "--format=%ct %H", "-S", '"%s"' % date, "--", source)
+        else:
+            dated = git("log", "-1", "--format=%ct %H", "-S", 'RELEASE_DATE = "%s"' % date, "--", "src/build.py")
+        if not dated:
+            continue  # The date isn't committed yet, so it's new.
+        by_day = git("log", "-1", "--format=%ct %H", "--until=%s 23:59:59" % date, "--", source)
+        before = git("show", "%s:%s" % (max(filter(None, [dated, by_day])).split()[1], source))
+        if before is None:
+            continue
+        old, new = words(before.split("-->", 1)[1]), words(page["body"])
+        changed = sum(max(b - a, d - c) for kind, a, b, c, d in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes()
+                      if kind != "equal")
+        if changed >= DATED_CHANGE:
+            problems.append("%s: %d words changed since its date, %s. Give it a new one" % (page["path"], changed, date))
+    return problems
+
+
+def words(body):
+    """A page's words as written, without its markup and its own "Updated" date."""
+    return re.sub(r"<[^>]+>", " ", re.sub(r"Updated \d{1,2} [A-Z][a-z]+ 20\d\d", "", body)).split()
+
+
 def check(pages):
-    problems, parsed, titles, descriptions = check_release(), {}, {}, {}
+    problems, parsed, titles, descriptions = check_release() + check_download() + check_dates(pages), {}, {}, {}
     for old, target in REDIRECTS.items():
         if any(page["path"] == old for page in pages):
             problems.append("%s is both a page and a forwarded old address" % old)

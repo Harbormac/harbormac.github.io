@@ -12,7 +12,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
-<link rel="stylesheet" href="/assets/style.css?v=9b068a7b9b">
+<link rel="stylesheet" href="/assets/style.css?v=84f85a0c18">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Portnaut">
 <meta property="og:locale" content="en_US">
@@ -39,7 +39,7 @@
    "url": "https://portnaut.com/guides/gta-5-on-mac/",
    "inLanguage": "en",
    "datePublished": "2026-11-02",
-   "dateModified": "2026-11-10",
+   "dateModified": "2026-12-22",
    "image": "https://portnaut.com/assets/og-gta-5-on-mac.jpg",
    "author": {
     "@id": "https://portnaut.com/#builtbyargo"
@@ -125,7 +125,7 @@
      "name": "Which GTA 5 edition should I install?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "GTA V Legacy, the original DirectX 11 edition. It's the one that's been played on a Mac. The Enhanced edition hasn't been tested yet."
+      "text": "GTA V Legacy, the original DirectX 11 edition. Players report it on Macs from the M1 to the M5. The Enhanced edition didn't get into the game in Highball's tests on an M1 Pro, and only a few players, with M4 and M5 Macs, report playing it."
      }
     },
     {
@@ -177,7 +177,7 @@
    "applicationCategory": "GameApplication",
    "operatingSystem": "macOS 14.6 or later on Apple silicon",
    "softwareVersion": "0.15.1",
-   "downloadUrl": "https://github.com/BuiltByArgo/Portnaut/releases/latest",
+   "downloadUrl": "https://github.com/BuiltByArgo/Portnaut/releases/download/0.15.1/Portnaut-0.15.1.zip",
    "isAccessibleForFree": true,
    "license": "https://opensource.org/license/mit",
    "offers": {
@@ -211,19 +211,24 @@
   <div class="wrap narrow">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">GTA 5 on Mac</li></ol></nav>
     <h1>How to play GTA 5 on a Mac</h1>
-    <p class="lead">Grand Theft Auto V (GTA 5, or GTA V) has no Mac version, but its story mode has been played on Macs with Apple silicon, with the same Wine Portnaut uses, and Portnaut sets it up for free. GTA Online doesn't work: read what works first.</p>
-    <p class="tested">Story mode played on Macs with Apple silicon, as recorded in Highball's compatibility database; not yet played through Portnaut · Updated 10 November 2026</p>
+    <p class="lead">Grand Theft Auto V (GTA 5, or GTA V) has no Mac version. Its Windows version runs on Macs with Apple silicon through Wine, which Portnaut sets up for free.</p>
+    <ul class="verdict">
+      <li><strong>Works</strong> <span>Story mode in GTA V Legacy. Players report it on Macs from the M1 to the M5, with the same Wine Portnaut uses.</span></li>
+      <li class="no"><strong>Doesn't work</strong> <span>GTA Online. Wine can't run its anti-cheat, BattlEye.</span></li>
+      <li class="untested"><strong>Not tested by us</strong> <span>Playing it through Portnaut.</span></li>
+    </ul>
+    <p class="tested">Story mode played on Macs with Apple silicon, as recorded in Highball's compatibility database; not yet played through Portnaut · Updated 22 December 2026</p>
   </div>
 </div>
 
 <article class="prose">
   <div class="wrap narrow">
-    <h2 id="what-works">What works, and what doesn't</h2>
+    <h2 id="what-works">Which GTA 5 to install, and why</h2>
     <ul>
-      <li><strong>Story mode works.</strong> The Steam copy of <strong>GTA V Legacy</strong>, the original DirectX 11 edition, has been played on Macs with Apple silicon on the DXMT renderer, as recorded in <a href="https://github.com/gauthierpiarrette/highball-db">Highball's open compatibility database</a>. Portnaut uses the same Wine. We haven't played it through Portnaut ourselves yet.</li>
-      <li><strong>GTA Online doesn't work.</strong> Rockstar protects GTA Online with BattlEye, an anti-cheat that runs in the Windows kernel, and Wine can't run it, on a Mac or anywhere else. Story mode starts without it.</li>
-      <li><strong>Install GTA V Legacy, not Enhanced.</strong> Steam lists the two editions separately. Legacy is the one played on a Mac.</li>
-      <li><strong>Steam is the tested store.</strong> Copies from the Rockstar Games Launcher or the Epic Games Store haven't been tried yet.</li>
+      <li><strong>Install GTA V Legacy, from Steam.</strong> It's the original DirectX 11 edition. The Steam copy has been played on Macs with Apple silicon on the DXMT renderer, as recorded in <a href="https://github.com/gauthierpiarrette/highball-db">Highball's open compatibility database</a>. Portnaut uses the same Wine.</li>
+      <li><strong>GTA Online doesn't work.</strong> Rockstar protects it with BattlEye, an anti-cheat that runs in the Windows kernel, and Wine can't run it, on a Mac or anywhere else. Story mode starts without it.</li>
+      <li><strong>Skip GTA V Enhanced for now.</strong> Steam lists it separately. In Highball's tests it didn't get into the game on an M1 Pro. A few players with M4 and M5 Macs report playing it, some after changing settings or files by hand. We haven't tried it.</li>
+      <li><strong>An Epic copy won't install in Portnaut yet.</strong> Players report it running in Highball, but in Portnaut the Epic Games Launcher can't install games for now (<a href="/guides/epic-games-on-mac/">error DP-06</a>). A copy bought from Rockstar hasn't been tried.</li>
     </ul>
 
     <h2 id="you-need">What you need</h2>
@@ -278,7 +283,7 @@
     </details>
     <details>
       <summary>Which GTA 5 edition should I install?</summary>
-      <p>GTA V Legacy, the original DirectX 11 edition. It's the one that's been played on a Mac. The Enhanced edition hasn't been tested yet.</p>
+      <p>GTA V Legacy, the original DirectX 11 edition. Players report it on Macs from the M1 to the M5. The Enhanced edition didn't get into the game in Highball's tests on an M1 Pro, and only a few players, with M4 and M5 Macs, report playing it.</p>
     </details>
     <details>
       <summary>Do I need Windows or Boot Camp?</summary>
@@ -290,7 +295,7 @@
     </details>
 
     <p>Next: <a href="/guides/red-dead-redemption-2-on-mac/">Red Dead Redemption 2 on Mac</a> · <a href="/guides/steam-on-mac/">Steam on Mac</a> · <a href="/guides/troubleshooting/">Troubleshooting</a></p>
-    <p class="muted"><small>Grand Theft Auto, GTA, Rockstar Games and BattlEye are trademarks of their owners. Portnaut is not affiliated with them. Compatibility facts come from Highball's database, checked on 2 November 2026.</small></p>
+    <p class="muted"><small>Grand Theft Auto, GTA, Rockstar Games and BattlEye are trademarks of their owners. Portnaut is not affiliated with them. Compatibility facts come from Highball's database, checked on 22 December 2026.</small></p>
   </div>
 </article>
 </main>

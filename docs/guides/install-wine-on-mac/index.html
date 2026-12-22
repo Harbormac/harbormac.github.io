@@ -12,7 +12,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
-<link rel="stylesheet" href="/assets/style.css?v=9b068a7b9b">
+<link rel="stylesheet" href="/assets/style.css?v=84f85a0c18">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Portnaut">
 <meta property="og:locale" content="en_US">
@@ -39,7 +39,7 @@
    "url": "https://portnaut.com/guides/install-wine-on-mac/",
    "inLanguage": "en",
    "datePublished": "2026-10-30",
-   "dateModified": "2026-11-06",
+   "dateModified": "2026-12-22",
    "image": [
     "https://portnaut.com/assets/og-install-wine-on-mac.jpg",
     "https://portnaut.com/assets/bottles-1600.jpg"
@@ -172,7 +172,7 @@
    "applicationCategory": "GameApplication",
    "operatingSystem": "macOS 14.6 or later on Apple silicon",
    "softwareVersion": "0.15.1",
-   "downloadUrl": "https://github.com/BuiltByArgo/Portnaut/releases/latest",
+   "downloadUrl": "https://github.com/BuiltByArgo/Portnaut/releases/download/0.15.1/Portnaut-0.15.1.zip",
    "isAccessibleForFree": true,
    "license": "https://opensource.org/license/mit",
    "offers": {
@@ -207,7 +207,7 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Install Wine on a Mac</li></ol></nav>
     <h1>How to install Wine on a Mac, without Homebrew</h1>
     <p class="lead">Wine runs Windows programs on macOS. Most instructions still say to install it with Homebrew, but Homebrew has disabled its Wine packages. Portnaut installs Wine for you, free, together with the graphics renderers games need, and runs everything from its own window.</p>
-    <p class="tested">The Prepare Portnaut step tested with version 0.12.0 on macOS 27.2 · Updated 6 November 2026</p>
+    <p class="tested">The Prepare Portnaut step tested with version 0.12.0 on macOS 27.2; Homebrew's messages checked in Homebrew 7.0.12 · Updated 22 December 2026</p>
   </div>
 </div>
 
@@ -223,7 +223,21 @@
 
     <h2 id="homebrew">Why the Homebrew instructions no longer work</h2>
     <p>Most instructions install Wine with Homebrew, a package manager you use from Terminal. Homebrew now lists its Wine packages, <code>wine-stable</code>, <code>wine@staging</code> and <code>wine@devel</code>, as disabled since 1 September 2026, because they don't pass macOS's Gatekeeper check (<a href="https://formulae.brew.sh/cask/wine-stable">Homebrew's page</a>).</p>
-    <p>And with Wine installed by hand, it's up to you to:</p>
+
+    <h3 id="homebrew-error">“Cask 'wine-stable' has been disabled”: what to do</h3>
+    <p>If you try to install Wine, Homebrew stops with this message:</p>
+    <code class="checksum">Error: wine-stable: Cask 'wine-stable' has been disabled because it does not pass the macOS Gatekeeper check! It was disabled on 2026-09-01.</code>
+    <p>If you installed it before September, <code>brew upgrade</code> skips it:</p>
+    <code class="checksum">Warning: Not upgrading wine-stable, it is disabled because it does not pass the macOS Gatekeeper check! It was disabled on 2026-09-01.</code>
+    <p>For <code>wine@staging</code> and <code>wine@devel</code> you get the same messages with their names. Nothing is wrong with your Mac: Homebrew itself has switched these packages off, so trying again or updating Homebrew doesn't help. What you can do:</p>
+    <ul>
+      <li><strong>Use an app that brings its own Wine.</strong> Portnaut does, for free: <a href="#steps">the steps are below</a>. There are <a href="/guides/whisky-alternative/">other free apps</a> too.</li>
+      <li><strong>Keep the Wine you already have.</strong> Homebrew doesn't remove it. It just doesn't update it any more.</li>
+      <li><strong>Download Wine yourself.</strong> Homebrew's packages came from <a href="https://github.com/Gcenx/macOS_Wine_builds/releases">these builds on GitHub</a>, which are still being made. macOS's Gatekeeper checks those too, so expect to have to allow Wine yourself. We haven't tested this way.</li>
+    </ul>
+
+    <h3 id="by-hand">What installing Wine by hand leaves to you</h3>
+    <p>With Wine installed by hand, it's up to you to:</p>
     <ul>
       <li>start each program with a command;</li>
       <li>create Wine prefixes, the separate Windows environments, and keep track of them;</li>
