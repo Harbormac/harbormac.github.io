@@ -45,7 +45,7 @@
     "@id": "https://portnaut.com/#app"
    },
    "datePublished": "2026-10-30",
-   "dateModified": "2026-12-19"
+   "dateModified": "2026-12-23"
   },
   {
    "@type": "BreadcrumbList",
@@ -80,8 +80,8 @@
    "url": "https://portnaut.com/",
    "applicationCategory": "GameApplication",
    "operatingSystem": "macOS 14.6 or later on Apple silicon",
-   "softwareVersion": "0.15.1",
-   "downloadUrl": "https://github.com/BuiltByArgo/Portnaut/releases/download/0.15.1/Portnaut-0.15.1.zip",
+   "softwareVersion": "0.15.2",
+   "downloadUrl": "https://github.com/BuiltByArgo/Portnaut/releases/download/0.15.2/Portnaut-0.15.2.zip",
    "isAccessibleForFree": true,
    "license": "https://opensource.org/license/mit",
    "offers": {
@@ -130,12 +130,25 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li aria-current="page">What's new</li></ol></nav>
     <h1>What's new in Portnaut</h1>
     <p class="lead">The changes in each version of Portnaut, newest first. Every release is also on GitHub, with its download and checksum.</p>
-    <p class="tested">Latest version: Portnaut 0.15.1 · 19 December 2026</p>
+    <p class="tested">Latest version: Portnaut 0.15.2 · 23 December 2026</p>
   </div>
 </div>
 
 <article class="prose">
   <div class="wrap narrow">
+    <h2 id="v0-15-2">Portnaut 0.15.2 · 23 December 2026</h2>
+    <p><strong>Ubisoft Connect shows its window when a game opens it, restoring a snapshot is safer, and reporting a problem is one short window.</strong></p>
+    <ul>
+      <li><strong>Ubisoft Connect opened as a see-through window:</strong> a Ubisoft game bought on Steam or Epic opens Ubisoft Connect itself, and its window stayed completely transparent on DXMT and D3DMetal. Every bottle now gives Connect the settings its window needs. Bottles you already have get them the next time you start something in them.</li>
+      <li><strong>Some Windows programs closed as soon as they opened:</strong> programs made with Microsoft's WPF, which many game launchers and tools use, couldn't read the Mac's fonts. They can now read the fonts that come with macOS.</li>
+      <li><strong>Safer snapshots:</strong> restoring the oldest of three automatic snapshots could leave the bottle without its Windows folder. If this happened to you, restore the newest snapshot called "Before restoring …" in that bottle. Portnaut now copies the snapshot first and then swaps it in, and it stops if a Windows program in the bottle won't close.</li>
+      <li><strong>Tidier bottles:</strong> a new bottle that fails no longer removes a folder that was already there, and removing a game clears its Windows version and DLL settings.</li>
+      <li><strong>Report a Problem is one window:</strong> say what happened, press Write Email and send it. The email holds only your own words and the report. Reports now include Ubisoft Connect's own logs from any bottle that has it.</li>
+    </ul>
+    <p>We tested Ubisoft Connect up to its sign-in page, with a stand-in for a game. We haven't tested signing in that way, or a real Ubisoft game from Steam. If you try one, tell us how it went. The snapshot and bottle fixes come from Roman Frołow, on GitHub.</p>
+    <p>Have 0.13.0 or later? Click Check for Updates in Portnaut's sidebar.</p>
+    <p><a href="/download/">Download Portnaut 0.15.2</a> · <a href="https://github.com/BuiltByArgo/Portnaut/releases">Release notes on GitHub</a></p>
+
     <h2 id="v0-15-1">Portnaut 0.15.1 · 19 December 2026</h2>
     <p><strong>Visual C++ installs no longer look like failures, Steam games can start on their own, and reports ask what you were doing.</strong></p>
     <ul>
@@ -145,8 +158,7 @@
       <li><strong>Reports keep ordinary words:</strong> a game with "Ticket" in its name lost part of its folder path in a report. Passwords and tokens are still left out of Windows programs' logs.</li>
     </ul>
     <p>We tested the new switch with a stand-in program, not yet with a real Unreal Engine game from Steam. If you try one, tell us how it went.</p>
-    <p>Have 0.13.0 or later? Click Check for Updates in Portnaut's sidebar.</p>
-    <p><a href="/download/">Download Portnaut 0.15.1</a> · <a href="https://github.com/BuiltByArgo/Portnaut/releases">Release notes on GitHub</a></p>
+    <p><a href="https://github.com/BuiltByArgo/Portnaut/releases">Release notes on GitHub</a></p>
 
     <h2 id="v0-15-0">Portnaut 0.15.0 · 11 December 2026</h2>
     <p><strong>Setting up Portnaut works again, and Portnaut notices more kinds of crashes.</strong></p>

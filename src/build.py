@@ -22,9 +22,9 @@ import datetime, difflib, hashlib, html, json, os, re, shutil, subprocess, sys, 
 from html.parser import HTMLParser
 
 SITE = "https://portnaut.com"
-VERSION = "0.15.1"
+VERSION = "0.15.2"
 # The day VERSION was released. Pages that show the version count as changed on this day.
-RELEASE_DATE = "2026-12-19"
+RELEASE_DATE = "2026-12-23"
 RELEASES_URL = "https://github.com/BuiltByArgo/Portnaut/releases"
 DOWNLOAD_URL = "https://github.com/BuiltByArgo/Portnaut/releases/latest"
 # The zip itself, for the Download button. Publish the release on GitHub before the site: until then this address doesn't exist.
@@ -32,8 +32,8 @@ ZIP_URL = "%s/download/%s/Portnaut-%s.zip" % (RELEASES_URL, VERSION, VERSION)
 SOURCE_URL = "https://github.com/BuiltByArgo/Portnaut"
 KOFI_URL = "https://ko-fi.com/A2H229BWWV"
 SUPPORT_EMAIL = "builtbyargo@proton.me"
-ZIP_SHA256 = "aa3445d91e78e85edd7030454d7d0cc0d3df92acecf4bdccbcaa7ee7416b2a79"
-ZIP_SIZE = "4.9 MB"
+ZIP_SHA256 = "dd8bc70ee10892f97d4701cd8abdc0e4b3b128127c88c516e4dbdd63ca1eca91"
+ZIP_SIZE = "5.0 MB"
 # Google Search Console's HTML-tag verification code, once there is one (only the content="…" value).
 GOOGLE_VERIFICATION = ""
 
