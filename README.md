@@ -21,6 +21,8 @@ services. GitHub Pages publishes the `docs/` folder of the `main` branch.
   Console that the site is ours. Keep it.
 - `src/make-assets.swift` makes the screenshots, icons and link-preview cards (the site's and one per guide) in
   `src/assets/generated/` from the app's screenshots.
+  The `crop-*` pictures there are cut from those screenshots by hand: make them again when the screenshots change,
+  and update `CROP_SIZES` in `src/build.py`.
 
 After changing anything in `src/`, run:
 

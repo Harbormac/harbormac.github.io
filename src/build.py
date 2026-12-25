@@ -77,11 +77,19 @@ STUBS = {
 }
 SHOT_SIZES = {"library": (1600, 1166), "bottles": (1600, 1166), "game-settings": (1600, 1166),
               "snapshots": (1600, 1166), "component-updates": (1600, 1166)}
+# The part of a screenshot the text is about, cut out so it can be read. One size each.
+CROP_SIZES = {"crop-graphics": (909, 632), "crop-game-settings": (866, 602),
+              "crop-snapshots": (882, 318), "crop-components": (1108, 399)}
 
 
 def shot(match):
     """{{shot name "alt text"}} or {{shot name "alt text" eager}}: a screenshot at 800 and 1600 px."""
     name, alt, eager = match.group(1), match.group(2), bool(match.group(3))
+    if name in CROP_SIZES:
+        width, height = CROP_SIZES[name]
+        return ('<picture><source type="image/webp" srcset="/assets/%s-%d.webp"><img class="shot" src="/assets/%s-%d.jpg" '
+                'width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></picture>'
+                % (name, width, name, width, width, height, html.escape(alt, quote=True)))
     width, height = SHOT_SIZES[name]
     loading = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
     sizes = "(max-width: 1080px) 100vw, 1040px"
