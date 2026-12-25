@@ -40,7 +40,7 @@
    "url": "https://portnaut.com/guides/game-porting-toolkit/",
    "inLanguage": "en",
    "datePublished": "2026-10-30",
-   "dateModified": "2026-11-06",
+   "dateModified": "2026-12-26",
    "image": [
     "https://portnaut.com/assets/og-game-porting-toolkit.jpg",
     "https://portnaut.com/assets/component-updates-1600.jpg"
@@ -89,7 +89,15 @@
      "name": "What is D3DMetal?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "D3DMetal is Apple's translation that turns a Windows game's DirectX 11 and 12 graphics into Metal. It's part of the Game Porting Toolkit, works for 64-bit games, and is the way to run DirectX 12 games on a Mac."
+      "text": "Apple's translation from DirectX 11 and 12 to Metal, and the part of the Game Porting Toolkit that gamers want. How it compares with DXMT and DXVK."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which version of D3DMetal does Portnaut install?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "D3DMetal 3.0, on 26 December 2026. The Latest channel of Component Updates may give you a beta of version 4 instead, which we haven't tried with a game."
      }
     },
     {
@@ -121,7 +129,7 @@
      "name": "Is D3DMetal better than DXMT?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "For DirectX 12 games, D3DMetal is the only fast option. For DirectX 11 games, DXMT is usually the first choice and D3DMetal the alternative. The full comparison."
+      "text": "For DirectX 12 games, D3DMetal is the only fast option in Portnaut. For DirectX 11 games, DXMT is usually the first choice and D3DMetal the alternative. The full comparison."
      }
     }
    ]
@@ -193,7 +201,7 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Game Porting Toolkit</li></ol></nav>
     <h1>How to use Apple's Game Porting Toolkit, without Terminal</h1>
     <p class="lead">Apple's Game Porting Toolkit is made for game developers. The part gamers want from it is <strong>D3DMetal</strong>, Apple's translation that runs DirectX 11 and 12 games on a Mac. Portnaut sets D3DMetal up for you: no developer account, no Terminal, no Homebrew.</p>
-    <p class="tested">D3DMetal checked with Steam's window, not with a game yet · Updated 6 November 2026</p>
+    <p class="tested">D3DMetal checked with Steam's window, not with a game yet · Updated 26 December 2026</p>
   </div>
 </div>
 
@@ -209,13 +217,21 @@
     <p>You download it from Apple's developer website with your Apple Account. Setting up its evaluation environment yourself means working through developer instructions in Terminal. That's fine for developers, and hard work if you just want to play.</p>
 
     <h2 id="what-is-d3dmetal">What D3DMetal does</h2>
-    <p>Windows games draw with DirectX; a Mac draws with Metal. D3DMetal translates between the two in one step, for <strong>64-bit</strong> games using <strong>DirectX 11 or 12</strong>. That makes it the way to run DirectX 12 games on a Mac.</p>
+    <p>Windows games draw with DirectX; a Mac draws with Metal. D3DMetal translates between the two in one step, for <strong>64-bit</strong> games using <strong>DirectX 11 or 12</strong>. It's what Portnaut uses for DirectX 12 games.</p>
     <p>D3DMetal is Apple's and isn't open source. Apple licenses it for non-commercial use in developing, testing and evaluating games on Apple hardware. Portnaut is free and non-commercial, and downloads Apple's files unchanged (<a href="/download/#what-portnaut-downloads">what Portnaut downloads, and from whom</a>).</p>
+
+    <h2 id="version-4">Game Porting Toolkit 4, and which D3DMetal you get</h2>
+    <p><a href="https://developer.apple.com/games/game-porting-toolkit/">Apple's page</a> now offers Game Porting Toolkit 4. What's new in it is mostly for developers: the evaluation environment for Windows games supports Metal 4, Apple's Metal tools can be run from the command line, and there's sample code on Apple's GitHub. To play games, what counts is the version of D3DMetal. In Portnaut that is, on 26 December 2026:</p>
+    <ul>
+      <li><strong>D3DMetal 3.0</strong> when you choose Prepare Portnaut, and on the Stable channel of Component Updates. It covers DirectX 11 and 12.</li>
+      <li><strong>Possibly a beta of D3DMetal 4</strong> on the Latest channel, which takes the newest published build. In October 2026 we saw a beta of version 4 draw Steam's sign-in window. We haven't tried a game on it.</li>
+    </ul>
+    <p>To see which version you have, choose <strong>Check for Component Updates…</strong> in the Portnaut menu.</p>
 
     <h2 id="steps">Use D3DMetal with Portnaut</h2>
     <ol>
-      <li><strong><a href="/download/">Download Portnaut</a></strong>, open it, and choose <strong>Prepare Portnaut</strong>. It downloads Wine and the renderers once, D3DMetal included. That needs an Apple silicon Mac with macOS 14.6 or later and Rosetta.</li>
-      <li><strong>Create a bottle</strong> with <strong>Bottles › New Bottle…</strong>. New Steam and EA app bottles start on D3DMetal, because most of their games use DirectX 11 or 12.</li>
+      <li><strong><a href="/download/">Download Portnaut</a></strong>, open it, and choose <strong>Prepare Portnaut</strong>. It downloads <a href="/guides/install-wine-on-mac/">Wine</a> and the renderers once, D3DMetal included. That needs an Apple silicon Mac with macOS 14.6 or later and Rosetta.</li>
+      <li><strong>Create a bottle</strong> with <strong>Bottles › New Bottle…</strong>. New Steam and EA app bottles start on D3DMetal, because it covers both DirectX 11 and 12.</li>
       <li><strong>Install your launcher and a game</strong> in the bottle, as you would on a PC.</li>
       <li><strong>Check the renderer.</strong> In the bottle's <strong>Graphics</strong> section, Portnaut shows the renderer it recommends for each game. It picks D3DMetal for 64-bit DirectX 12 games. In easy mode it picks one when you press Play; to choose yourself, turn easy mode off in the bottle's settings, then switch between D3DMetal, DXMT, DXVK and Wine's own.</li>
       <li><strong>Play</strong> from Portnaut's library.</li>
@@ -228,7 +244,7 @@
     <h2 id="updates">Keeping D3DMetal up to date</h2>
     <p>Apple updates D3DMetal from time to time. Portnaut's <strong>Component Updates</strong> offers two channels:</p>
     <ul>
-      <li><strong>Stable:</strong> a tested set of Wine and the renderers. It currently includes D3DMetal 3.0.</li>
+      <li><strong>Stable:</strong> a tested set of Wine and the renderers, with D3DMetal 3.0 on 26 December 2026.</li>
       <li><strong>Latest:</strong> the newest published builds, whose D3DMetal may be a beta.</li>
     </ul>
     <p>Portnaut takes a snapshot of your bottles before it switches, so you can roll back if a game stops working.</p>
@@ -244,7 +260,11 @@
     <h2 id="faq">Questions</h2>
     <details>
       <summary>What is D3DMetal?</summary>
-      <p>D3DMetal is Apple's translation that turns a Windows game's DirectX 11 and 12 graphics into Metal. It's part of the Game Porting Toolkit, works for 64-bit games, and is the way to run DirectX 12 games on a Mac.</p>
+      <p>Apple's translation from DirectX 11 and 12 to Metal, and the part of the Game Porting Toolkit that gamers want. <a href="/guides/dxmt-vs-d3dmetal-vs-dxvk/#d3dmetal">How it compares with DXMT and DXVK</a>.</p>
+    </details>
+    <details>
+      <summary>Which version of D3DMetal does Portnaut install?</summary>
+      <p>D3DMetal 3.0, on 26 December 2026. The Latest channel of Component Updates may give you a beta of version 4 instead, which we haven't tried with a game.</p>
     </details>
     <details>
       <summary>Do I need to download the Game Porting Toolkit myself?</summary>
@@ -260,7 +280,7 @@
     </details>
     <details>
       <summary>Is D3DMetal better than DXMT?</summary>
-      <p>For DirectX 12 games, D3DMetal is the only fast option. For DirectX 11 games, DXMT is usually the first choice and D3DMetal the alternative. <a href="/guides/dxmt-vs-d3dmetal-vs-dxvk/">The full comparison</a>.</p>
+      <p>For DirectX 12 games, D3DMetal is the only fast option in Portnaut. For DirectX 11 games, DXMT is usually the first choice and D3DMetal the alternative. <a href="/guides/dxmt-vs-d3dmetal-vs-dxvk/">The full comparison</a>.</p>
     </details>
 
     <p>Next: <a href="/guides/steam-on-mac/">Steam on Mac</a> · <a href="/guides/dxmt-vs-d3dmetal-vs-dxvk/">DXMT vs D3DMetal vs DXVK</a> · <a href="/guides/play-pc-games-on-mac/#other-ways">Windows emulator for Mac?</a></p>

@@ -331,8 +331,8 @@ def check_dates(pages):
         for shown in re.findall(r"Updated (\d{1,2} [A-Z][a-z]+ 20\d\d)", page["body"]):
             if datetime.datetime.strptime(shown, "%d %B %Y").date().isoformat() != own_date(page):
                 problems.append('%s: shows "Updated %s", but its settings say %s' % (page["path"], shown, own_date(page)))
-        if not date:
-            continue
+        if not date or date == datetime.date.today().isoformat():
+            continue  # No date, or today's: a page published twice in one day can't have a newer one.
         # The page as it was on its date: the last commit up to that day, or the later one that set the date.
         source = "src/pages/" + page["file"]
         if date == own_date(page):

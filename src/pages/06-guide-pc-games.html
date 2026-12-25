@@ -91,7 +91,7 @@
     </ul>
 
     <h2 id="other-ways">Is there a Windows emulator for Mac? The other ways compared</h2>
-    <p>Not one that's fast enough for games, and you don't need one. An emulator imitates a whole PC in software, which is far too slow for modern games. What Portnaut does is translation: Wine provides the parts of Windows that games call, directly on macOS; Rosetta translates the game's Intel code for Apple silicon; and a renderer such as DXMT or D3DMetal translates its DirectX graphics to Metal (<a href="/guides/dxmt-vs-d3dmetal-vs-dxvk/">how the renderers compare</a>). No copy of Windows runs at all. There are three other ways to play Windows games on a Mac:</p>
+    <p>Not one that's fast enough for games, and you don't need one. An emulator imitates a whole PC in software, which is far too slow for modern games. What Portnaut does is translation: <a href="/guides/install-wine-on-mac/">Wine</a> provides the parts of Windows that games call, directly on macOS; Rosetta translates the game's Intel code for Apple silicon; and a renderer such as DXMT or D3DMetal translates its DirectX graphics to Metal (<a href="/guides/dxmt-vs-d3dmetal-vs-dxvk/">how the renderers compare</a>). No copy of Windows runs at all. There are three other ways to play Windows games on a Mac:</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th scope="col"></th><th scope="col">Portnaut (Wine)</th><th scope="col">Virtual machine</th><th scope="col">Cloud gaming</th><th scope="col">Boot Camp</th></tr></thead>
@@ -105,6 +105,12 @@
         </tbody>
       </table>
     </div>
+    <h3 id="where-to-start">Where to start</h3>
+    <ul>
+      <li><strong>A single-player game:</strong> try Portnaut first. It's free, and its Will It Run? shows what's known about a game before you download it.</li>
+      <li><strong>An online game with kernel-level anti-cheat:</strong> look for it on a cloud gaming service.</li>
+      <li><strong>Windows apps that Wine can't run,</strong> besides your games: use a virtual machine for those.</li>
+    </ul>
     <h3 id="virtual-machine">A virtual machine</h3>
     <p>Parallels Desktop, VMware Fusion or UTM run Windows 11 for Arm inside macOS, and Windows then runs Intel programs through its own translation. That suits Windows software that needs a full copy of Windows, such as business apps, except programs that bring their own Intel drivers. For games it's less good: it needs a Windows licence, a lot of memory and disk space, and its 3D graphics support is limited, so demanding games often run slowly or not at all.</p>
     <h3 id="cloud-gaming">Cloud gaming</h3>

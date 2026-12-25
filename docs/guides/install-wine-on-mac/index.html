@@ -113,7 +113,15 @@
      "name": "Does Wine work on M1, M2, M3 and M4 Macs?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Wine runs on every Mac with Apple silicon through Rosetta. Portnaut needs macOS 14.6 or later."
+      "text": "Yes, and on M5 Macs too. The Wine that Portnaut installs is made for Intel Macs and runs on Apple silicon through Rosetta. Portnaut needs macOS 14.6 or later."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will Wine work on macOS 28?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "That isn't known yet. The Wine that Portnaut installs needs Rosetta. Apple keeps Rosetta on every Mac with Apple silicon up to macOS 27, and from macOS 28 only for certain older games. It hasn't said whether Wine can keep using it. What is known so far."
      }
     },
     {
@@ -129,7 +137,7 @@
      "name": "Which version of Wine does Portnaut use?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Wine 11, from Highball's builds. The Stable channel of Component Updates keeps a tested version; the Latest channel takes the newest build."
+      "text": "Wine 11.0, from Highball's builds, which add their own fixes. Higher numbers, such as 11.23, are Wine's development versions. The Stable channel of Component Updates keeps a tested version; the Latest channel takes Highball's newest build."
      }
     },
     {
@@ -215,6 +223,21 @@
 
 <article class="prose">
   <div class="wrap narrow">
+    <h2 id="ways">The ways to get Wine on a Mac</h2>
+    <p>Homebrew was the usual way, but no longer works. These are the ways we know of for a Mac with Apple silicon, as they were on 26 December 2026:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Way</th><th scope="col">What you get</th><th scope="col">What you do yourself</th></tr></thead>
+        <tbody>
+          <tr><td><strong>An app that brings Wine,</strong> such as Portnaut or <a href="/guides/whisky-alternative/">another free app</a></td><td>In Portnaut: Wine 11 with DXMT, D3DMetal and DXVK for games</td><td>Allow Portnaut once in System Settings, then <a href="#steps">follow the steps</a> in its window</td></tr>
+          <tr><td><strong><a href="https://github.com/Gcenx/macOS_Wine_builds/releases">Ready-made builds on GitHub</a></strong></td><td>Wine 11.23, a development version from November 2026</td><td>Unpack it, allow it in macOS yourself, and start programs with commands</td></tr>
+          <tr><td><strong><a href="https://ports.macports.org/port/wine-devel/">MacPorts</a></strong></td><td>Wine 11.0 (stable) or 11.18 (development)</td><td>Install MacPorts, then Wine, in Terminal, and start programs with commands</td></tr>
+          <tr><td><strong>Homebrew's own packages</strong></td><td>Nothing new: <a href="#homebrew">disabled since 1 September 2026</a></td><td>Choose one of the other ways</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Portnaut's Wine, the GitHub builds and MacPorts' versions are all made for Intel Macs, so they need Rosetta. We haven't tested the GitHub and MacPorts ways ourselves.</p>
+
     <h2 id="what-is-wine">What Wine is</h2>
     <p>Wine provides the parts of Windows that programs call, directly on macOS. No copy of Windows runs, so you need no Windows licence. Its name says what it isn't: <em>Wine Is Not an Emulator</em>.</p>
     <p>On a Mac with Apple silicon, two more pieces are involved:</p>
@@ -284,6 +307,14 @@
     </ul>
     <p>Before it switches, Portnaut takes a snapshot of your bottles. If a game stops working, choose <strong>Roll Back…</strong> to return to the previous versions.</p>
 
+    <h2 id="macos-28">Will Wine work on macOS 28?</h2>
+    <p>That isn't known yet, because it depends on Rosetta. <a href="https://support.apple.com/en-us/102527">Apple says</a> Rosetta is available on every Mac with Apple silicon up to macOS 27. From macOS 28, the next major version, Apple plans to keep it only for certain older, unmaintained games that rely on Intel-based frameworks.</p>
+    <ul>
+      <li><strong>On macOS 27 and earlier,</strong> nothing changes.</li>
+      <li><strong>Portnaut's Wine</strong> needs Rosetta, and Apple hasn't said whether Wine can keep using it on macOS 28. If you rely on your Windows games, hold off on updating to macOS 28 until this is known.</li>
+      <li><strong>A Wine for Apple silicon itself</strong> is on its way. <a href="https://gitlab.winehq.org/wine/wine/-/releases/wine-11.23">Wine 11.23</a>, a development version from November 2026, is the first that lists support for it, and there it needs macOS 27. The ready-made builds in the table above are still made for Intel, and so are most Windows games, whose code has to be translated either way. We haven't tried it, and Portnaut doesn't install it.</li>
+    </ul>
+
     <h2 id="remove">Removing Wine</h2>
     <p>Quit Portnaut and move <code>~/Library/Application Support/Portnaut</code> to the Trash. That removes Wine, the renderers and your bottles, including installed games and their saves. <a href="/download/#uninstall">How to uninstall Portnaut completely</a>.</p>
 
@@ -302,7 +333,11 @@
     </details>
     <details>
       <summary>Does Wine work on M1, M2, M3 and M4 Macs?</summary>
-      <p>Yes. Wine runs on every Mac with Apple silicon through Rosetta. Portnaut needs macOS 14.6 or later.</p>
+      <p>Yes, and on M5 Macs too. The Wine that Portnaut installs is made for Intel Macs and runs on Apple silicon through Rosetta. Portnaut needs macOS 14.6 or later.</p>
+    </details>
+    <details>
+      <summary>Will Wine work on macOS 28?</summary>
+      <p>That isn't known yet. The Wine that Portnaut installs needs Rosetta. Apple keeps Rosetta on every Mac with Apple silicon up to macOS 27, and from macOS 28 only for certain older games. It hasn't said whether Wine can keep using it. <a href="#macos-28">What is known so far</a>.</p>
     </details>
     <details>
       <summary>Do I need Homebrew, Xcode or Terminal?</summary>
@@ -310,7 +345,7 @@
     </details>
     <details>
       <summary>Which version of Wine does Portnaut use?</summary>
-      <p>Wine 11, from Highball's builds. The Stable channel of Component Updates keeps a tested version; the Latest channel takes the newest build.</p>
+      <p>Wine 11.0, from Highball's builds, which add their own fixes. Higher numbers, such as 11.23, are Wine's development versions. The Stable channel of Component Updates keeps a tested version; the Latest channel takes Highball's newest build.</p>
     </details>
     <details>
       <summary>Is Wine an emulator?</summary>

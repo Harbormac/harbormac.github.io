@@ -40,7 +40,7 @@
    "url": "https://portnaut.com/guides/steam-on-mac/",
    "inLanguage": "en",
    "datePublished": "2026-10-28",
-   "dateModified": "2026-12-22",
+   "dateModified": "2026-12-26",
    "image": "https://portnaut.com/assets/og-steam-on-mac.jpg",
    "author": {
     "@id": "https://portnaut.com/#builtbyargo"
@@ -187,7 +187,7 @@
       <li class="no"><strong>Doesn't work</strong> <span>Windows games with kernel-level anti-cheat, in Portnaut or any other app that uses Wine.</span></li>
       <li class="untested"><strong>Not tested by us</strong> <span>Playing a Windows game through Portnaut's Steam. Players report <a href="/games/">hundreds of Windows games</a> running on a Mac through Wine, most of them from Steam.</span></li>
     </ul>
-    <p class="tested">Steam tested up to its sign-in page (October 2026); we haven't played a Steam game through Portnaut yet · Updated 22 December 2026</p>
+    <p class="tested">Steam tested up to its sign-in page (October 2026); we haven't played a Steam game through Portnaut yet · Updated 26 December 2026</p>
   </div>
 </div>
 
@@ -206,7 +206,7 @@
     <ul>
       <li><strong>Steam's Mac app</strong> includes Apple silicon code, so it shouldn't depend on Rosetta.</li>
       <li><strong>Intel-only Mac games</strong> depend on whether Apple's exception covers them. Apple hasn't published a list.</li>
-      <li><strong>Windows games in Portnaut</strong> need Rosetta, because Wine runs their Intel code through it. Apple hasn't said whether that will keep working on macOS 28.</li>
+      <li><strong>Windows games in Portnaut</strong> need Rosetta, because Wine runs their Intel code through it. Apple hasn't said whether that will keep working on macOS 28. Nothing changes on macOS 27 and earlier, so if you rely on these games, hold off on updating to macOS 28 until this is known. <a href="/guides/install-wine-on-mac/#macos-28">More about Wine and macOS 28</a>.</li>
     </ul>
 
     <h2 id="mac-version">First: does the game have a Mac version?</h2>
@@ -227,7 +227,7 @@
     </ol>
 
     <h2 id="renderer">Which renderer to use</h2>
-    <p>A Steam bottle starts on <strong>D3DMetal</strong>, Apple's translation for DirectX 11 and 12, because most Steam games use one of those. Once a game is installed, Portnaut reads its files and recommends a renderer for it: often <strong>DXMT</strong> for 64-bit DirectX 11 games and D3DMetal for DirectX 12. You'll see the recommendation in the bottle's Graphics section and next to the game.</p>
+    <p>A Steam bottle starts on <a href="/guides/game-porting-toolkit/"><strong>D3DMetal</strong></a>, Apple's translation for DirectX 11 and 12, because it covers both. Once a game is installed, Portnaut reads its files and recommends a renderer for it: often <strong>DXMT</strong> for 64-bit DirectX 11 games and D3DMetal for DirectX 12. You'll see the recommendation in the bottle's Graphics section and next to the game.</p>
     <p>In easy mode, which new bottles start in, Portnaut switches the bottle to each game's renderer when you press Play, so one Steam bottle suits all your games. With easy mode off, the renderer applies to the whole bottle, and a game that needs a different one can have a second Steam bottle. <a href="/guides/dxmt-vs-d3dmetal-vs-dxvk/">Compare the renderers</a>.</p>
 
     <h2 id="tips">Tips</h2>
@@ -271,8 +271,8 @@
     </details>
 
     <p><a href="/games/">Windows games that run on a Mac</a> lists hundreds that players report working, most of them from Steam.</p>
-    <p>Games with a guide: <a href="/guides/gta-5-on-mac/">GTA 5</a> · <a href="/guides/red-dead-redemption-2-on-mac/">Red Dead Redemption 2</a> · <a href="/guides/guardians-of-the-galaxy-on-mac/">Guardians of the Galaxy</a> · <a href="/guides/metaphor-refantazio-on-mac/">Metaphor: ReFantazio</a></p>
-    <p>Next: <a href="/guides/play-pc-games-on-mac/">How to play PC games on a Mac</a> · <a href="/guides/epic-games-on-mac/">Epic Games on Mac</a> · <a href="/faq/">FAQ</a></p>
+    <p>Games with a guide: <a href="/guides/gta-5-on-mac/">GTA 5</a> · <a href="/guides/red-dead-redemption-2-on-mac/">Red Dead Redemption 2</a> · <a href="/guides/metaphor-refantazio-on-mac/">Metaphor: ReFantazio</a></p>
+    <p>Next: <a href="/guides/play-pc-games-on-mac/">How to play PC games on a Mac</a> · <a href="/guides/epic-games-on-mac/">Epic Games on Mac</a> · <a href="/guides/battle-net-on-mac/">Battle.net on Mac</a> · <a href="/faq/">FAQ</a></p>
   </div>
 </article>
 </main>

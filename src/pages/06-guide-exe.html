@@ -25,15 +25,22 @@
 
 <article class="prose">
   <div class="wrap narrow">
+    <h2 id="what-to-use">What to use for your .exe</h2>
+    <ul>
+      <li><strong>The program has a Mac version:</strong> use that. It needs nothing extra.</li>
+      <li><strong>A Windows game, a launcher or a small tool:</strong> try it with Wine, which Portnaut sets up for free. The steps are below.</li>
+      <li><strong>Business software that needs a full copy of Windows:</strong> use <a href="#other-ways">a virtual machine</a>.</li>
+    </ul>
+
     <h2 id="why">Why your Mac can't open an .exe</h2>
     <p>An .exe (and its installer cousin, the .msi) is built for Windows: it expects Windows' system files and, usually, an Intel processor. macOS has neither, so it can't start one. To run it you need something that provides the parts of Windows the program calls.</p>
-    <p>Portnaut does that with <strong>Wine</strong>, which provides those parts directly on macOS, so no copy of Windows runs and you need no Windows licence. On Apple silicon, <a href="https://support.apple.com/en-us/102527">Apple's Rosetta</a> translates the program's Intel code, and for games a renderer translates DirectX graphics to Metal.</p>
+    <p>Portnaut does that with <a href="/guides/install-wine-on-mac/"><strong>Wine</strong></a>, which provides those parts directly on macOS, so no copy of Windows runs and you need no Windows licence. On Apple silicon, <a href="https://support.apple.com/en-us/102527">Apple's Rosetta</a> translates the program's Intel code, and for games a renderer translates DirectX graphics to Metal.</p>
 
     <h2 id="before-you-start">Before you start</h2>
     <p><a href="/download/">Download and install Portnaut</a>, open it, and choose <strong>Prepare Portnaut</strong>. That needs a Mac with Apple silicon (M1 or later), macOS 14.6 or later, and Rosetta. Install from File stays greyed out until Portnaut is prepared.</p>
 
     <h2 id="installers">Run an installer (.exe or .msi)</h2>
-    <p>Most Windows software comes as an installer. To run one:</p>
+    <p>Many Windows programs come as an installer. To run one:</p>
     <ol>
       <li><strong>Choose Install from File…</strong> at the top right of Portnaut's window (or press ⌘I), and pick the .exe or .msi. You can also drop the file onto Portnaut's window.</li>
       <li><strong>Choose where it goes.</strong> In the <strong>Install a Windows Program</strong> sheet, pick an existing bottle or <strong>New Bottle</strong>. A bottle is a separate Windows environment, so the program stays apart from everything else. For a new bottle you can choose its renderer and the Windows version programs see; the defaults are a good start.</li>
@@ -62,14 +69,14 @@
     <ul>
       <li><strong>A virtual machine</strong> runs a whole copy of Windows for Arm inside macOS. It works with almost any program, but needs a Windows licence, plenty of memory and disk space, and many games run slower or not at all.</li>
       <li><strong>Cloud gaming</strong> streams games running on someone else's PC. It works only for the games a service offers, and needs a fast connection.</li>
-      <li><strong>Boot Camp</strong> installs Windows next to macOS, but only on Intel Macs. Apple silicon Macs can't use it.</li>
+      <li><strong>Boot Camp</strong> installs Windows next to macOS, but only on Intel Macs. <a href="/guides/boot-camp-apple-silicon/">Apple silicon Macs can't use it</a>.</li>
     </ul>
-    <p>For games and everyday Windows programs, Portnaut's approach is free, needs no Windows licence, and keeps each program in its own bottle.</p>
+    <p>For games and everyday Windows programs, Portnaut's approach is free, needs no Windows licence, and keeps each program in its own bottle. <a href="/guides/play-pc-games-on-mac/#other-ways">All the options compared</a>.</p>
 
     <h2 id="faq">Questions</h2>
     <details>
       <summary>Is it safe to open .exe files on a Mac?</summary>
-      <p>Only run Windows programs you trust, just as you would on a PC. Bottles keep Windows programs apart from each other and away from your Mac's own folders, but they are not a security sandbox.</p>
+      <p>Only run Windows programs you trust, just as you would on a PC. Portnaut's bottles keep Windows programs apart from each other and away from your Mac's own folders, except the fonts that come with macOS, which they can read but not change. They are not a security sandbox.</p>
     </details>
     <details>
       <summary>Do I need Windows to run an .exe on a Mac?</summary>

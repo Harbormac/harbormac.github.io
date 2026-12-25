@@ -40,7 +40,7 @@
    "url": "https://portnaut.com/guides/dxmt-vs-d3dmetal-vs-dxvk/",
    "inLanguage": "en",
    "datePublished": "2026-10-29",
-   "dateModified": "2026-11-19",
+   "dateModified": "2026-12-26",
    "image": [
     "https://portnaut.com/assets/og-dxmt-vs-d3dmetal-vs-dxvk.jpg",
     "https://portnaut.com/assets/bottles-1600.jpg"
@@ -153,7 +153,7 @@
      "name": "Can a Mac run DirectX 12 games?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "That is what D3DMetal, Apple's translation from the Game Porting Toolkit, is for, and Portnaut picks it for 64-bit DirectX 12 games. How well a particular game runs depends on the game; Portnaut hasn't tested a DirectX 12 game yet. Games with kernel-level anti-cheat don't run under Wine at all, whichever renderer you choose."
+      "text": "That's what D3DMetal is for, and Portnaut picks it for 64-bit DirectX 12 games. We haven't tested one yet. Games with kernel-level anti-cheat don't run under Wine. How to use D3DMetal, and what it can't do."
      }
     },
     {
@@ -233,7 +233,7 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">DXMT vs D3DMetal vs DXVK</li></ol></nav>
     <h1>DXMT vs D3DMetal vs DXVK: which renderer to use</h1>
     <p class="lead">Use DXMT for 64-bit DirectX 11 games, D3DMetal for DirectX 12, and DXVK for 32-bit DirectX 10 and 11 games. Windows games draw with Microsoft's DirectX and a Mac draws with Apple's Metal, and these renderers translate between them. In easy mode, Portnaut picks one for you.</p>
-    <p class="tested">DXMT played with Assassin's Creed III in October 2026; the other renderers checked with launcher windows, not games yet · Updated 19 November 2026</p>
+    <p class="tested">DXMT played with Assassin's Creed III in October 2026; the other renderers checked with launcher windows, not games yet · Updated 26 December 2026</p>
   </div>
 </div>
 
@@ -253,10 +253,10 @@
         </tbody>
       </table>
     </div>
-    <p>Most current Windows games are 64-bit DirectX 11 or 12, so in practice the choice is usually between <strong>DXMT</strong> and <strong>D3DMetal</strong>.</p>
+    <p>So for a 64-bit game that uses DirectX 11, the choice is usually between <strong>DXMT</strong> and <strong>D3DMetal</strong>.</p>
 
     <h2 id="what-a-renderer-does">What a renderer does</h2>
-    <p>Wine lets a Mac run Windows programs, but a game's graphics calls still need somewhere to go. A renderer takes the game's Direct3D calls and turns them into something macOS can draw. The renderers differ in how many steps that takes:</p>
+    <p><a href="/guides/install-wine-on-mac/">Wine</a> lets a Mac run Windows programs, but a game's graphics calls still need somewhere to go. A renderer takes the game's Direct3D calls and turns them into something macOS can draw. The renderers differ in how many steps that takes:</p>
     <ul>
       <li><strong>DXMT</strong> and <strong>D3DMetal</strong> translate Direct3D to Metal in one step.</li>
       <li><strong>DXVK</strong> translates Direct3D to Vulkan, and <strong>MoltenVK</strong> then translates Vulkan to Metal: two steps.</li>
@@ -264,7 +264,7 @@
     </ul>
 
     <h2 id="dxmt">DXMT</h2>
-    <p>DXMT is an open-source project that translates <strong>DirectX 10 and 11</strong> straight to Metal. It is Portnaut's first choice for 64-bit DirectX 11 games, the largest group of current Windows games.</p>
+    <p>DXMT is an open-source project that translates <strong>DirectX 10 and 11</strong> straight to Metal. It is Portnaut's first choice for 64-bit DirectX 11 games.</p>
     <ul>
       <li><strong>64-bit programs only.</strong> In a DXMT bottle, 32-bit programs, such as some launchers, keep using Wine's own Direct3D.</li>
       <li><strong>Tested most:</strong> Assassin's Creed III Remastered played through missions at about 60 fps on DXMT on an M4 Pro in October 2026. Portnaut adds a small fix for a Metal crash that game hit, so it runs without workarounds.</li>
@@ -356,7 +356,7 @@
     </details>
     <details>
       <summary>Can a Mac run DirectX 12 games?</summary>
-      <p>That is what D3DMetal, Apple's translation from the Game Porting Toolkit, is for, and Portnaut picks it for 64-bit DirectX 12 games. How well a particular game runs depends on the game; Portnaut hasn't tested a DirectX 12 game yet. Games with kernel-level anti-cheat don't run under Wine at all, whichever renderer you choose.</p>
+      <p>That's what D3DMetal is for, and Portnaut picks it for 64-bit DirectX 12 games. We haven't tested one yet. Games with kernel-level anti-cheat don't run under Wine. <a href="/guides/game-porting-toolkit/">How to use D3DMetal, and what it can't do</a>.</p>
     </details>
     <details>
       <summary>Which renderer is best for older games?</summary>
