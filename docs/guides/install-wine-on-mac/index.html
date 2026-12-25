@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to Install Wine on a Mac (2026) – Portnaut</title>
-<meta name="description" content="Homebrew disabled its Wine packages in September 2026. How to install Wine on an Apple silicon Mac today: free with Portnaut, with no Homebrew or Terminal.">
+<meta name="description" content="Homebrew disabled its Wine packages in September 2026. How to install Wine on an Apple silicon Mac today: free with Portnaut, without Homebrew.">
 <link rel="canonical" href="https://portnaut.com/guides/install-wine-on-mac/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0b1026">
@@ -13,12 +13,12 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
-<link rel="stylesheet" href="/assets/style.css?v=29c7d60803">
+<link rel="stylesheet" href="/assets/style.css?v=dcf830d8be">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Portnaut">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="How to install Wine on a Mac, without Homebrew or Terminal">
-<meta property="og:description" content="Homebrew disabled its Wine packages in September 2026. How to install Wine on an Apple silicon Mac today: free with Portnaut, with no Homebrew or Terminal.">
+<meta property="og:description" content="Homebrew disabled its Wine packages in September 2026. How to install Wine on an Apple silicon Mac today: free with Portnaut, without Homebrew.">
 <meta property="og:url" content="https://portnaut.com/guides/install-wine-on-mac/">
 <meta property="og:image" content="https://portnaut.com/assets/og-install-wine-on-mac.jpg">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="Portnaut guide: install Wine on a Mac without Homebrew">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to install Wine on a Mac, without Homebrew or Terminal">
-<meta name="twitter:description" content="Homebrew disabled its Wine packages in September 2026. How to install Wine on an Apple silicon Mac today: free with Portnaut, with no Homebrew or Terminal.">
+<meta name="twitter:description" content="Homebrew disabled its Wine packages in September 2026. How to install Wine on an Apple silicon Mac today: free with Portnaut, without Homebrew.">
 <meta name="twitter:image" content="https://portnaut.com/assets/og-install-wine-on-mac.jpg">
 <meta name="twitter:image:alt" content="Portnaut guide: install Wine on a Mac without Homebrew">
 <script type="application/ld+json">
@@ -40,7 +40,7 @@
    "url": "https://portnaut.com/guides/install-wine-on-mac/",
    "inLanguage": "en",
    "datePublished": "2026-10-30",
-   "dateModified": "2026-12-22",
+   "dateModified": "2026-12-26",
    "image": [
     "https://portnaut.com/assets/og-install-wine-on-mac.jpg",
     "https://portnaut.com/assets/bottles-1600.jpg"
@@ -121,7 +121,7 @@
      "name": "Do I need Homebrew, Xcode or Terminal?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. Portnaut downloads and sets up Wine itself. The only time you might open Terminal is to install Rosetta, with one command, if your Mac doesn't have it yet."
+      "text": "Not Homebrew or Xcode: Portnaut downloads and sets up Wine itself. You need Terminal only if your Mac doesn't have Rosetta yet, for one command that installs it."
      }
     },
     {
@@ -146,7 +146,7 @@
    "@id": "https://portnaut.com/#builtbyargo",
    "@type": "Organization",
    "name": "Built by Argo",
-   "url": "https://github.com/BuiltByArgo",
+   "url": "https://portnaut.com/about/",
    "logo": {
     "@type": "ImageObject",
     "url": "https://portnaut.com/built-by-argo.png"
@@ -193,7 +193,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="nav wrap" aria-label="Main">
-    <a class="brand" href="/"><img src="/assets/icon-96.png" width="30" height="30" alt=""><span>Portnaut</span></a>
+    <a class="brand" href="/" aria-label="Portnaut"><img src="/assets/icon-96.png" width="30" height="30" alt=""><span>Portnaut</span></a>
     <ul class="nav-links">
       <li><a href="/games/">Games</a></li>
       <li><a href="/guides/">Guides</a></li>
@@ -209,7 +209,7 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Install Wine on a Mac</li></ol></nav>
     <h1>How to install Wine on a Mac, without Homebrew</h1>
     <p class="lead">Wine runs Windows programs on macOS. Most instructions still say to install it with Homebrew, but Homebrew has disabled its Wine packages. Portnaut installs Wine for you, free, together with the graphics renderers games need, and runs everything from its own window.</p>
-    <p class="tested">The Prepare Portnaut step tested with version 0.12.0 on macOS 27.2; Homebrew's messages checked in Homebrew 7.0.12 · Updated 22 December 2026</p>
+    <p class="tested">The Prepare Portnaut step tested with version 0.12.0 on macOS 27.2; Homebrew's messages checked in Homebrew 7.0.12 · Updated 26 December 2026</p>
   </div>
 </div>
 
@@ -219,7 +219,7 @@
     <p>Wine provides the parts of Windows that programs call, directly on macOS. No copy of Windows runs, so you need no Windows licence. Its name says what it isn't: <em>Wine Is Not an Emulator</em>.</p>
     <p>On a Mac with Apple silicon, two more pieces are involved:</p>
     <ul>
-      <li><strong>Rosetta</strong>, built into macOS, translates the Intel code of Wine and of Windows programs for Apple silicon.</li>
+      <li><strong>Rosetta</strong>, Apple's own translator, which you may have to install once, translates the Intel code of Wine and of Windows programs for Apple silicon.</li>
       <li><strong>A renderer</strong> translates a game's DirectX graphics to Apple's Metal. Wine has its own, and DXMT, D3DMetal and DXVK are faster for games. <a href="/guides/dxmt-vs-d3dmetal-vs-dxvk/">How the renderers compare</a>.</li>
     </ul>
 
@@ -246,7 +246,7 @@
       <li>set up a faster renderer for games;</li>
       <li>update Wine, and go back if an update breaks a game.</li>
     </ul>
-    <p>Portnaut does all of that from its window, so you never need Terminal or Homebrew.</p>
+    <p>Portnaut does all of that from its window. You don't need Homebrew, and you need Terminal only if Rosetta is missing.</p>
 
     <h2 id="steps">Install Wine with Portnaut</h2>
     <ol>
@@ -256,7 +256,7 @@
       <li><strong>Create a bottle.</strong> A bottle is Portnaut's name for a Wine prefix: a separate Windows environment with its own C: drive. Choose <strong>Bottles › New Bottle…</strong> and pick a launcher, such as Steam or Epic Games, or <strong>Empty bottle</strong>.</li>
       <li><strong>Run Windows programs.</strong> Install games through the launcher, or choose <strong>Install from File…</strong> to run any .exe or .msi installer. <a href="/guides/open-exe-files-on-mac/">How to open .exe files on a Mac</a>.</li>
     </ol>
-    <picture><source type="image/webp" srcset="/assets/bottles-800.webp 800w, /assets/bottles-1600.webp 1600w" sizes="(max-width: 1080px) 100vw, 1040px"><img class="shot" src="/assets/bottles-1600.jpg" srcset="/assets/bottles-800.jpg 800w, /assets/bottles-1600.jpg 1600w" sizes="(max-width: 1080px) 100vw, 1040px" width="1600" height="1166" alt="A Portnaut bottle&#x27;s graphics settings: DXMT selected, Portnaut&#x27;s recommendation, and the MetalFX upscaling and DLSS switches" loading="lazy" decoding="async"></picture>
+    <a class="shot-link" href="/assets/bottles-1600.jpg"><picture><source type="image/webp" srcset="/assets/bottles-800.webp 800w, /assets/bottles-1600.webp 1600w" sizes="(max-width: 1080px) 100vw, 1040px"><img class="shot" src="/assets/bottles-1600.jpg" srcset="/assets/bottles-800.jpg 800w, /assets/bottles-1600.jpg 1600w" sizes="(max-width: 1080px) 100vw, 1040px" width="1600" height="1166" alt="A Portnaut bottle&#x27;s graphics settings: DXMT selected, Portnaut&#x27;s recommendation, and the MetalFX upscaling and DLSS switches" loading="lazy" decoding="async"></picture></a>
 
     <h2 id="what-portnaut-installs">What Portnaut installs</h2>
     <ul>
@@ -306,7 +306,7 @@
     </details>
     <details>
       <summary>Do I need Homebrew, Xcode or Terminal?</summary>
-      <p>No. Portnaut downloads and sets up Wine itself. The only time you might open Terminal is to install Rosetta, with one command, if your Mac doesn't have it yet.</p>
+      <p>Not Homebrew or Xcode: Portnaut downloads and sets up Wine itself. You need Terminal only if your Mac doesn't have Rosetta yet, for one command that installs it.</p>
     </details>
     <details>
       <summary>Which version of Wine does Portnaut use?</summary>

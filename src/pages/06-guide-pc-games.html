@@ -7,7 +7,7 @@
  "description": "Play Windows PC games on an Apple silicon Mac or MacBook, step by step: check for a Mac version, set up your game store in Portnaut, and know what won't run.",
  "faq": true,
  "jsonld": [
-  {"@type": "TechArticle", "@id": "{{site}}/guides/play-pc-games-on-mac/#article", "headline": "How to play PC games on a Mac", "url": "{{site}}/guides/play-pc-games-on-mac/", "inLanguage": "en", "datePublished": "2026-11-03", "dateModified": "2026-12-16", "image": "{{site}}/assets/og-play-pc-games-on-mac.jpg", "author": {"@id": "{{site}}/#builtbyargo"}, "publisher": {"@id": "{{site}}/#builtbyargo"}, "about": {"@id": "{{site}}/#app"}, "isPartOf": {"@id": "{{site}}/#website"}},
+  {"@type": "TechArticle", "@id": "{{site}}/guides/play-pc-games-on-mac/#article", "headline": "How to play PC games on a Mac", "url": "{{site}}/guides/play-pc-games-on-mac/", "inLanguage": "en", "datePublished": "2026-11-03", "dateModified": "2026-12-26", "image": "{{site}}/assets/og-play-pc-games-on-mac.jpg", "author": {"@id": "{{site}}/#builtbyargo"}, "publisher": {"@id": "{{site}}/#builtbyargo"}, "about": {"@id": "{{site}}/#app"}, "isPartOf": {"@id": "{{site}}/#website"}},
   {"@type": "BreadcrumbList", "itemListElement": [
    {"@type": "ListItem", "position": 1, "name": "Portnaut", "item": "{{site}}/"},
    {"@type": "ListItem", "position": 2, "name": "Guides", "item": "{{site}}/guides/"},
@@ -19,7 +19,7 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">PC games on a Mac</li></ol></nav>
     <h1>How to play PC games on a Mac</h1>
     <p class="lead">Most PC games are made for Windows, but many of them run on a Mac or MacBook with Apple silicon, with no copy of Windows. This guide takes you from “does it have a Mac version?” to pressing Play, and says plainly what won't work.</p>
-    <p class="tested">Assassin's Creed III Remastered played through Portnaut (October 2026); other games from players' reports · Updated 16 December 2026</p>
+    <p class="tested">Assassin's Creed III Remastered played through Portnaut (October 2026); other games from players' reports · Updated 26 December 2026</p>
   </div>
 </div>
 
@@ -44,7 +44,7 @@
     <h2 id="will-it-run">Step 2: check whether the Windows version can run</h2>
     <p>Whether a Windows game runs on a Mac depends mostly on the game, not on your Mac:</p>
     <ul>
-      <li><strong>Usually fine:</strong> single-player games and many online games, using DirectX 9, 10, 11 or 12.</li>
+      <li><strong>Can run:</strong> many single-player games and some online games, using DirectX 9, 10, 11 or 12.</li>
       <li><strong>Single-player only:</strong> some games run but block their online mode, because the online part needs anti-cheat that Wine can't run. <a href="/guides/gta-5-on-mac/">GTA 5</a> is an example: story mode plays, GTA Online doesn't.</li>
       <li><strong>Won't run:</strong> games whose anti-cheat runs inside Windows itself (kernel-level anti-cheat). That's true for every Wine-based app, not just Portnaut.</li>
     </ul>
@@ -54,9 +54,9 @@
     <ol>
       <li><strong><a href="/download/">Download Portnaut</a></strong>, move it to your Applications folder and open it. It isn't notarized by Apple yet, so the first time, allow it in <strong>System Settings › Privacy &amp; Security</strong> with <strong>Open Anyway</strong>.</li>
       <li><strong>Choose Prepare Portnaut.</strong> It downloads Wine and the graphics renderers once, a few hundred MB.</li>
-      <li><strong>Create a bottle for your game store.</strong> Choose <strong>Bottles › New Bottle…</strong> and pick the store you bought the game from: Steam, Epic Games, the EA app, Ubisoft Connect, Battle.net, GOG Galaxy, the Rockstar Games Launcher or Amazon Games. Keep <strong>easy mode</strong> on. (The Epic Games Launcher signs in but <a href="/guides/epic-games-on-mac/">can't install games under Wine yet</a>.)</li>
+      <li><strong>Create a bottle for your game store.</strong> Choose <strong>Bottles › New Bottle…</strong> and pick the store you bought the game from: Steam, Epic Games, the EA app, Ubisoft Connect, Battle.net, GOG Galaxy, the Rockstar Games Launcher or Amazon Games. Keep <strong>easy mode</strong> on. (The Epic Games Launcher opens but <a href="/guides/epic-games-on-mac/">can't install games under Wine yet</a>.)</li>
       <li><strong>Install the store and sign in.</strong> Portnaut downloads the store's own Windows installer. Your password goes to the store; Portnaut never sees it.</li>
-      <li><strong>Install the game</strong> in the store, as you would on a PC. It appears in Portnaut's library by itself.</li>
+      <li><strong>Install the game</strong> in the store, as you would on a PC. Steam games appear in Portnaut's library by themselves. For Battle.net and most Ubisoft games, choose <strong>Programs › Find Programs</strong> in the bottle.</li>
       <li><strong>Press Play.</strong> In easy mode Portnaut picks the graphics renderer that suits the game and backs up your saves first.</li>
     </ol>
     <p>Got the game as a Windows installer instead, say from GOG's website? Use <strong>Install from File…</strong>. <a href="/guides/open-exe-files-on-mac/">How to open .exe files on a Mac</a>.</p>
@@ -86,8 +86,8 @@
     <ul>
       <li><strong>Pro, Max and newer chips</strong> are noticeably faster in demanding games.</li>
       <li><strong>Memory counts.</strong> Large open-world games can use most of 16 GB; with less, they slow down when macOS starts swapping.</li>
-      <li><strong>A MacBook Air has no fan,</strong> so a demanding game can slow down after a while. Lighter and older games are fine. <a href="/faq/#macbook-air">What players report on a MacBook Air</a>, and <a href="/faq/#macbook-neo">on a MacBook Neo</a>.</li>
-      <li><strong>Find My Best Setup</strong> in Portnaut plays a game on each renderer that can run it, measures every round on your Mac, and keeps the fastest.</li>
+      <li><strong>A MacBook Air has no fan,</strong> so a demanding game can slow down after a while. Lighter and older games suit it best. <a href="/faq/#macbook-air">What players report on a MacBook Air</a>, and <a href="/faq/#macbook-neo">on a MacBook Neo</a>.</li>
+      <li><strong>Find My Best Setup</strong> in Portnaut plays a game on each renderer that can run it, measures every round on your Mac, and keeps the fastest. It's new, and we haven't tried it with a real game yet.</li>
     </ul>
 
     <h2 id="other-ways">Is there a Windows emulator for Mac? The other ways compared</h2>
@@ -108,7 +108,7 @@
     <h3 id="virtual-machine">A virtual machine</h3>
     <p>Parallels Desktop, VMware Fusion or UTM run Windows 11 for Arm inside macOS, and Windows then runs Intel programs through its own translation. That suits Windows software that needs a full copy of Windows, such as business apps, except programs that bring their own Intel drivers. For games it's less good: it needs a Windows licence, a lot of memory and disk space, and its 3D graphics support is limited, so demanding games often run slowly or not at all.</p>
     <h3 id="cloud-gaming">Cloud gaming</h3>
-    <p>GeForce NOW and Xbox Cloud Gaming run games on their own PCs and stream the picture to your Mac. It's the way to play online games whose kernel-level anti-cheat won't run through Wine, if the service offers them, and it suits Macs with little free space. It needs a fast, stable connection and a subscription.</p>
+    <p>GeForce NOW and Xbox Cloud Gaming run games on their own PCs and stream the picture to your Mac. It's the way to play online games whose kernel-level anti-cheat won't run through Wine, if the service offers them, and it suits Macs with little free space. It needs a fast, stable connection and, beyond a limited free tier on some services, a subscription.</p>
     <h3 id="boot-camp">Boot Camp</h3>
     <p>Boot Camp installs Windows next to macOS and runs nearly every game, but only on Intel Macs. Macs with Apple silicon can't use it: <a href="/guides/boot-camp-apple-silicon/">what to use instead of Boot Camp</a>.</p>
 
@@ -119,7 +119,7 @@
     </details>
     <details>
       <summary>Is there a free Windows emulator for Mac?</summary>
-      <p>For games, the free option is Portnaut. It isn't an emulator: it runs Windows games through Wine, with Rosetta and a graphics renderer, so no copy of Windows and no Windows licence is needed. Virtual machines need a Windows licence and handle demanding games poorly.</p>
+      <p>For games, Portnaut is a free option, and there are <a href="/guides/whisky-alternative/">other free apps like it</a>. None of them is an emulator: they run Windows games through Wine, so no copy of Windows and no Windows licence is needed. Virtual machines need a Windows licence and handle demanding games poorly.</p>
     </details>
     <details>
       <summary>Do I need Windows to play PC games on a Mac?</summary>
@@ -127,7 +127,7 @@
     </details>
     <details>
       <summary>Can a MacBook Air play PC games?</summary>
-      <p>Yes, within its limits. Any MacBook Air with Apple silicon runs Portnaut. Lighter and older games run well; demanding games run at lower settings, and because the Air has no fan, they can slow down over a long session.</p>
+      <p>Yes, within its limits. Portnaut supports every MacBook Air with Apple silicon, though we haven't tested it on one ourselves. <a href="/faq/#macbook-air">Players report</a> many games running on the Air's chips. Lighter and older games suit it best; because the Air has no fan, demanding ones can slow down over a long session.</p>
     </details>
     <details>
       <summary>Does this work on an Intel Mac?</summary>

@@ -7,7 +7,7 @@
  "description": "Play Red Dead Redemption 2's story on an Apple silicon Mac or MacBook with Portnaut, free: what has been tested, the one update it needs, and the steps.",
  "faq": true,
  "jsonld": [
-  {"@type": "TechArticle", "@id": "{{site}}/guides/red-dead-redemption-2-on-mac/#article", "headline": "How to play Red Dead Redemption 2 on a Mac", "url": "{{site}}/guides/red-dead-redemption-2-on-mac/", "inLanguage": "en", "datePublished": "2026-11-02", "dateModified": "2026-12-16", "image": "{{site}}/assets/og-red-dead-redemption-2-on-mac.jpg", "author": {"@id": "{{site}}/#builtbyargo"}, "publisher": {"@id": "{{site}}/#builtbyargo"}, "about": {"@id": "{{site}}/#app"}, "isPartOf": {"@id": "{{site}}/#website"}},
+  {"@type": "TechArticle", "@id": "{{site}}/guides/red-dead-redemption-2-on-mac/#article", "headline": "How to play Red Dead Redemption 2 on a Mac", "url": "{{site}}/guides/red-dead-redemption-2-on-mac/", "inLanguage": "en", "datePublished": "2026-11-02", "dateModified": "2026-12-26", "image": "{{site}}/assets/og-red-dead-redemption-2-on-mac.jpg", "author": {"@id": "{{site}}/#builtbyargo"}, "publisher": {"@id": "{{site}}/#builtbyargo"}, "about": {"@id": "{{site}}/#app"}, "isPartOf": {"@id": "{{site}}/#website"}},
   {"@type": "BreadcrumbList", "itemListElement": [
    {"@type": "ListItem", "position": 1, "name": "Portnaut", "item": "{{site}}/"},
    {"@type": "ListItem", "position": 2, "name": "Guides", "item": "{{site}}/guides/"},
@@ -18,8 +18,8 @@
   <div class="wrap narrow">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Red Dead Redemption 2 on Mac</li></ol></nav>
     <h1>How to play Red Dead Redemption 2 on a Mac</h1>
-    <p class="lead">Red Dead Redemption 2 (RDR2) has no Mac version, but its story has been played on Macs with Apple silicon, and Portnaut sets it up for free. It needs one component update first.</p>
-    <p class="tested">Played on Macs with Apple silicon, as recorded in Highball's compatibility database; not yet played through Portnaut · Updated 16 December 2026</p>
+    <p class="lead">Red Dead Redemption 2 (RDR2) has no Mac version, but its story has been played on Macs with Apple silicon, and Portnaut sets it up for free. It needs one component update first, and a Mac with at least 16 GB of memory.</p>
+    <p class="tested">Played on Macs with Apple silicon, as recorded in Highball's compatibility database; not yet played through Portnaut · Updated 26 December 2026</p>
   </div>
 </div>
 
@@ -29,17 +29,33 @@
     <ul>
       <li><strong>The story plays.</strong> The Steam copy has been played on a Mac with Apple silicon, as recorded in <a href="https://github.com/gauthierpiarrette/highball-db">Highball's open compatibility database</a>: it loads in about a minute, reaches the main menu and plays. Portnaut uses the same Wine. We haven't played it through Portnaut ourselves yet.</li>
       <li><strong>It needs the Stable component update.</strong> Red Dead Redemption 2 used to quit at 98% of its first load on every Mac. A fix in Highball's MoltenVK, the Vulkan layer, solved that, and Portnaut installs it with the Stable set of component updates.</li>
-      <li><strong>Windowed was tested.</strong> It was played windowed at 1280 × 720; full screen at your display's resolution hasn't been tested yet.</li>
-      <li><strong>Memory matters.</strong> On an M1 Pro with 16 GB the game used about 14 GB, macOS started swapping, and riding slowed from about 30 fps to under 20 within a minute. Highball's tester said it runs there, but isn't comfortable to play. A Mac with 24 GB or more should avoid that, but it hasn't been measured.</li>
-      <li><strong>Newer Macs do better.</strong> A player with an M3 played for about four hours, with the same Wine and MoltenVK fix that Portnaut installs, and rated it 5 out of 5.</li>
+      <li><strong>Not on 8 GB.</strong> On a Mac with 8 GB of memory the game crashed in its opening scene. With 16 GB it runs, but one tester found it uncomfortable to play. <a href="#which-mac">What each Mac did</a>.</li>
+      <li><strong>Windowed is the tested way.</strong> Highball's maintainer played it windowed at 1280 × 720. One player filled a MacBook Pro's whole screen in borderless mode, after changing the game's settings file by hand.</li>
       <li><strong>Red Dead Online hasn't been tested yet.</strong> The game has no kernel anti-cheat listed, but we won't claim it works until someone has played it.</li>
-      <li><strong>Known issue:</strong> a player on a MacBook Air with M5 reports grass, bushes and trees flickering while moving.</li>
-      <li><strong>Steam is the tested store.</strong> Copies from the Rockstar Games Launcher or the Epic Games Store haven't been tried yet.</li>
+      <li><strong>Known issue:</strong> grass, bushes and trees can flicker or pop in while you move. Several players report it.</li>
+      <li><strong>Get the Steam copy.</strong> Players report Epic and Rockstar copies running in Highball, with extra steps. We haven't tried them, and the Epic Games Launcher can't install games in Portnaut yet (<a href="/guides/epic-games-on-mac/">error DP-06</a>).</li>
     </ul>
+
+    <h2 id="which-mac">Which Mac do you need?</h2>
+    <p>These are reports from Highball's database with the game on its own Vulkan renderer, as in the steps below. None was made with Portnaut:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Mac and memory</th><th scope="col">What happened</th><th scope="col">Reported by</th></tr></thead>
+        <tbody>
+          <tr><td><strong>iMac, M3</strong><br>8 GB</td><td>Crashed in the opening scene, at the lowest settings</td><td>A Reddit user, September 2026</td></tr>
+          <tr><td><strong>M1 Pro</strong><br>16 GB</td><td>Used about 14 GB. Riding slowed from about 30 fps to under 20 within a minute, once macOS started swapping. It runs, but isn't comfortable to play</td><td>Highball's maintainer, September 2026</td></tr>
+          <tr><td><strong>M1 Pro</strong><br>Memory not stated</td><td>Rated 5 out of 5 after 27 minutes, with an extra setting that Portnaut doesn't use</td><td>A player, December 2026</td></tr>
+          <tr><td><strong>MacBook Air, M5</strong><br>Memory not stated</td><td>Rated 4 out of 5 after 109 minutes. Grass, bushes and trees flickered</td><td>A player, October 2026</td></tr>
+          <tr><td><strong>MacBook Pro, M5 Pro</strong><br>24 GB</td><td>About 40 fps in the opening snow at 3024 × 1964, with Ultra textures and most other settings on Low, after changing the game's settings file by hand</td><td>A player, December 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Left out: a session of only five minutes on an M6, and a player with an M4 whose copy, on an external drive from a Windows PC, stopped with “Your version of Windows is not supported”.</p>
+    <p><strong>The best results came from a different setup.</strong> A player with an M3 and 16 GB played for about four hours and rated the game 5 out of 5, using its DirectX 12 mode on D3DMetal. Others say this also stops the trees flickering. It takes game files and Wine settings changed by hand. Portnaut doesn't do that for you, so don't expect that result from the steps below.</p>
 
     <h2 id="you-need">What you need</h2>
     <ul>
-      <li>A Mac or MacBook with Apple silicon (M1 or later), macOS 14.6 or later, and Rosetta. More than 16 GB of memory is better: see above.</li>
+      <li>A Mac or MacBook with Apple silicon (M1 or later), macOS 14.6 or later, and Rosetta. It needs at least 16 GB of memory, and more is better: <a href="#which-mac">what each Mac did</a>.</li>
       <li>Red Dead Redemption 2 on Steam, a Steam account and a Rockstar Games account.</li>
       <li>Around 150 GB of free space, as Steam lists for the game.</li>
     </ul>
@@ -48,19 +64,19 @@
     <p class="note">We haven't played Red Dead Redemption 2 through Portnaut yet. These are the steps Portnaut takes you through, with the setup the game was played on in Highball's database.</p>
     <ol>
       <li><strong><a href="/download/">Download Portnaut</a></strong>, open it, and choose <strong>Prepare Portnaut</strong>.</li>
-      <li><strong>Install the Stable components.</strong> Choose <strong>Portnaut › Check for Component Updates…</strong>, pick <strong>Stable</strong> and install it (Highball r29 or later). It's a small download and brings the MoltenVK fix this game needs. <a href="/guides/install-wine-on-mac/#updates">How component updates work</a>.</li>
+      <li><strong>Install the Stable components.</strong> Choose <strong>Portnaut › Check for Component Updates…</strong>, pick <strong>Stable</strong> and install it (Highball r29 or later). It's a download of a few hundred MB and brings the MoltenVK fix this game needs. <a href="/guides/install-wine-on-mac/#updates">How component updates work</a>.</li>
       <li><strong>Create a Steam bottle</strong> with <strong>Bottles › New Bottle…</strong>, keep <strong>easy mode</strong> on, install Steam and sign in. <a href="/guides/steam-on-mac/">The Steam guide</a> has the details.</li>
       <li><strong>Install Red Dead Redemption 2</strong> from your Steam library. It appears in Portnaut's library by itself.</li>
       <li><strong>Press Play in Portnaut.</strong> Easy mode keeps the bottle on DXMT, which the Rockstar Games Launcher needs. Steam opens that launcher first: sign in with your Rockstar account, and it hands over to the game.</li>
       <li><strong>Set the game to windowed</strong> in its graphics settings, the way it was tested, and keep the Graphics API on <strong>Vulkan</strong>.</li>
     </ol>
     <p>The game draws with its own Vulkan renderer through MoltenVK, so the bottle's renderer doesn't change how the game itself looks or runs; DXMT is there for the Rockstar Games Launcher. Portnaut also sets that launcher's sign-in window to draw, which on a Mac it otherwise doesn't.</p>
-    {{shot component-updates "Portnaut's Component Updates window, where the Stable set is installed"}}
+    {{shot component-updates "Portnaut's Component Updates window, where you install the Stable set"}}
 
     <h2 id="tips">Tips</h2>
     <ul>
       <li><strong>It's a demanding game.</strong> Start with lower settings and raise them while it stays smooth.</li>
-      <li><strong>Controllers</strong> work: the game sees them as Xbox controllers.</li>
+      <li><strong>Controllers:</strong> one player reports an Xbox controller working, with the Epic copy in Highball. We haven't tried one.</li>
       <li><strong>Saves:</strong> with easy mode, Portnaut backs up your saves before every session.</li>
     </ul>
 
@@ -75,7 +91,7 @@
     </details>
     <details>
       <summary>Can a MacBook run Red Dead Redemption 2?</summary>
-      <p>It runs, but it's demanding. A player on a MacBook Air with M5 played it for almost two hours, with grass and trees flickering. On a 16 GB Mac the game used about 14 GB and slowed down once macOS started swapping, so more memory helps. Start with low settings.</p>
+      <p>Not with 8 GB of memory: on an 8 GB iMac the game crashed in its opening scene. With 16 GB it runs, but it's demanding: on an M1 Pro it used about 14 GB and slowed down once macOS started swapping. A player on a MacBook Air with M5 played it for almost two hours, with grass and trees flickering. Start with low settings.</p>
     </details>
     <details>
       <summary>How do I play RDR2 on a Mac?</summary>
@@ -95,6 +111,6 @@
     </details>
 
     <p>Next: <a href="/guides/gta-5-on-mac/">GTA 5 on Mac</a> · <a href="/guides/steam-on-mac/">Steam on Mac</a> · <a href="/guides/troubleshooting/">Troubleshooting</a></p>
-    <p class="muted"><small>Red Dead Redemption, Rockstar Games and Vulkan are trademarks of their owners. Portnaut is not affiliated with them. Compatibility facts come from Highball's database, checked on 2 November 2026.</small></p>
+    <p class="muted"><small>Red Dead Redemption, Rockstar Games and Vulkan are trademarks of their owners. Portnaut is not affiliated with them. Compatibility facts come from Highball's database, checked on 25 December 2026.</small></p>
   </div>
 </article>

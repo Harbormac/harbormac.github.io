@@ -4,10 +4,10 @@
  "social_title": "How to install Wine on a Mac, without Homebrew or Terminal",
  "image": "/assets/og-install-wine-on-mac.jpg",
  "image_alt": "Portnaut guide: install Wine on a Mac without Homebrew",
- "description": "Homebrew disabled its Wine packages in September 2026. How to install Wine on an Apple silicon Mac today: free with Portnaut, with no Homebrew or Terminal.",
+ "description": "Homebrew disabled its Wine packages in September 2026. How to install Wine on an Apple silicon Mac today: free with Portnaut, without Homebrew.",
  "faq": true,
  "jsonld": [
-  {"@type": "TechArticle", "@id": "{{site}}/guides/install-wine-on-mac/#article", "headline": "How to install Wine on a Mac, without Homebrew or Terminal", "url": "{{site}}/guides/install-wine-on-mac/", "inLanguage": "en", "datePublished": "2026-10-30", "dateModified": "2026-12-22", "image": ["{{site}}/assets/og-install-wine-on-mac.jpg", "{{site}}/assets/bottles-1600.jpg"], "author": {"@id": "{{site}}/#builtbyargo"}, "publisher": {"@id": "{{site}}/#builtbyargo"}, "about": {"@id": "{{site}}/#app"}, "isPartOf": {"@id": "{{site}}/#website"}},
+  {"@type": "TechArticle", "@id": "{{site}}/guides/install-wine-on-mac/#article", "headline": "How to install Wine on a Mac, without Homebrew or Terminal", "url": "{{site}}/guides/install-wine-on-mac/", "inLanguage": "en", "datePublished": "2026-10-30", "dateModified": "2026-12-26", "image": ["{{site}}/assets/og-install-wine-on-mac.jpg", "{{site}}/assets/bottles-1600.jpg"], "author": {"@id": "{{site}}/#builtbyargo"}, "publisher": {"@id": "{{site}}/#builtbyargo"}, "about": {"@id": "{{site}}/#app"}, "isPartOf": {"@id": "{{site}}/#website"}},
   {"@type": "BreadcrumbList", "itemListElement": [
    {"@type": "ListItem", "position": 1, "name": "Portnaut", "item": "{{site}}/"},
    {"@type": "ListItem", "position": 2, "name": "Guides", "item": "{{site}}/guides/"},
@@ -19,7 +19,7 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Install Wine on a Mac</li></ol></nav>
     <h1>How to install Wine on a Mac, without Homebrew</h1>
     <p class="lead">Wine runs Windows programs on macOS. Most instructions still say to install it with Homebrew, but Homebrew has disabled its Wine packages. Portnaut installs Wine for you, free, together with the graphics renderers games need, and runs everything from its own window.</p>
-    <p class="tested">The Prepare Portnaut step tested with version 0.12.0 on macOS 27.2; Homebrew's messages checked in Homebrew 7.0.12 · Updated 22 December 2026</p>
+    <p class="tested">The Prepare Portnaut step tested with version 0.12.0 on macOS 27.2; Homebrew's messages checked in Homebrew 7.0.12 · Updated 26 December 2026</p>
   </div>
 </div>
 
@@ -29,7 +29,7 @@
     <p>Wine provides the parts of Windows that programs call, directly on macOS. No copy of Windows runs, so you need no Windows licence. Its name says what it isn't: <em>Wine Is Not an Emulator</em>.</p>
     <p>On a Mac with Apple silicon, two more pieces are involved:</p>
     <ul>
-      <li><strong>Rosetta</strong>, built into macOS, translates the Intel code of Wine and of Windows programs for Apple silicon.</li>
+      <li><strong>Rosetta</strong>, Apple's own translator, which you may have to install once, translates the Intel code of Wine and of Windows programs for Apple silicon.</li>
       <li><strong>A renderer</strong> translates a game's DirectX graphics to Apple's Metal. Wine has its own, and DXMT, D3DMetal and DXVK are faster for games. <a href="/guides/dxmt-vs-d3dmetal-vs-dxvk/">How the renderers compare</a>.</li>
     </ul>
 
@@ -56,7 +56,7 @@
       <li>set up a faster renderer for games;</li>
       <li>update Wine, and go back if an update breaks a game.</li>
     </ul>
-    <p>Portnaut does all of that from its window, so you never need Terminal or Homebrew.</p>
+    <p>Portnaut does all of that from its window. You don't need Homebrew, and you need Terminal only if Rosetta is missing.</p>
 
     <h2 id="steps">Install Wine with Portnaut</h2>
     <ol>
@@ -116,7 +116,7 @@
     </details>
     <details>
       <summary>Do I need Homebrew, Xcode or Terminal?</summary>
-      <p>No. Portnaut downloads and sets up Wine itself. The only time you might open Terminal is to install Rosetta, with one command, if your Mac doesn't have it yet.</p>
+      <p>Not Homebrew or Xcode: Portnaut downloads and sets up Wine itself. You need Terminal only if your Mac doesn't have Rosetta yet, for one command that installs it.</p>
     </details>
     <details>
       <summary>Which version of Wine does Portnaut use?</summary>

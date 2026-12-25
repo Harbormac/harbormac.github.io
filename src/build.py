@@ -67,7 +67,7 @@ REDIRECT_PAGE = """<!doctype html>
 # Short versions of the nodes the home page defines in full. A page that refers to one of them carries
 # its stub, because search engines read each page's structured data on its own.
 STUBS = {
-    "/#builtbyargo": {"@type": "Organization", "name": "Built by Argo", "url": "https://github.com/BuiltByArgo",
+    "/#builtbyargo": {"@type": "Organization", "name": "Built by Argo", "url": "{{site}}/about/",
                       "logo": {"@type": "ImageObject", "url": "{{site}}/built-by-argo.png"}, "sameAs": ["https://github.com/BuiltByArgo", "{{kofi_url}}"]},
     "/#website": {"@type": "WebSite", "url": "{{site}}/", "name": "Portnaut", "publisher": {"@id": "{{site}}/#builtbyargo"}},
     "/#app": {"@type": "SoftwareApplication", "name": "Portnaut", "url": "{{site}}/", "applicationCategory": "GameApplication",
@@ -80,24 +80,28 @@ SHOT_SIZES = {"library": (1600, 1166), "bottles": (1600, 1166), "game-settings":
 # The part of a screenshot the text is about, cut out so it can be read. One size each.
 CROP_SIZES = {"crop-graphics": (860, 464), "crop-game-settings": (860, 583),
               "crop-snapshots": (860, 274), "crop-components": (1104, 378)}
+# Whole-window screenshots with made-up games get a line under them that says so. Crops don't: the home page shows them below the library picture and its line.
+SAMPLE_GAMES = {"library", "game-settings", "snapshots"}
+SAMPLE_CAPTION = '<p class="shot-caption">Portnaut 0.15.2, shown with sample games.</p>'
 
 
 def shot(match):
-    """{{shot name "alt text"}} or {{shot name "alt text" eager}}: a screenshot at 800 and 1600 px."""
+    """{{shot name "alt text"}} or {{shot name "alt text" eager}}: a screenshot at 800 and 1600 px, linked to its largest size."""
     name, alt, eager = match.group(1), match.group(2), bool(match.group(3))
     if name in CROP_SIZES:
         width, height = CROP_SIZES[name]
-        return ('<picture><source type="image/webp" srcset="/assets/%s-%d.webp"><img class="shot" src="/assets/%s-%d.jpg" '
-                'width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></picture>'
-                % (name, width, name, width, width, height, html.escape(alt, quote=True)))
+        return ('<a class="shot-link" href="/assets/%s-%d.jpg"><picture><source type="image/webp" srcset="/assets/%s-%d.webp"><img class="shot" src="/assets/%s-%d.jpg" '
+                'width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></picture></a>'
+                % (name, width, name, width, name, width, width, height, html.escape(alt, quote=True)))
     width, height = SHOT_SIZES[name]
     loading = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
     sizes = "(max-width: 1080px) 100vw, 1040px"
     # WebP for browsers that take it (about a third of the JPEG's size), JPEG for the rest.
-    return ('<picture><source type="image/webp" srcset="/assets/%s-800.webp 800w, /assets/%s-1600.webp 1600w" sizes="%s">'
+    return ('<a class="shot-link" href="/assets/%s-1600.jpg"><picture><source type="image/webp" srcset="/assets/%s-800.webp 800w, /assets/%s-1600.webp 1600w" sizes="%s">'
             '<img class="shot" src="/assets/%s-1600.jpg" srcset="/assets/%s-800.jpg 800w, /assets/%s-1600.jpg 1600w" '
-            'sizes="%s" width="%d" height="%d" alt="%s" %s decoding="async"></picture>'
-            % (name, name, sizes, name, name, name, sizes, width, height, html.escape(alt, quote=True), loading))
+            'sizes="%s" width="%d" height="%d" alt="%s" %s decoding="async"></picture></a>%s'
+            % (name, name, name, sizes, name, name, name, sizes, width, height, html.escape(alt, quote=True), loading,
+               SAMPLE_CAPTION if name in SAMPLE_GAMES else ""))
 
 
 def fill(text, values):
@@ -161,8 +165,11 @@ def build():
             def plain(fragment):
                 return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", fragment))).strip()
             questions = re.findall(r"<details[^>]*>\s*<summary>(.*?)</summary>(.*?)</details>", body, re.S)
-            jsonld.append({"@type": "FAQPage", "mainEntity": [
-                {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in questions]})
+            node = {"@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in questions]}
+            if path == "/faq/":
+                node.update({"@id": "{{site}}/faq/#page", "url": "{{site}}/faq/", "isPartOf": {"@id": "{{site}}/#website"}})
+            jsonld.append(node)
         # Add a stub for every node the page refers to but doesn't define (stubs can refer to each other).
         while True:
             text = json.dumps(jsonld)
@@ -192,7 +199,7 @@ def build():
             out = re.sub(r'<script type="application/ld\+json">\s*\{.*?\}\s*</script>\n', "", out, flags=re.S)
         if path == "/404.html":
             # A missing page has no address of its own to name as canonical.
-            out = out.replace('<link rel="canonical" href="%s/">\n' % SITE, "")
+            out = out.replace('<link rel="canonical" href="%s/">\n' % SITE, "").replace('<meta property="og:url" content="%s/">\n' % SITE, "")
         # Mark the current page in the main navigation.
         out = out.replace('<li><a href="%s">' % path, '<li><a href="%s" aria-current="page">' % path, 1)
         target = os.path.join(OUT, "404.html") if path == "/404.html" else os.path.join(OUT, path.strip("/"), "index.html")
@@ -218,11 +225,19 @@ def build():
               ("Guides", [p for p in listed if p["path"].startswith("/guides/") and not p["file"].startswith("06-game-")])]
     open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write(
         "# Portnaut\n\n> Portnaut is a free, open-source Mac app for playing Windows PC games on Apple silicon through Wine. "
-        "It sets up Steam, Epic Games, the EA app, Ubisoft Connect, Battle.net, the Rockstar Games Launcher, GOG Galaxy and Amazon Games, "
+        "It sets up Steam, the EA app, Ubisoft Connect, Battle.net, the Rockstar Games Launcher, GOG Galaxy and Amazon Games, "
         "and picks a graphics renderer (DXMT, D3DMetal, DXVK or Wine's own) for each game. Version %s, public beta, by Built by Argo.\n\n"
         "Source code: %s (MIT licence). Release notes: %s/whats-new/\n\n"
-        "Games with kernel-level anti-cheat don't run. Pages say what was tested with Portnaut and what comes from players' reports.\n\n%s"
-        % (VERSION, SOURCE_URL, SITE, "\n".join("## %s\n\n%s\n" % (name, "\n".join(entry(p) for p in group)) for name, group in groups if group)))
+        "Needs a Mac with Apple silicon (M1 or later), macOS 14.6 or later and Rosetta. Portnaut is not notarized by Apple yet, "
+        "so macOS stops it the first time: %s/download/#open-anyway\n\n"
+        "Games with kernel-level anti-cheat don't run. Pages say what was tested with Portnaut and what comes from players' reports.\n\n"
+        "## What has been tested\n\n"
+        "- Tested most: Assassin's Creed III Remastered through Ubisoft Connect, on an M4 Pro, in October 2026, with an earlier version.\n"
+        "- Other launchers: up to their sign-in page. The EA app: up to its installer's agreement screen.\n"
+        "- The Epic Games Launcher opens, but can't install games under Wine yet (error DP-06).\n"
+        "- GTA V, Red Dead Redemption 2 and the Metaphor: ReFantazio demo were played by others on Macs, as recorded in Highball's "
+        "compatibility database, not yet through Portnaut.\n\n%s"
+        % (VERSION, SOURCE_URL, SITE, SITE, "\n".join("## %s\n\n%s\n" % (name, "\n".join(entry(p) for p in group)) for name, group in groups if group)))
     # Plain files: GitHub Pages must not run them through Jekyll.
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     return pages

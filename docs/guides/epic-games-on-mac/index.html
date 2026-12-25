@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Epic Games Store Games on a Mac or MacBook – Portnaut</title>
-<meta name="description" content="The Windows Epic Games Launcher signs in on a Mac with Portnaut, but installing games from it fails under Wine for now (error DP-06). What works today.">
+<meta name="description" content="The Windows Epic Games Launcher opens on a Mac with Portnaut, but installing games from it fails under Wine for now (error DP-06). What works today.">
 <link rel="canonical" href="https://portnaut.com/guides/epic-games-on-mac/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0b1026">
@@ -13,12 +13,12 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
-<link rel="stylesheet" href="/assets/style.css?v=29c7d60803">
+<link rel="stylesheet" href="/assets/style.css?v=dcf830d8be">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Portnaut">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Epic Games Store games on a Mac: what works with Portnaut today">
-<meta property="og:description" content="The Windows Epic Games Launcher signs in on a Mac with Portnaut, but installing games from it fails under Wine for now (error DP-06). What works today.">
+<meta property="og:description" content="The Windows Epic Games Launcher opens on a Mac with Portnaut, but installing games from it fails under Wine for now (error DP-06). What works today.">
 <meta property="og:url" content="https://portnaut.com/guides/epic-games-on-mac/">
 <meta property="og:image" content="https://portnaut.com/assets/og-epic-games-on-mac.jpg">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="Portnaut guide: Epic Games Store games on a Mac">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Epic Games Store games on a Mac: what works with Portnaut today">
-<meta name="twitter:description" content="The Windows Epic Games Launcher signs in on a Mac with Portnaut, but installing games from it fails under Wine for now (error DP-06). What works today.">
+<meta name="twitter:description" content="The Windows Epic Games Launcher opens on a Mac with Portnaut, but installing games from it fails under Wine for now (error DP-06). What works today.">
 <meta name="twitter:image" content="https://portnaut.com/assets/og-epic-games-on-mac.jpg">
 <meta name="twitter:image:alt" content="Portnaut guide: Epic Games Store games on a Mac">
 <script type="application/ld+json">
@@ -40,7 +40,7 @@
    "url": "https://portnaut.com/guides/epic-games-on-mac/",
    "inLanguage": "en",
    "datePublished": "2026-11-02",
-   "dateModified": "2026-12-05",
+   "dateModified": "2026-12-26",
    "image": "https://portnaut.com/assets/og-epic-games-on-mac.jpg",
    "author": {
     "@id": "https://portnaut.com/#builtbyargo"
@@ -86,7 +86,7 @@
      "name": "Can I play Epic Games Store games on a Mac?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Games with a Mac version, through Epic's Mac app. Windows-only games not through Portnaut yet: the Windows Epic Games Launcher runs and signs in, but installing games from it fails under Wine with error DP-06. Heroic Games Launcher is one way to get them today."
+      "text": "Games with a Mac version, through Epic's Mac app. Windows-only games not through Portnaut yet: the Windows Epic Games Launcher opens, but installing games from it fails under Wine with error DP-06. Heroic Games Launcher is one way to get them today."
      }
     },
     {
@@ -102,7 +102,7 @@
      "name": "Can I install the Epic Games Launcher on a Mac?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Epic makes a Mac version, but it only installs games made for macOS. Portnaut installs the Windows version, which signs in and shows your library, but can't install games under Wine yet."
+      "text": "Yes. Epic makes a Mac version, but it only installs games made for macOS. Portnaut installs and opens the Windows version, but that can't install games under Wine yet."
      }
     },
     {
@@ -119,7 +119,7 @@
    "@id": "https://portnaut.com/#builtbyargo",
    "@type": "Organization",
    "name": "Built by Argo",
-   "url": "https://github.com/BuiltByArgo",
+   "url": "https://portnaut.com/about/",
    "logo": {
     "@type": "ImageObject",
     "url": "https://portnaut.com/built-by-argo.png"
@@ -166,7 +166,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="nav wrap" aria-label="Main">
-    <a class="brand" href="/"><img src="/assets/icon-96.png" width="30" height="30" alt=""><span>Portnaut</span></a>
+    <a class="brand" href="/" aria-label="Portnaut"><img src="/assets/icon-96.png" width="30" height="30" alt=""><span>Portnaut</span></a>
     <ul class="nav-links">
       <li><a href="/games/">Games</a></li>
       <li><a href="/guides/">Guides</a></li>
@@ -181,8 +181,8 @@
   <div class="wrap narrow">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Epic Games on Mac</li></ol></nav>
     <h1>Epic Games Store games on a Mac: what works today</h1>
-    <p class="lead">Portnaut runs the Windows Epic Games Launcher on a Mac with Apple silicon, and you can sign in. Installing games from it doesn't work yet: Epic's installer stops with error <strong>DP-06</strong>, whichever folder you choose. Here's what you can do today, and what we're working on.</p>
-    <p class="tested">Launcher installs and signs in (macOS 27.2, November 2026); installing a game fails with DP-06 (player report, December 2026) · Updated 5 December 2026</p>
+    <p class="lead">Portnaut installs the Windows Epic Games Launcher on a Mac with Apple silicon and opens it. Installing games from it doesn't work yet: Epic's installer stops with error <strong>DP-06</strong>, whichever folder you choose. Here's what you can do today, and what we're working on.</p>
+    <p class="tested">Launcher tested up to its sign-in page (macOS 27.2, November 2026); a player who tried to install a game got DP-06 (December 2026) · Updated 26 December 2026</p>
   </div>
 </div>
 
@@ -194,7 +194,7 @@
 
     <h2 id="works">What works today</h2>
     <ul>
-      <li><strong>The launcher itself:</strong> Portnaut installs the Windows Epic Games Launcher from Epic's own installer, and you can sign in and browse your library and the store. Your password goes to Epic; Portnaut never sees or stores it.</li>
+      <li><strong>The launcher itself:</strong> Portnaut installs the Windows Epic Games Launcher from Epic's own installer and opens it. We've tested it up to its sign-in page and haven't signed in ourselves; a player has got as far as trying to install a game. Your password goes to Epic; Portnaut never sees or stores it.</li>
       <li><strong>Games with a Mac version:</strong> Epic's own Mac app installs those.</li>
       <li><strong>The same game on another store:</strong> if you also have it on Steam or GOG, those launchers install games in Portnaut. <a href="/games/">Will It Run?</a> says how a game runs.</li>
       <li><strong>Another app for Epic games:</strong> <a href="https://heroicgameslauncher.com/">Heroic Games Launcher</a>, a free app, downloads Epic games without Epic's launcher and runs them with Wine.</li>
@@ -204,7 +204,7 @@
     <p>Installing Epic games without the launcher's own installer, which is how other apps get around DP-06. There's no date yet. <a href="/whats-new/">What's new</a> will say when it's there.</p>
 
     <h2 id="steps">Set up the Epic Games Launcher in Portnaut</h2>
-    <p>For signing in and browsing, or to try a fix later:</p>
+    <p>If you want the launcher itself, or to try a fix later:</p>
     <ol>
       <li><strong><a href="/download/">Download Portnaut</a></strong>, open it, and choose <strong>Prepare Portnaut</strong>.</li>
       <li><strong>Create an Epic Games bottle.</strong> Choose <strong>Bottles › New Bottle…</strong>, select <strong>Epic Games</strong> and keep <strong>easy mode</strong> on.</li>
@@ -222,7 +222,7 @@
     <h2 id="faq">Questions</h2>
     <details>
       <summary>Can I play Epic Games Store games on a Mac?</summary>
-      <p>Games with a Mac version, through Epic's Mac app. Windows-only games not through Portnaut yet: the Windows Epic Games Launcher runs and signs in, but installing games from it fails under Wine with error DP-06. Heroic Games Launcher is one way to get them today.</p>
+      <p>Games with a Mac version, through Epic's Mac app. Windows-only games not through Portnaut yet: the Windows Epic Games Launcher opens, but installing games from it fails under Wine with error DP-06. Heroic Games Launcher is one way to get them today.</p>
     </details>
     <details>
       <summary>What does Epic error DP-06 mean on a Mac?</summary>
@@ -230,7 +230,7 @@
     </details>
     <details>
       <summary>Can I install the Epic Games Launcher on a Mac?</summary>
-      <p>Yes. Epic makes a Mac version, but it only installs games made for macOS. Portnaut installs the Windows version, which signs in and shows your library, but can't install games under Wine yet.</p>
+      <p>Yes. Epic makes a Mac version, but it only installs games made for macOS. Portnaut installs and opens the Windows version, but that can't install games under Wine yet.</p>
     </details>
     <details>
       <summary>Do I need a second Epic account?</summary>

@@ -7,7 +7,7 @@
  "description": "Battle.net's Mac app was reported still Intel-only in September 2026, so it runs through Rosetta, which Apple limits from macOS 28. What works, and what's next.",
  "faq": true,
  "jsonld": [
-  {"@type": "TechArticle", "@id": "{{site}}/guides/battle-net-on-mac/#article", "headline": "Battle.net on an Apple silicon Mac: what works", "url": "{{site}}/guides/battle-net-on-mac/", "inLanguage": "en", "datePublished": "2026-11-02", "dateModified": "2026-12-22", "image": "{{site}}/assets/og-battle-net-on-mac.jpg", "author": {"@id": "{{site}}/#builtbyargo"}, "publisher": {"@id": "{{site}}/#builtbyargo"}, "about": {"@id": "{{site}}/#app"}, "isPartOf": {"@id": "{{site}}/#website"}},
+  {"@type": "TechArticle", "@id": "{{site}}/guides/battle-net-on-mac/#article", "headline": "Battle.net on an Apple silicon Mac: what works", "url": "{{site}}/guides/battle-net-on-mac/", "inLanguage": "en", "datePublished": "2026-11-02", "dateModified": "2026-12-26", "image": "{{site}}/assets/og-battle-net-on-mac.jpg", "author": {"@id": "{{site}}/#builtbyargo"}, "publisher": {"@id": "{{site}}/#builtbyargo"}, "about": {"@id": "{{site}}/#app"}, "isPartOf": {"@id": "{{site}}/#website"}},
   {"@type": "BreadcrumbList", "itemListElement": [
    {"@type": "ListItem", "position": 1, "name": "Portnaut", "item": "{{site}}/"},
    {"@type": "ListItem", "position": 2, "name": "Guides", "item": "{{site}}/guides/"},
@@ -22,9 +22,9 @@
     <ul class="verdict">
       <li><strong>Works</strong> <span>Blizzard's own Mac app, for the games it makes for macOS, such as World of Warcraft, Hearthstone and StarCraft II.</span></li>
       <li class="no"><strong>Doesn't work</strong> <span>Windows games with an anti-cheat that Wine can't run.</span></li>
-      <li class="untested"><strong>Not tested by us</strong> <span>Playing Blizzard's Windows-only games. In Portnaut, the Windows Battle.net app opens to its sign-in page; we haven't gone further.</span></li>
+      <li class="untested"><strong>Not tested by us</strong> <span>Playing Blizzard's Windows-only games. In Portnaut, the Windows Battle.net app opens to its sign-in page; we haven't gone further. <a href="#crash">Players of another app report crashes</a>.</span></li>
     </ul>
-    <p class="tested">Battle.net app tested up to its sign-in page (macOS 27.2, 1 November 2026); no game played through it yet · Updated 22 December 2026</p>
+    <p class="tested">Battle.net app tested up to its sign-in page (macOS 27.2, 1 November 2026); no game played through it yet · Updated 26 December 2026</p>
   </div>
 </div>
 
@@ -55,7 +55,10 @@
     </ul>
 
     <h2 id="steps">Install the Windows Battle.net app in Portnaut</h2>
-    <p class="note">We've tested these steps up to Battle.net's sign-in page. No game has been played through it yet.</p>
+    <div class="note" id="crash">
+      <p>We've tested these steps up to Battle.net's sign-in page. No game has been played through it yet.</p>
+      <p><strong>It may crash after that.</strong> At least two players of Highball, whose Wine 11 Portnaut also installs, report the Windows Battle.net app crashing while they were trying to play Diablo II: Resurrected, on Macs with M5 and M5 Pro chips (October to December 2026). Portnaut starts Battle.net with settings of its own, and we haven't signed in, so we don't know whether it crashes in Portnaut too. If it does, please choose <strong>Help › Report a Problem…</strong> and send us the report.</p>
+    </div>
     <ol>
       <li><strong><a href="/download/">Download Portnaut</a></strong>, open it, and choose <strong>Prepare Portnaut</strong>.</li>
       <li><strong>Create a Battle.net bottle.</strong> Choose <strong>Bottles › New Bottle…</strong>, select <strong>Battle.net</strong> and keep <strong>easy mode</strong> on.</li>
@@ -80,7 +83,7 @@
     </details>
     <details>
       <summary>Does Battle.net work on a Mac?</summary>
-      <p>Yes, Blizzard makes a Mac app for its Mac games, such as World of Warcraft, Hearthstone and StarCraft II. Windows-only Blizzard games need the Windows Battle.net app, which Portnaut runs on Macs with Apple silicon.</p>
+      <p>Yes, Blizzard makes a Mac app for its Mac games, such as World of Warcraft, Hearthstone and StarCraft II. Windows-only Blizzard games need the Windows Battle.net app. Portnaut installs it and opens it to its sign-in page; we haven't played a game through it yet.</p>
     </details>
     <details>
       <summary>Can I play Overwatch 2 on a Mac?</summary>

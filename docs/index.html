@@ -13,7 +13,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
-<link rel="stylesheet" href="/assets/style.css?v=29c7d60803">
+<link rel="stylesheet" href="/assets/style.css?v=dcf830d8be">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Portnaut">
 <meta property="og:locale" content="en_US">
@@ -55,7 +55,7 @@
     "@type": "ImageObject",
     "url": "https://portnaut.com/built-by-argo.png"
    },
-   "url": "https://github.com/BuiltByArgo",
+   "url": "https://portnaut.com/about/",
    "sameAs": [
     "https://github.com/BuiltByArgo",
     "https://ko-fi.com/A2H229BWWV"
@@ -86,11 +86,15 @@
    "image": "https://portnaut.com/assets/icon-512.png",
    "screenshot": [
     "https://portnaut.com/assets/library-1600.jpg",
-    "https://portnaut.com/assets/bottles-1600.jpg",
-    "https://portnaut.com/assets/game-settings-1600.jpg"
+    "https://portnaut.com/assets/crop-graphics-860.jpg",
+    "https://portnaut.com/assets/crop-game-settings-860.jpg",
+    "https://portnaut.com/assets/crop-snapshots-860.jpg",
+    "https://portnaut.com/assets/crop-components-1104.jpg"
    ],
    "featureList": [
-    "Steam, Epic Games, Battle.net, Rockstar Games, GOG Galaxy, Amazon Games, EA app and Ubisoft Connect on Mac",
+    "Sets up Steam, Ubisoft Connect, Battle.net, the EA app, GOG Galaxy, Rockstar Games and Amazon Games on a Mac",
+    "Opens the Epic Games Launcher, which can't install games under Wine yet",
+    "Runs other Windows .exe and .msi installers",
     "DXMT, D3DMetal, DXVK and Wine renderers with a recommendation per game",
     "Per-game settings",
     "Controller support through SDL",
@@ -131,7 +135,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="nav wrap" aria-label="Main">
-    <a class="brand" href="/"><img src="/assets/icon-96.png" width="30" height="30" alt=""><span>Portnaut</span></a>
+    <a class="brand" href="/" aria-label="Portnaut"><img src="/assets/icon-96.png" width="30" height="30" alt=""><span>Portnaut</span></a>
     <ul class="nav-links">
       <li><a href="/games/">Games</a></li>
       <li><a href="/guides/">Guides</a></li>
@@ -146,7 +150,7 @@
   <div class="wrap">
     <div class="hero-text">
       <h1>Play Windows games on your Mac</h1>
-      <p class="lead">Portnaut runs Steam, Battle.net, Ubisoft Connect and other Windows PC games on Macs and MacBooks with Apple silicon. It uses Wine and translates DirectX to Apple's Metal, and it is free and open source.</p>
+      <p class="lead">Portnaut is a free, open-source Mac app that runs Windows PC games, and launchers such as Steam, Battle.net and Ubisoft Connect, on Macs and MacBooks with Apple silicon. It uses Wine and translates DirectX to Apple's Metal.</p>
       <div class="actions">
         <a class="button primary" href="/download/">Download Portnaut 0.15.2</a>
         <a class="button kofi" href="https://ko-fi.com/A2H229BWWV" rel="noopener">Support Portnaut on Ko-fi</a>
@@ -162,14 +166,14 @@
     <h2>Departures <span>Windows game launchers on your Mac</span></h2>
     <p class="lead">Portnaut sets up eight of them, each from its publisher's own installer. Pick the one your games are in.</p>
     <ul class="board">
-      <li><a href="/guides/steam-on-mac/"><strong>Steam</strong><span>The Windows version, for the Windows-only games in your library</span><em>Steam guide</em></a></li>
-      <li><a href="/guides/ubisoft-connect-on-mac/"><strong>Ubisoft Connect</strong><span>Started with the settings its sign-in page needs</span><em>Ubisoft guide</em></a></li>
-      <li><a href="/guides/battle-net-on-mac/"><strong>Battle.net</strong><span>For the Blizzard games that have no Mac version</span><em>Battle.net guide</em></a></li>
-      <li><a href="/guides/ea-app-on-mac/"><strong>EA app</strong><span>For EA games that are made for Windows only</span><em>EA guide</em></a></li>
-      <li><a href="/guides/gog-games-on-mac/"><strong>GOG Galaxy</strong><span>Or run a game's own offline installer, without a launcher</span><em>GOG guide</em></a></li>
-      <li><a href="/guides/gta-5-on-mac/"><strong>Rockstar Games</strong><span>Kept on DXMT, the renderer Rockstar's launcher needs</span><em>GTA 5 guide</em></a></li>
-      <li><a href="/guides/play-pc-games-on-mac/"><strong>Amazon Games</strong><span>Games you install join Portnaut's library by themselves</span><em>First steps</em></a></li>
-      <li class="delayed"><a href="/guides/epic-games-on-mac/"><strong>Epic Games</strong><span>Delayed: it signs in, but can't install games under Wine yet</span><em>Epic guide</em></a></li>
+      <li><a href="/guides/steam-on-mac/"><strong>Steam</strong> <span>The Windows version, for the Windows-only games in your library</span> <em>Steam guide</em></a></li>
+      <li><a href="/guides/ubisoft-connect-on-mac/"><strong>Ubisoft Connect</strong> <span>Started with the settings its sign-in page needs</span> <em>Ubisoft guide</em></a></li>
+      <li><a href="/guides/battle-net-on-mac/"><strong>Battle.net</strong> <span>For the Blizzard games that have no Mac version</span> <em>Battle.net guide</em></a></li>
+      <li><a href="/guides/ea-app-on-mac/"><strong>EA app</strong> <span>For EA games that are made for Windows only</span> <em>EA guide</em></a></li>
+      <li><a href="/guides/gog-games-on-mac/"><strong>GOG Galaxy</strong> <span>Or run a game's own offline installer, without a launcher</span> <em>GOG guide</em></a></li>
+      <li><a href="/guides/gta-5-on-mac/"><strong>Rockstar Games</strong> <span>Kept on DXMT, the renderer Rockstar's launcher needs</span> <em>GTA 5 guide</em></a></li>
+      <li><a href="/guides/play-pc-games-on-mac/"><strong>Amazon Games</strong> <span>For the Windows games in your Amazon library</span> <em>First steps</em></a></li>
+      <li class="delayed"><a href="/guides/epic-games-on-mac/"><strong>Epic Games</strong> <span>Delayed: the launcher opens, but can't install games under Wine yet</span> <em>Epic guide</em></a></li>
     </ul>
     <p class="board-note">Not on the board? Portnaut runs <a href="/guides/open-exe-files-on-mac/">other Windows installers</a> too. Games with kernel-level anti-cheat <a href="/faq/#anti-cheat">don't run under Wine</a>, in Portnaut or any other app.</p>
   </div>
@@ -180,12 +184,12 @@
     <div>
       <h2>From download to playing in three steps</h2>
       <ol class="steps">
-        <li><h3>Prepare Portnaut</h3><p>On first launch, Portnaut downloads Wine and its graphics translators once, checks each against a published SHA-256 checksum, and keeps them in its own folder.</p></li>
+        <li><h3>Prepare Portnaut</h3><p>The first time, macOS stops Portnaut, because it isn't notarized by Apple yet: <a href="/download/#open-anyway">you allow it once</a>. Portnaut then downloads Wine and its graphics translators, checks each against a published SHA-256 checksum, and keeps them in its own folder.</p></li>
         <li><h3>Create a bottle</h3><p>A bottle is a separate Windows environment. Pick a launcher, such as Steam, the EA app or Battle.net, and Portnaut installs it from the publisher's own installer, or run any Windows installer you have.</p></li>
-        <li><h3>Play</h3><p>Your games appear in Portnaut's library. Press Play, or start them from their launcher just as you would on a PC.</p></li>
+        <li><h3>Play</h3><p>Steam games appear in Portnaut's library by themselves. For Battle.net and most Ubisoft games, choose Find Programs. Then press Play, or start them from their launcher just as you would on a PC.</p></li>
       </ol>
     </div>
-    <div class="setup-shot"><picture><source type="image/webp" srcset="/assets/library-800.webp 800w, /assets/library-1600.webp 1600w" sizes="(max-width: 1080px) 100vw, 1040px"><img class="shot" src="/assets/library-1600.jpg" srcset="/assets/library-800.jpg 800w, /assets/library-1600.jpg 1600w" sizes="(max-width: 1080px) 100vw, 1040px" width="1600" height="1166" alt="Portnaut&#x27;s library on a Mac, with a sample game ready to play" loading="lazy" decoding="async"></picture></div>
+    <div class="setup-shot"><a class="shot-link" href="/assets/library-1600.jpg"><picture><source type="image/webp" srcset="/assets/library-800.webp 800w, /assets/library-1600.webp 1600w" sizes="(max-width: 1080px) 100vw, 1040px"><img class="shot" src="/assets/library-1600.jpg" srcset="/assets/library-800.jpg 800w, /assets/library-1600.jpg 1600w" sizes="(max-width: 1080px) 100vw, 1040px" width="1600" height="1166" alt="Portnaut&#x27;s library on a Mac, with a sample game ready to play" loading="lazy" decoding="async"></picture></a><p class="shot-caption">Portnaut 0.15.2, shown with sample games.</p></div>
   </div>
 </section>
 
@@ -198,23 +202,23 @@
         <h3>The right renderer for every game</h3>
         <p>Each bottle uses one of four ways to turn Direct3D into Apple's Metal: DXMT, D3DMetal, DXVK or Wine's own. Portnaut reads a game's files, sees which DirectX version it uses, and recommends the renderer that suits it, with the reason.</p>
         <p>MetalFX upscaling, and DLSS through MetalFX for games that offer it, are there to try too (experimental).</p>
-        <picture><source type="image/webp" srcset="/assets/crop-graphics-860.webp"><img class="shot" src="/assets/crop-graphics-860.jpg" width="860" height="464" alt="A Portnaut bottle&#x27;s graphics settings: DXMT selected, Portnaut&#x27;s recommendation, and the MetalFX upscaling and DLSS switches" loading="lazy" decoding="async"></picture>
+        <a class="shot-link" href="/assets/crop-graphics-860.jpg"><picture><source type="image/webp" srcset="/assets/crop-graphics-860.webp"><img class="shot" src="/assets/crop-graphics-860.jpg" width="860" height="464" alt="A Portnaut bottle&#x27;s graphics settings: DXMT selected, Portnaut&#x27;s recommendation, and the MetalFX upscaling and DLSS switches" loading="lazy" decoding="async"></picture></a>
       </div>
       <div class="feature">
         <h3>Settings for each game</h3>
         <p>Launch arguments, the Windows version a game sees, DLL overrides for mods, and environment variables, set per game in a clear sheet. Nothing to edit by hand in Wine's registry.</p>
-        <picture><source type="image/webp" srcset="/assets/crop-game-settings-860.webp"><img class="shot" src="/assets/crop-game-settings-860.jpg" width="860" height="583" alt="A game&#x27;s settings in Portnaut: name, launch arguments, Windows version, DLL overrides and environment variables" loading="lazy" decoding="async"></picture>
+        <a class="shot-link" href="/assets/crop-game-settings-860.jpg"><picture><source type="image/webp" srcset="/assets/crop-game-settings-860.webp"><img class="shot" src="/assets/crop-game-settings-860.jpg" width="860" height="583" alt="A game&#x27;s settings in Portnaut: name, launch arguments, Windows version, DLL overrides and environment variables" loading="lazy" decoding="async"></picture></a>
       </div>
       <div class="feature">
         <h3>Snapshots and save backups</h3>
         <p>Before every risky change, Portnaut takes a snapshot of the whole bottle: an instant copy that takes no extra space until something changes. If an update or a mod goes wrong, put the bottle back as it was.</p>
         <p>Back up your game saves to your Documents folder in one click, or let Portnaut do it before every game.</p>
-        <picture><source type="image/webp" srcset="/assets/crop-snapshots-860.webp"><img class="shot" src="/assets/crop-snapshots-860.jpg" width="860" height="274" alt="A Portnaut bottle&#x27;s snapshots and save backups, with an automatic snapshot taken before an install" loading="lazy" decoding="async"></picture>
+        <a class="shot-link" href="/assets/crop-snapshots-860.jpg"><picture><source type="image/webp" srcset="/assets/crop-snapshots-860.webp"><img class="shot" src="/assets/crop-snapshots-860.jpg" width="860" height="274" alt="A Portnaut bottle&#x27;s snapshots and save backups, with an automatic snapshot taken before an install" loading="lazy" decoding="async"></picture></a>
       </div>
       <div class="feature">
         <h3>Components that stay up to date</h3>
         <p>New versions of Wine and the graphics translators install from inside Portnaut, after a snapshot of every bottle, with a way back if a new version doesn't suit your games.</p>
-        <picture><source type="image/webp" srcset="/assets/crop-components-1104.webp"><img class="shot" src="/assets/crop-components-1104.jpg" width="1104" height="378" alt="Portnaut&#x27;s Component Updates window comparing the installed and available versions of Wine, DXMT, D3DMetal, DXVK and MoltenVK" loading="lazy" decoding="async"></picture>
+        <a class="shot-link" href="/assets/crop-components-1104.jpg"><picture><source type="image/webp" srcset="/assets/crop-components-1104.webp"><img class="shot" src="/assets/crop-components-1104.jpg" width="1104" height="378" alt="Portnaut&#x27;s Component Updates window comparing the installed and available versions of Wine, DXMT, D3DMetal, DXVK and MoltenVK" loading="lazy" decoding="async"></picture></a>
       </div>
     </div>
   </div>
@@ -230,7 +234,7 @@
       <div><p class="name">Installers</p><h3>Any Windows installer</h3><p>Choose an .exe or .msi, or drop it on Portnaut's window. Portnaut runs it in a bottle and lists the programs it installed.</p></div>
       <div><p class="name">Controllers</p><h3>Your controller, as an Xbox pad</h3><p>Xbox, PlayStation, Switch and most other controllers are recognised through SDL and shown to games as an Xbox controller.</p></div>
       <div><p class="name">Components</p><h3>Windows runtimes in one click</h3><p>Visual C++ runtimes, .NET Desktop Runtime 8 and the DirectX helper libraries, downloaded from Microsoft.</p></div>
-      <div><p class="name">Performance</p><h3>Measured, not guessed</h3><p>Find My Best Setup plays a game on each renderer, measures every round on your Mac and keeps the fastest. Every session's frame rate is recorded too.</p></div>
+      <div><p class="name">Performance</p><h3>Measured, not guessed</h3><p>Find My Best Setup plays a game on each renderer, measures every round on your Mac and keeps the fastest. It's new, and we haven't tried it with a real game yet. Every session's frame rate is recorded too.</p></div>
       <div><p class="name">Privacy</p><h3>No account, no tracking</h3><p>Portnaut has no analytics. It only connects to the internet to download what you ask for, and it checks your games against its compatibility list on your Mac.</p></div>
     </div>
   </div>
@@ -258,7 +262,7 @@
 <section id="requirements">
   <div class="wrap">
     <h2>Ready to play?</h2>
-    <p class="lead">Portnaut needs a Mac with Apple silicon (M1 or later), macOS 14.6 or later, Rosetta, and about 3 GB of free space plus room for your games.</p>
+    <p class="lead">Portnaut needs a Mac with Apple silicon (M1 or later), macOS 14.6 or later, Rosetta, and about 3 GB of free space plus room for your games. macOS stops it the first time you open it: <a href="/download/#open-anyway">you allow it once</a>.</p>
     <div class="actions">
       <a class="button primary" href="/download/">Download Portnaut 0.15.2</a>
       <a class="button secondary" href="/guides/">Read the guides</a>

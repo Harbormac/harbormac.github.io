@@ -13,7 +13,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
-<link rel="stylesheet" href="/assets/style.css?v=29c7d60803">
+<link rel="stylesheet" href="/assets/style.css?v=dcf830d8be">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Portnaut">
 <meta property="og:locale" content="en_US">
@@ -170,7 +170,7 @@
    "@id": "https://portnaut.com/#builtbyargo",
    "@type": "Organization",
    "name": "Built by Argo",
-   "url": "https://github.com/BuiltByArgo",
+   "url": "https://portnaut.com/about/",
    "logo": {
     "@type": "ImageObject",
     "url": "https://portnaut.com/built-by-argo.png"
@@ -217,7 +217,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="nav wrap" aria-label="Main">
-    <a class="brand" href="/"><img src="/assets/icon-96.png" width="30" height="30" alt=""><span>Portnaut</span></a>
+    <a class="brand" href="/" aria-label="Portnaut"><img src="/assets/icon-96.png" width="30" height="30" alt=""><span>Portnaut</span></a>
     <ul class="nav-links">
       <li><a href="/games/">Games</a></li>
       <li><a href="/guides/">Guides</a></li>
@@ -267,7 +267,7 @@
     <p>DXMT is an open-source project that translates <strong>DirectX 10 and 11</strong> straight to Metal. It is Portnaut's first choice for 64-bit DirectX 11 games, the largest group of current Windows games.</p>
     <ul>
       <li><strong>64-bit programs only.</strong> In a DXMT bottle, 32-bit programs, such as some launchers, keep using Wine's own Direct3D.</li>
-      <li><strong>Tested most:</strong> Assassin's Creed III Remastered plays through missions at about 60 fps on DXMT on an M4 Pro. Portnaut adds a small fix for a Metal crash that game hit, so it runs without workarounds.</li>
+      <li><strong>Tested most:</strong> Assassin's Creed III Remastered played through missions at about 60 fps on DXMT on an M4 Pro in October 2026. Portnaut adds a small fix for a Metal crash that game hit, so it runs without workarounds.</li>
       <li><strong>MetalFX upscaling</strong> is available in DXMT bottles: the game renders at a lower resolution and MetalFX scales it up 2×, which helps in demanding games.</li>
     </ul>
 
@@ -303,7 +303,7 @@
       <li><strong>DXVK</strong> for macOS and <strong>MoltenVK</strong> are open source too, and Prepare Portnaut installs them in the same step.</li>
     </ul>
 
-    <picture><source type="image/webp" srcset="/assets/bottles-800.webp 800w, /assets/bottles-1600.webp 1600w" sizes="(max-width: 1080px) 100vw, 1040px"><img class="shot" src="/assets/bottles-1600.jpg" srcset="/assets/bottles-800.jpg 800w, /assets/bottles-1600.jpg 1600w" sizes="(max-width: 1080px) 100vw, 1040px" width="1600" height="1166" alt="A Portnaut bottle&#x27;s Graphics section: the renderer list with DXMT selected, Portnaut&#x27;s recommendation, and the MetalFX upscaling and DLSS switches" loading="lazy" decoding="async"></picture>
+    <a class="shot-link" href="/assets/bottles-1600.jpg"><picture><source type="image/webp" srcset="/assets/bottles-800.webp 800w, /assets/bottles-1600.webp 1600w" sizes="(max-width: 1080px) 100vw, 1040px"><img class="shot" src="/assets/bottles-1600.jpg" srcset="/assets/bottles-800.jpg 800w, /assets/bottles-1600.jpg 1600w" sizes="(max-width: 1080px) 100vw, 1040px" width="1600" height="1166" alt="A Portnaut bottle&#x27;s Graphics section: the renderer list with DXMT selected, Portnaut&#x27;s recommendation, and the MetalFX upscaling and DLSS switches" loading="lazy" decoding="async"></picture></a>
 
     <h2 id="how-portnaut-chooses">How Portnaut chooses for you</h2>
     <p>When you add or install a game, Portnaut reads its program files to see which DirectX version it uses and whether it is 32-bit or 64-bit, then applies the rules in the table above. You'll see the recommendation, with the reason, in the bottle's <strong>Graphics</strong> section and next to the game in the library.</p>
