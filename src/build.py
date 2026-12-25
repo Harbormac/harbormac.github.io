@@ -78,8 +78,8 @@ STUBS = {
 SHOT_SIZES = {"library": (1600, 1166), "bottles": (1600, 1166), "game-settings": (1600, 1166),
               "snapshots": (1600, 1166), "component-updates": (1600, 1166)}
 # The part of a screenshot the text is about, cut out so it can be read. One size each.
-CROP_SIZES = {"crop-graphics": (909, 632), "crop-game-settings": (866, 602),
-              "crop-snapshots": (882, 318), "crop-components": (1108, 399)}
+CROP_SIZES = {"crop-graphics": (860, 464), "crop-game-settings": (860, 583),
+              "crop-snapshots": (860, 274), "crop-components": (1104, 378)}
 
 
 def shot(match):

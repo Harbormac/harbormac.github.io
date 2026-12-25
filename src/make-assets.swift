@@ -1,7 +1,7 @@
 // Makes the site's images in src/assets/generated from the app's screenshots and icon:
-// screenshots as JPEG at 1600 and 800 px on the page colour, icons at 32, 180 and 512 px, and the
+// screenshots as JPEG at 1600 and 800 px on the page colour, close-ups cut from them, icons at 32, 180 and 512 px, and the
 // 1200x630 cards that link previews show (one for the site, one per guide). Run: swift src/make-assets.swift <screenshots folder>
-// Then make the screenshots' WebP copies: for f in src/assets/generated/*-{800,1600}.jpg; do cwebp -quiet -q 80 "$f" -o "${f%.jpg}.webp"; done
+// Then make the WebP copies: for f in src/assets/generated/{*-{800,1600},crop-*}.jpg; do cwebp -quiet -q 80 "$f" -o "${f%.jpg}.webp"; done
 import AppKit
 import ImageIO
 import UniformTypeIdentifiers
@@ -33,6 +33,22 @@ for name in ["library", "bottles", "game-settings", "snapshots", "component-upda
         let height = Int((Double(image.height) * Double(width) / Double(image.width)).rounded())
         write(render(width: width, height: height, background: page) { $0.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height)) }, "\(name)-\(width).jpg", jpeg: true)
     }
+}
+
+// The part of a screenshot the text is about, cut out so it can be read: x, y, width and height in the
+// screenshot's own pixels, from its top left. Written at the 1600 px screenshot's scale. Keep the sizes
+// it prints in step with CROP_SIZES in build.py.
+let crops: [(name: String, shot: String, rect: CGRect)] = [
+    ("crop-graphics", "bottles", CGRect(x: 1016, y: 954, width: 1268, height: 684)),
+    ("crop-game-settings", "game-settings", CGRect(x: 546, y: 216, width: 1268, height: 860)),
+    ("crop-snapshots", "snapshots", CGRect(x: 1016, y: 1000, width: 1268, height: 404)),
+    ("crop-components", "component-updates", CGRect(x: 366, y: 550, width: 1628, height: 558)),
+]
+for crop in crops {
+    let image = load(shots.appendingPathComponent("\(crop.shot).png")).cropping(to: crop.rect)!
+    let scale = 1600.0 / 2360.0, width = Int((crop.rect.width * scale).rounded()), height = Int((crop.rect.height * scale).rounded())
+    write(render(width: width, height: height, background: page) { $0.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height)) }, "\(crop.name)-\(width).jpg", jpeg: true)
+    print("\(crop.name): (\(width), \(height))")
 }
 
 let icon = load(root.appendingPathComponent("assets/icon-512.png"))
