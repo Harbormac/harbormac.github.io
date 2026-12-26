@@ -188,7 +188,7 @@ def build():
             "robots": "noindex" if page.get("noindex") else "index, follow, max-image-preview:large",
             # Link-preview card: the site's own, unless the page names one (1200x630, like the default).
             "image": page.get("image", "/assets/og-image.png"),
-            "image_alt": html.escape(page.get("image_alt", "Portnaut: Windows games on your Mac"), quote=True),
+            "image_alt": html.escape(page.get("image_alt", "Portnaut: play Windows games on your Mac. An astronaut on a moon looks up at a planet shaped like a game controller"), quote=True),
             "verification": ('<meta name="google-site-verification" content="%s">\n' % GOOGLE_VERIFICATION) if GOOGLE_VERIFICATION else "",
             "css_version": hashlib.sha256(css).hexdigest()[:10],
             "jsonld": fill(json.dumps(graph, indent=1, ensure_ascii=False), common),

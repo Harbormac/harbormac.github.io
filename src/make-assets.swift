@@ -1,6 +1,7 @@
 // Makes the site's images in src/assets/generated from the app's screenshots and icon:
 // screenshots as JPEG at 1600 and 800 px on the page colour, close-ups cut from them, icons at 32, 180 and 512 px, and the
-// 1200x630 cards that link previews show (one for the site, one per guide). Run: swift src/make-assets.swift <screenshots folder>
+// 1200x630 cards that link previews show (one for the site, one per guide). The site's card is drawn from
+// hero-astronaut.svg, so run this again when the home page picture changes. Run: swift src/make-assets.swift <screenshots folder>
 // Then make the WebP copies: for f in src/assets/generated/{*-{800,1600},crop-*}.jpg; do cwebp -quiet -q 80 "$f" -o "${f%.jpg}.webp"; done
 import AppKit
 import ImageIO
@@ -63,13 +64,30 @@ func font(_ size: CGFloat, _ weight: NSFont.Weight, display: Bool) -> NSFont {
 let accent = NSColor(srgbRed: 1.0, green: 0.541, blue: 0.239, alpha: 1)
 let muted = NSColor(srgbRed: 0.604, green: 0.639, blue: 0.780, alpha: 1)
 
-// Link preview card: icon, name and line on the page colour.
+// Link preview card: the home page's first screen, with its dusk bands, the astronaut and the headline.
+let dusk: [(edge: CGFloat, color: UInt32)] = [(1.0, 0x1D1A45), (0.87, 0x43235A), (0.74, 0x7F2F61), (0.60, 0xC74F45), (0.46, 0xFF8A3D)]
+func rgb(_ hex: UInt32) -> NSColor {
+    NSColor(srgbRed: CGFloat(hex >> 16 & 0xFF) / 255, green: CGFloat(hex >> 8 & 0xFF) / 255, blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
+}
+func condensed(_ size: CGFloat) -> NSFont { NSFont(name: "AvenirNextCondensed-Heavy", size: size)! }
+let astronaut = NSImage(contentsOf: out.appendingPathComponent("hero-astronaut.svg"))!
 let card = render(width: 1200, height: 630, background: page) { ctx in
-    ctx.draw(icon, in: CGRect(x: 110, y: 175, width: 280, height: 280))
+    for band in dusk {
+        let rx = 800 * band.edge, ry = 520 * band.edge
+        ctx.setFillColor(rgb(band.color).cgColor)
+        ctx.fillEllipse(in: CGRect(x: 927 - rx, y: -100 - ry, width: rx * 2, height: ry * 2))
+    }
     NSGraphicsContext.current = NSGraphicsContext(cgContext: ctx, flipped: false)
-    NSAttributedString(string: "Portnaut", attributes: [.font: font(108, .bold, display: true), .foregroundColor: NSColor.white]).draw(at: CGPoint(x: 450, y: 330))
-    NSAttributedString(string: "Windows games on your Mac.", attributes: [.font: font(44, .regular, display: false), .foregroundColor: accent]).draw(at: CGPoint(x: 454, y: 262))
-    NSAttributedString(string: "Free for Apple silicon · portnaut.com", attributes: [.font: font(28, .regular, display: false), .foregroundColor: muted]).draw(at: CGPoint(x: 456, y: 205))
+    let height: CGFloat = 640, width = height * astronaut.size.width / astronaut.size.height
+    astronaut.draw(in: CGRect(x: 1200 - width + 62, y: -6, width: width, height: height))
+    ctx.draw(icon, in: CGRect(x: 68, y: 508, width: 64, height: 64))
+    NSAttributedString(string: "Portnaut", attributes: [.font: font(40, .bold, display: false), .foregroundColor: NSColor.white]).draw(at: CGPoint(x: 146, y: 515))
+    let tight = NSMutableParagraphStyle()
+    tight.minimumLineHeight = 92
+    tight.maximumLineHeight = 92
+    NSAttributedString(string: "Play Windows\ngames on\nyour Mac", attributes: [.font: condensed(98), .foregroundColor: rgb(0xEEF1FF), .paragraphStyle: tight])
+        .draw(with: CGRect(x: 72, y: 150, width: 640, height: 300), options: [.usesLineFragmentOrigin])
+    NSAttributedString(string: "Free for Apple silicon · portnaut.com", attributes: [.font: font(28, .medium, display: false), .foregroundColor: rgb(0xDFE4FA)]).draw(at: CGPoint(x: 74, y: 72))
 }
 write(card, "og-image.png", jpeg: false)
 
