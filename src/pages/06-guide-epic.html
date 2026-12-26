@@ -26,19 +26,20 @@
 <article class="prose">
   <div class="wrap narrow">
     <h2 id="dp-06">Why installing Epic games fails</h2>
-    <p>When you install a game, the Epic Games Launcher shows <strong>DP-06</strong>: “You do not have the necessary permission for this installation directory.” A player reported it with GTA V, in two folders on two drives. Another Wine-based Mac app traced the same error (there as DP-07) to Epic's own check of the install folder: it relies on Windows security features that Wine doesn't really implement, so it fails for every folder, even <code>C:\</code>. Steam and the other launchers don't make this check.</p>
+    <p>When you install a game, the Epic Games Launcher shows <strong>DP-06</strong>: “You do not have the necessary permission for this installation directory.” A player reported it with GTA V, in two folders on two drives. Despite that wording, permissions are probably not the problem.</p>
+    <p>Epic's launcher asks a helper program to prepare the folder. The two leave files for each other and wait for a signal that a new file is there. The Wine that Portnaut uses now is built without the part that sends this signal: in our own test in December 2026, it never arrived. Most likely both sides wait until their time is up, and the launcher then shows DP-06. The developer of Soju, another Wine-based Mac app, <a href="https://github.com/BCD1210/soju/pull/10">found the same cause</a> and reports that an Epic game installed there once that part was added. We haven't tried that ourselves.</p>
     <p>So it isn't your folder, your settings or your free space, and choosing another install path doesn't help.</p>
 
     <h2 id="works">What works today</h2>
     <ul>
       <li><strong>The launcher itself:</strong> Portnaut installs the Windows Epic Games Launcher from Epic's own installer and opens it. We've tested it up to its sign-in page and haven't signed in ourselves; a player has got as far as trying to install a game. Your password goes to Epic; Portnaut never sees or stores it.</li>
       <li><strong>Games with a Mac version:</strong> Epic's own Mac app installs those.</li>
-      <li><strong>The same game on another store:</strong> if you also have it on <a href="/guides/steam-on-mac/">Steam</a> or <a href="/guides/gog-games-on-mac/">GOG</a>, try that copy: those launchers don't make this check. <a href="/games/">Will It Run?</a> says how a game runs.</li>
+      <li><strong>The same game on another store:</strong> if you also have it on <a href="/guides/steam-on-mac/">Steam</a> or <a href="/guides/gog-games-on-mac/">GOG</a>, try that copy: DP-06 is an error of Epic's launcher only. <a href="/games/">Will It Run?</a> says how a game runs.</li>
       <li><strong>Another app for Epic games:</strong> <a href="https://heroicgameslauncher.com/">Heroic Games Launcher</a>, a free app, downloads Epic games without Epic's launcher and runs them with Wine.</li>
     </ul>
 
     <h2 id="next">What we're working on</h2>
-    <p>Installing Epic games without the launcher's own installer, which is how other apps get around DP-06. There's no date yet. <a href="/whats-new/">What's new</a> will say when it's there.</p>
+    <p>Installing Epic games without the launcher's own installer, which is how other apps get around DP-06. The launcher's own installer can only work once the Wine that Portnaut uses includes the missing part, and another project builds that Wine. There's no date for either. <a href="/whats-new/">What's new</a> will say when something changes.</p>
 
     <h2 id="steps">Set up the Epic Games Launcher in Portnaut</h2>
     <p>If you want the launcher itself, or to try a fix later:</p>
@@ -59,15 +60,15 @@
     <h2 id="faq">Questions</h2>
     <details>
       <summary>Can I play Epic Games Store games on a Mac?</summary>
-      <p>Games with a Mac version, through Epic's Mac app. Windows-only games not through Portnaut yet: the Windows Epic Games Launcher opens, but installing games from it fails under Wine with error DP-06. Heroic Games Launcher is one way to get them today.</p>
+      <p>Games with a Mac version, through Epic's Mac app. Windows-only games not through Portnaut yet: the Windows Epic Games Launcher opens, but installing games from it fails with error DP-06. Heroic Games Launcher is one way to get them today.</p>
     </details>
     <details>
       <summary>What does Epic error DP-06 mean on a Mac?</summary>
-      <p>Epic's launcher couldn't confirm it may write to the install folder. Under Wine that check fails for every folder, so changing the path or the drive doesn't help.</p>
+      <p>It says you don't have permission for the install folder. In Portnaut the likely cause is something else: Epic's launcher and its install helper never hear from each other, because a part is missing from the Wine that Portnaut uses now. Changing the path or the drive doesn't help.</p>
     </details>
     <details>
       <summary>Can I install the Epic Games Launcher on a Mac?</summary>
-      <p>Yes. Epic makes a Mac version, but it only installs games made for macOS. Portnaut installs and opens the Windows version, but that can't install games under Wine yet.</p>
+      <p>Yes. Epic makes a Mac version, but it only installs games made for macOS. Portnaut installs and opens the Windows version, but that can't install games yet.</p>
     </details>
     <details>
       <summary>Do I need a second Epic account?</summary>
@@ -75,6 +76,6 @@
     </details>
 
     <p>Next: <a href="/guides/steam-on-mac/">Steam on Mac</a> · <a href="/guides/gog-games-on-mac/">GOG games on Mac</a> · <a href="/guides/troubleshooting/#launchers">If a launcher won't open</a></p>
-    <p class="muted"><small>Epic Games and the Epic Games Store are trademarks of Epic Games, Inc. Heroic Games Launcher is the name of its owners' project. Portnaut is not affiliated with either.</small></p>
+    <p class="muted"><small>Epic Games and the Epic Games Store are trademarks of Epic Games, Inc. Heroic Games Launcher and Soju are the names of their owners' projects. Portnaut is not affiliated with any of them.</small></p>
   </div>
 </article>
