@@ -40,7 +40,7 @@
    "url": "https://portnaut.com/guides/troubleshooting/",
    "inLanguage": "en",
    "datePublished": "2026-10-30",
-   "dateModified": "2026-12-28",
+   "dateModified": "2026-12-29",
    "image": [
     "https://portnaut.com/assets/og-troubleshooting.jpg",
     "https://portnaut.com/assets/snapshots-1600.jpg"
@@ -148,7 +148,7 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Troubleshooting</li></ol></nav>
     <h1>Troubleshooting Windows games on a Mac</h1>
     <p class="lead">Fixes for the problems people run into most with Portnaut, from the first start to a game that crashes. Find your problem below; each fix uses the same names you see in the app.</p>
-    <p class="tested">Written for Portnaut 0.15.2, with problems players reported to us · Updated 28 December 2026</p>
+    <p class="tested">Written for Portnaut 0.15.2, with problems players reported to us · Updated 29 December 2026</p>
   </div>
 </div>
 
@@ -189,7 +189,7 @@
     <p><strong>What happened:</strong> a Steam game made with Unreal Engine stopped with a message that it requires the Microsoft Visual C++ 2015–2022 Redistributable, and installing it changed nothing. The check isn't in the game: Steam starts a small program first that looks for Visual C++ in a way Wine doesn't answer (<a href="https://bugs.winehq.org/show_bug.cgi?id=56695">Wine bug 56695</a>). <strong>What should work:</strong> start the game's own program, which skips that check. From Portnaut 0.15.1, open the game's settings (the sliders button beside <strong>Play</strong>) and turn on <strong>Start the game itself, not through Steam</strong>. Then start Steam, and press <strong>Play</strong> with Steam open. We haven't confirmed this with a real Unreal Engine game yet; if it doesn't help, <a href="#get-help">send a report</a>.</p>
 
     <h3 id="ubisoft-closes">Ubisoft Connect closes by itself within a minute</h3>
-    <p><strong>What happened:</strong> one player's Ubisoft Connect ran their game for hours one evening, and from the next day it closed itself 25 to 50 seconds after every start, with or without a game. Their report shows Connect ends with a Windows error (c0000409) that stops it at once, so Ubisoft's own <code>crashes</code> folder stays empty. Connect updating itself later and a newer Wine didn't change it, and neither did switching renderer, rolling back the components or clearing Ubisoft's caches. <strong>A possible cause:</strong> a second player's Connect crashed with the same error until they added <code>icu.dll</code>, a Windows file that Portnaut's Wine doesn't have. We're checking whether that explains both, so <strong>there's no fix in Portnaut yet</strong>. Please don't get the file from a DLL download site: you can't tell what's in it. <strong>What to try:</strong> keep your bottle, make a second one with <strong>Bottles › New Bottle…</strong> and <strong>Ubisoft Connect</strong>, install and sign in, then leave Connect open for two minutes without starting anything. Whether it stays open tells us if the problem is in the bottle or in Connect. If it happens to you, <a href="#get-help">send a report</a> from Portnaut: it includes Connect's own log.</p>
+    <p><strong>What happened:</strong> one player's Ubisoft Connect ran their game for hours one evening, and from the next day it closed itself 25 to 50 seconds after every start, with or without a game. Their report shows Connect ends with a Windows error (c0000409) that stops it at once, so Ubisoft's own <code>crashes</code> folder stays empty. Connect updating itself later and a newer Wine didn't change it, and neither did switching renderer, rolling back the components or clearing Ubisoft's caches. <strong>A possible cause:</strong> people using other Wine apps traced the same error to <code>icu.dll</code>, a Windows file that Portnaut's Wine doesn't have. We're checking whether that explains this one too, so <strong>there's no fix in Portnaut yet</strong>. Please don't get the file from a DLL download site: you can't tell what's in it. <strong>What to try:</strong> keep your bottle, make a second one with <strong>Bottles › New Bottle…</strong> and <strong>Ubisoft Connect</strong>, install and sign in, then leave Connect open for two minutes without starting anything. Whether it stays open tells us if the problem is in the bottle or in Connect. If it happens to you, <a href="#get-help">send a report</a> from Portnaut: it includes Connect's own log.</p>
 
     <h3 id="microphone">Voice chat sends silence</h3>
     <p><strong>What happened:</strong> in an online game's voice chat, other players heard nothing. macOS had never asked whether Portnaut may use the microphone, so it quietly gave games silence. We reproduced it with FNAF Online Multiplayer. <strong>Fix:</strong> Portnaut 0.13.1 and later ask for the microphone the first time a game wants it. If you chose Don't Allow, turn Portnaut on in <strong>System Settings › Privacy &amp; Security › Microphone</strong>.</p>
