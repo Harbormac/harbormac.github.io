@@ -40,7 +40,7 @@
    "url": "https://portnaut.com/guides/dxmt-vs-d3dmetal-vs-dxvk/",
    "inLanguage": "en",
    "datePublished": "2026-10-29",
-   "dateModified": "2026-12-26",
+   "dateModified": "2027-01-01",
    "image": [
     "https://portnaut.com/assets/og-dxmt-vs-d3dmetal-vs-dxvk.jpg",
     "https://portnaut.com/assets/bottles-1600.jpg"
@@ -233,7 +233,7 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">DXMT vs D3DMetal vs DXVK</li></ol></nav>
     <h1>DXMT vs D3DMetal vs DXVK: which renderer to use</h1>
     <p class="lead">Use DXMT for 64-bit DirectX 11 games, D3DMetal for DirectX 12, and DXVK for 32-bit DirectX 10 and 11 games. Windows games draw with Microsoft's DirectX and a Mac draws with Apple's Metal, and these renderers translate between them. In easy mode, Portnaut picks one for you.</p>
-    <p class="tested">DXMT played with Assassin's Creed III in October 2026; the other renderers checked with launcher windows, not games yet · Updated 26 December 2026</p>
+    <p class="tested">DXMT played with Assassin's Creed III in October 2026; the other renderers checked with launcher windows, not games yet · Updated 1 January 2027</p>
   </div>
 </div>
 
@@ -275,7 +275,8 @@
     <p>D3DMetal is Apple's own translation, from its Game Porting Toolkit. It covers <strong>DirectX 11 and 12</strong>, so it is the renderer for DirectX 12 games.</p>
     <ul>
       <li><strong>64-bit programs only,</strong> like DXMT. 32-bit programs in a D3DMetal bottle use Wine's own Direct3D.</li>
-      <li><strong>New Steam and EA app bottles start on D3DMetal,</strong> because it covers both DirectX 11 and 12. Once you install a game, Portnaut recommends a renderer for that game.</li>
+      <li><strong>New Steam bottles start on D3DMetal,</strong> because it covers both DirectX 11 and 12. Once you install a game, Portnaut recommends a renderer for that game.</li>
+      <li><strong>The EA app needs DXVK in Portnaut 0.15.2.</strong> New EA app bottles start on D3DMetal, but the app's window stays blank there. See <a href="/guides/ea-app-on-mac/#renderer">the EA app guide</a>.</li>
       <li><strong>From Apple's Game Porting Toolkit,</strong> which Portnaut sets up for you. <a href="/guides/game-porting-toolkit/">How to use the Game Porting Toolkit without Terminal</a>.</li>
       <li><strong>It is not open source.</strong> Apple allows it to be passed on only unchanged and for non-commercial purposes, so Portnaut downloads Apple's files as they are and stays free. See <a href="/download/#what-portnaut-downloads">what Portnaut downloads, and from whom</a>.</li>
     </ul>

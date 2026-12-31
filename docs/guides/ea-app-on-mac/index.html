@@ -40,7 +40,7 @@
    "url": "https://portnaut.com/guides/ea-app-on-mac/",
    "inLanguage": "en",
    "datePublished": "2026-10-28",
-   "dateModified": "2026-12-26",
+   "dateModified": "2027-01-01",
    "image": "https://portnaut.com/assets/og-ea-app-on-mac.jpg",
    "author": {
     "@id": "https://portnaut.com/#builtbyargo"
@@ -94,7 +94,7 @@
      "name": "Does the EA app work on Apple silicon?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "EA's Mac app runs on Macs with Apple silicon. The Windows EA app has been run on Apple silicon through Wine 11 with Highball; Portnaut's own EA app setup hasn't been tested past EA's installer yet."
+      "text": "EA's Mac app runs on Macs with Apple silicon. The Windows EA app has been run on Apple silicon through Wine 11 with Highball; with Portnaut we've got it as far as its sign-in page, with a few extra steps in version 0.15.2."
      }
     },
     {
@@ -173,8 +173,8 @@
   <div class="wrap narrow">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Portnaut</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">EA app on Mac</li></ol></nav>
     <h1>How to run the EA app on a Mac</h1>
-    <p class="lead">Portnaut sets up the Windows EA app on an Apple silicon Mac, in its own bottle, for free. So far we've tested only its installer, not signing in or playing.</p>
-    <p class="tested">EA's installer tested up to its agreement screen (October 2026); the EA app's sign-in and games haven't been tested yet · Updated 26 December 2026</p>
+    <p class="lead">Portnaut sets up the Windows EA app on an Apple silicon Mac, in its own bottle, for free. Portnaut 0.15.2 needs a few extra steps to reach the EA app's sign-in page. We haven't played a game this way yet.</p>
+    <p class="tested">The EA app opens up to its sign-in page with these steps (January 2027); signing in and games haven't been tested yet · Updated 1 January 2027</p>
   </div>
 </div>
 
@@ -185,7 +185,7 @@
     <p>For EA's Windows-only games, the Windows EA app has to run through Wine. Here's what is known, honestly:</p>
     <ul>
       <li><strong>It can work.</strong> The maintainer of <a href="https://github.com/gauthierpiarrette/highball-db">Highball's open compatibility database</a> installed and played The Sims 4 through the Windows EA app on an M1 Pro, on Highball's Wine 11, the line Portnaut installs too, with settings Highball applies for the EA app.</li>
-      <li><strong>Portnaut's own setup is the least tested.</strong> EA's installer has been run up to its agreement screen; signing in and playing haven't been tested with Portnaut yet.</li>
+      <li><strong>Portnaut's own setup is the least tested.</strong> We've installed the EA app and opened it up to its sign-in page; signing in and playing haven't been tested with Portnaut yet.</li>
       <li><strong>EA's biggest online games don't run</strong> on any Mac through Wine, because of their anti-cheat. See below.</li>
     </ul>
 
@@ -193,32 +193,38 @@
     <p><a href="/download/">Download and install Portnaut</a>, open it, and choose <strong>Prepare Portnaut</strong>.</p>
 
     <h2 id="steps">Install the EA app in Portnaut</h2>
-    <p class="note">We've tested these steps up to the EA app installer's agreement screen. Signing in and playing haven't been tested yet.</p>
+    <p class="note">Portnaut 0.15.2 has two problems with the EA app: it can't find the app after installing it, and the app's window stays blank on the renderer Portnaut recommends. Both are fixed for the next version. Until then, steps 3 and 4 get you around them. We've tested up to the sign-in page.</p>
     <ol>
       <li><strong>Create an EA app bottle.</strong> Choose <strong>Bottles › New Bottle…</strong>, select <strong>EA app</strong>, keep the recommended renderer, <strong>D3DMetal</strong>, and choose <strong>Create</strong>.</li>
-      <li><strong>Install the EA app.</strong> Choose <strong>Install EA app</strong>. Portnaut downloads EA's own installer; accepting EA's terms in it is your step. When it finishes, it doesn't open the EA app by itself.</li>
-      <li><strong>Sign in.</strong> Choose <strong>Open EA app</strong> and sign in. Your password goes to EA; Portnaut never sees or stores it.</li>
+      <li><strong>Install the EA app.</strong> Choose <strong>Install EA app</strong>. Portnaut downloads EA's own installer; accepting EA's terms in it is your step. Let it finish. Portnaut 0.15.2 then says the EA app was not installed and keeps showing <strong>Install EA app</strong>, even when all went well.</li>
+      <li><strong>Switch to DXVK.</strong> On the bottle's page, turn off <strong>Choose the renderer for each game</strong> under <strong>Easy mode</strong>, then choose <strong>DXVK</strong> under <strong>Graphics</strong>. Stay on DXVK, also if Portnaut recommends another renderer.</li>
+      <li><strong>Add the EA app yourself.</strong> Choose <strong>Programs › Add Game…</strong> and open <strong>Program Files › Electronic Arts › EA Desktop</strong>. Open the folder with a version number as its name, such as 13.847.2.6362, then <strong>EA Desktop</strong>, and pick <strong>EALauncher.exe</strong>. Ignore the empty folder named “EA Desktop?”. If there's no folder with a number, the installer probably stopped early: run it again.</li>
+      <li><strong>Sign in.</strong> Play <strong>EALauncher</strong> from Portnaut's library and sign in. Your password goes to EA; Portnaut never sees or stores it.</li>
       <li><strong>Install a game</strong> in the EA app. Games the EA app records join Portnaut's library by themselves; for anything else, choose <strong>Programs › Find Programs</strong> in the bottle.</li>
       <li><strong>Play</strong> from Portnaut's library or from the EA app.</li>
     </ol>
     <figure>
       <a class="shot-link" href="/assets/bottles-1600.jpg"><picture><source type="image/webp" srcset="/assets/bottles-800.webp 800w, /assets/bottles-1600.webp 1600w" sizes="(max-width: 1080px) 100vw, 1040px"><img class="shot" src="/assets/bottles-1600.jpg" srcset="/assets/bottles-800.jpg 800w, /assets/bottles-1600.jpg 1600w" sizes="(max-width: 1080px) 100vw, 1040px" width="1600" height="1166" alt="A bottle&#x27;s page in Portnaut, with the button that opens its launcher at the top, then Programs, easy mode and the renderer" loading="lazy" decoding="async"></picture></a>
-      <figcaption>A sample Ubisoft Connect bottle. An EA app bottle has the same page, with <strong>Install EA app</strong> or <strong>Open EA app</strong> at the top and D3DMetal selected instead of DXMT.</figcaption>
+      <figcaption>A sample Ubisoft Connect bottle. An EA app bottle has the same page, with <strong>Install EA app</strong> at the top and its own renderer selected under Graphics.</figcaption>
     </figure>
 
     <h2 id="renderer">Which renderer to use</h2>
-    <p>An EA app bottle starts on <strong>D3DMetal</strong>, because EA's recent games mostly use DirectX 11 or 12. Once a game is installed, Portnaut recommends a renderer for it, and in easy mode it switches the bottle to that renderer when you press Play. <a href="/guides/dxmt-vs-d3dmetal-vs-dxvk/">Compare the renderers</a>.</p>
+    <p><strong>DXVK</strong>, for now. The EA app shows its pages through a built-in browser, and in Portnaut 0.15.2 only DXVK draws them. On D3DMetal, DXMT and Wine's own renderer the window opens but stays blank. The next version makes DXMT work too, and recommends it for the EA app.</p>
+    <p>DXVK runs DirectX 9, 10 and 11 games, not DirectX 12 ones. <a href="/guides/dxmt-vs-d3dmetal-vs-dxvk/">Compare the renderers</a>.</p>
 
     <h2 id="limits">Which EA games can't run</h2>
     <ul>
       <li>Games with EA's kernel-level anti-cheat, such as EA Sports FC and Battlefield, do not run under Wine, in Portnaut or elsewhere.</li>
+      <li>We don't know a way yet to play EA games that need DirectX 12. Only D3DMetal runs DirectX 12, and the EA app's own window stays blank on it.</li>
       <li>Portnaut is in public beta, and the EA app is the launcher it has been tested with least: which games work depends on the game. If one doesn't, please tell us.</li>
     </ul>
 
     <h2 id="troubleshooting">If something goes wrong</h2>
     <ul>
+      <li><strong>Portnaut says the EA app isn't installed:</strong> in 0.15.2 it says so even after a good install. <a href="#steps">Add the EA app yourself</a>, as in step 4.</li>
+      <li><strong>The EA app opens, but its window is empty:</strong> choose <strong>Stop Session</strong>, then <a href="#steps">switch to DXVK</a>, as in step 3.</li>
       <li><strong>A game isn't in the library:</strong> choose <strong>Programs › Find Programs</strong>, or <strong>Programs › Add Game…</strong> and pick its .exe.</li>
-      <li><strong>A game crashes at start:</strong> search it in <strong>Will It Run?</strong> (⌘K) to see the renderer it was tested on. In easy mode Portnaut picks the renderer each time you press Play; to try another one yourself, turn easy mode off in the bottle's settings and change the renderer in its <strong>Graphics</strong> section. You can also turn on <strong>Advertise AVX instructions</strong> in the bottle's <strong>Performance &amp; input lag</strong> section.</li>
+      <li><strong>A game crashes at start:</strong> search it in <strong>Will It Run?</strong> (⌘K) to see the renderer it was tested on. If that isn't DXVK, the game may not work in an EA app bottle yet. You can also turn on <strong>Advertise AVX instructions</strong> in the bottle's <strong>Performance &amp; input lag</strong> section.</li>
       <li><strong>More fixes:</strong> <a href="/guides/troubleshooting/">troubleshooting</a> covers black screens, missing DLLs, controllers and slow games.</li>
       <li><strong>Still stuck:</strong> choose <strong>Help › Report a Problem…</strong> and email the report to <a href="mailto:builtbyargo@proton.me">builtbyargo@proton.me</a> with what you were doing.</li>
     </ul>
@@ -229,7 +235,7 @@
     </details>
     <details>
       <summary>Does the EA app work on Apple silicon?</summary>
-      <p>EA's Mac app runs on Macs with Apple silicon. The Windows EA app has been run on Apple silicon through Wine 11 with Highball; Portnaut's own EA app setup hasn't been tested past EA's installer yet.</p>
+      <p>EA's Mac app runs on Macs with Apple silicon. The Windows EA app has been run on Apple silicon through Wine 11 with Highball; with Portnaut we've got it as far as its sign-in page, with a few extra steps in version 0.15.2.</p>
     </details>
     <details>
       <summary>Do I need Windows or a second EA account?</summary>

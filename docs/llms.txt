@@ -11,7 +11,7 @@ Games with kernel-level anti-cheat don't run. Pages say what was tested with Por
 ## What has been tested
 
 - Tested most: Assassin's Creed III Remastered through Ubisoft Connect, on an M4 Pro, in October 2026, with an earlier version.
-- Other launchers: up to their sign-in page. The EA app: up to its installer's agreement screen.
+- Other launchers: up to their sign-in page. The EA app needs a few extra steps for that in 0.15.2; see its guide.
 - The Epic Games Launcher opens, but can't install games under Wine yet (error DP-06).
 - GTA V, Red Dead Redemption 2 and the Metaphor: ReFantazio demo were played by others on Macs, as recorded in Highball's compatibility database, not yet through Portnaut.
 
